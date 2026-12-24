@@ -1,4 +1,4 @@
-import { Drafter, type Drawing, type Point } from './drafting.ts';
+import { Drafter, noteWidth, type Drawing, type Point } from './drafting.ts';
 import type { Language, ProjectId } from './profile.ts';
 
 /** Picks the caption for the current language. */
@@ -9,7 +9,7 @@ const finish = (d: Drafter, width: number, height: number, description: string):
   width,
   height,
   description,
-  marks: d.crew().marks,
+  marks: [...d.crew().marks, ...d.pencils],
   ...(d.hotspots.length ? { hotspots: d.hotspots } : {}),
 });
 
@@ -71,35 +71,41 @@ export function heroSketch(language: Language): Drawing {
   d.belongsTo('data', 'eval').arrow([[560, 400], [716, 366], [716, 314]], { flow: true });
   d.belongsTo();
 
-  d.clock = 3;
+  // Four pencils fill in the margins, one per group of notes.
+  d.clock = 2;
   const todo: [string, boolean][] = [
     [say('v0: core flow', 'v0: flujo base'), true],
     [say('evals + metrics', 'evals + métricas'), false],
     [say('prod hardening', 'listo para prod'), false],
   ];
+  d.pickUp([44, 27]);
   todo.forEach(([text, done], i) => {
     const [x, y] = [44 + i * 4, 32 + i * 28];
-    d.line([[x, y - 5], [x + 12, y - 7], [x + 13, y + 5], [x + 1, y + 7], [x, y - 5]], 'fine', d.clock + i * 0.18, 0.25);
-    if (done) d.line([[x + 3, y - 1], [x + 7, y + 4], [x + 17, y - 11]], 'line', d.clock + 0.5, 0.2);
-    d.note([x + 25, y], text, 'note', -0.1, d.clock + 0.1 + i * 0.18);
+    d.line([[x, y - 5], [x + 12, y - 7], [x + 13, y + 5], [x + 1, y + 7], [x, y - 5]], 'fine', d.clock, 0.2);
+    if (done) d.line([[x + 3, y - 1], [x + 7, y + 4], [x + 17, y - 11]], 'line', d.clock, 0.15);
+    d.note([x + 25, y], text, 'note', -0.1);
   });
+  d.putDown();
   const plan = [
     say('integrate agent', 'integrar agente'),
     say('define evals', 'definir evals'),
     say('tune prompts?', '¿ajustar prompts?'),
     say('measure impact', 'medir impacto'),
   ];
-  plan.forEach((text, i) => d.note([6 + i * 2, 452 + i * 27], `– ${text}`, 'note', -0.1, 3.3 + i * 0.16));
-  d.pointer([172, 496], [214, 448], 14, 3.9);
+  d.pickUp([6, 452], 1.7);
+  plan.forEach((text, i) => d.note([6 + i * 2, 452 + i * 27], `– ${text}`, 'note', -0.1));
+  d.pointer([172, 496], [214, 448], 14);
+  d.putDown();
 
-  d.clock = 3.7;
+  d.pickUp([412, 556], 1.75);
   const loop: [string, number][] = [[say('build', 'crear'), 452], [say('test', 'probar'), 574], [say('iterate', 'iterar'), 702]];
   loop.forEach(([text, x], i) => {
-    d.path(`M${x - 40} 556C${x - 40} 536 ${x + 40} 532 ${x + 41} 551C${x + 42} 574 ${x - 38} 578 ${x - 40} 556`, 'fine', 3.7 + i * 0.25, 0.4);
-    d.text([x, 556], text, 'note centered', 3.85 + i * 0.25);
-    if (i) d.pointer([x - 78, 556], [x - 46, 555], 2, 3.75 + i * 0.25);
+    if (i) d.pointer([x - 78, 556], [x - 46, 555], 2);
+    d.path(`M${x - 40} 556C${x - 40} 536 ${x + 40} 532 ${x + 41} 551C${x + 42} 574 ${x - 38} 578 ${x - 40} 556`, 'fine', d.clock, 0.35);
+    d.text([x, 556], text, 'note centered');
   });
-  d.line([[540, 592], [640, 587]], 'fine', 4.5, 0.25);
+  d.line([[540, 592], [640, 587]], 'fine', d.clock, 0.2);
+  d.putDown();
 
   d.clock = 3.4;
   d.pointer([816, 486], [816, 422], 0);
@@ -111,11 +117,13 @@ export function heroSketch(language: Language): Drawing {
 
   // The stamp is red, as on paper.
   d.tone = 'outside';
+  d.pickUp([640, 26], 2.3);
   d.line([[640, 26], [862, 0]], 'fine', 3.9, 0.3);
   d.line([[640, 62], [874, 35]], 'fine', 4, 0.3);
   d.line([[652, 14], [656, 70]], 'fine', 4.1, 0.2);
   d.line([[858, -8], [863, 48]], 'fine', 4.15, 0.2);
-  d.text([758, 31], say('WORK IN PROGRESS', 'OBRA EN CURSO'), 'stamp', 4.2, '1 -0.11 0.11 1');
+  d.text([758, 31], say('WORK IN PROGRESS', 'OBRA EN CURSO'), 'stamp', d.clock, '1 -0.11 0.11 1');
+  d.putDown();
   d.tone = undefined;
 
   return finish(d, 890, 604, heroDescription(say));
@@ -146,11 +154,37 @@ export function heroSketchCompact(language: Language): Drawing {
   d.belongsTo('data', 'eval').arrow([[252, 330], [300, 320], [300, 262]], { flow: true });
   d.belongsTo();
 
-  d.note([262, 34], say('v0: core flow', 'v0: flujo base'), 'note', -0.08, 2.8);
+  d.pickUp([262, 34], 2.2).note([262, 34], say('v0: core flow', 'v0: flujo base'), 'note', -0.08);
+  d.putDown().pickUp([6, 14], 2.4);
   [say('build,', 'crear,'), say('test,', 'probar,'), say('iterate', 'iterar')].forEach((text, i) =>
-    d.note([6, 14 + i * 23], text, 'note', -0.08, 3 + i * 0.12));
-  d.line([[6, 78], [62, 73]], 'fine', 3.5, 0.25);
+    d.note([6, 14 + i * 23], text, 'note', -0.08));
+  d.line([[6, 78], [62, 73]], 'fine', d.clock, 0.2);
+  d.putDown();
   return finish(d, 370, 392, heroDescription(say));
+}
+
+/** Note above the name, with an arrow down to it. */
+export function asideSketch(text: string): Drawing {
+  const d = new Drafter(3);
+  d.pickUp([46, 12], 0.3).note([46, 12], text, 'note', 0);
+  d.pointer([40, 12], [9, 40], 16);
+  d.putDown();
+  return finish(d, Math.ceil(54 + noteWidth(text)), 21, text);
+}
+
+/** A sentence written by hand, wrapped to a number of letters per line. */
+export function writtenNote(text: string, letters: number, at: number): Drawing {
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const longer = `${lines[lines.length - 1] ?? ''} ${word}`;
+    if (lines.length && longer.length <= letters) lines[lines.length - 1] = longer;
+    else lines.push(word);
+  }
+  const d = new Drafter(9);
+  d.pickUp([0, 13], at);
+  lines.forEach((line, i) => d.note([0, 13 + i * 26], line, 'note', 0));
+  d.putDown();
+  return finish(d, Math.ceil(Math.max(...lines.map(noteWidth)) + 8), lines.length * 26, text);
 }
 
 type Sketcher = (say: Say) => Drawing;

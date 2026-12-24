@@ -1,7 +1,7 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { translations, type Language } from './profile.ts';
 import { Sketch } from './sketch.ts';
-import { heroSketch, heroSketchCompact } from './sketches.ts';
+import { heroSketch, heroSketchCompact, writtenNote } from './sketches.ts';
 
 type Part = keyof (typeof translations)[Language]['system']['parts'];
 
@@ -35,7 +35,11 @@ type Part = keyof (typeof translations)[Language]['system']['parts'];
     }
     <!-- Every note shares one grid cell, so the tallest reserves the space for all. -->
     <div class="notes" aria-hidden="true">
-      <p [class.shown]="!current()" class="hint">{{ copy().hint }}</p>
+      <p [class.shown]="!current()" class="hint">
+        @for (view of views(); track view.name) {
+          <app-sketch [class]="view.name" [drawing]="view.hint" [paused]="paused()" [style.width.px]="view.hint.width" />
+        }
+      </p>
       @for (note of notes(); track note.part) {
         <p [class.shown]="current() === note.part"><b>{{ note.part }}</b> {{ note.text }}</p>
       }
@@ -57,8 +61,8 @@ export class SystemDiagram {
     return part ? this.copy().parts[part as Part] : this.copy().hint;
   });
   protected readonly views = computed(() => [
-    { name: 'wide', drawing: heroSketch(this.language()) },
-    { name: 'compact', drawing: heroSketchCompact(this.language()) },
+    { name: 'wide', drawing: heroSketch(this.language()), hint: writtenNote(this.copy().hint, 80, 4) },
+    { name: 'compact', drawing: heroSketchCompact(this.language()), hint: writtenNote(this.copy().hint, 34, 3) },
   ]);
 
   /** Keyboard focus previews a block. A tap also focuses it, but the click handles that. */

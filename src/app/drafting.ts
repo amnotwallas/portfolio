@@ -8,7 +8,7 @@ export type Point = readonly [number, number];
 export type Tone = 'ai' | 'data' | 'check' | 'service' | 'outside';
 
 export interface Mark {
-  kind: 'stroke' | 'fill' | 'text' | 'cursor';
+  kind: 'stroke' | 'fill' | 'text' | 'cursor' | 'pencil';
   /** Visual role, used as a CSS class. */
   role: string;
   tone?: Tone;
@@ -64,6 +64,20 @@ const closed = (points: Point[]) => `M${points.map(pair).join('L')}Z`;
 const open = (points: Point[]) => `M${points.map(pair).join('L')}`;
 const distance = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
+/** Approximate width of handwriting, in ems of Architects Daughter. */
+function handWidth(text: string): number {
+  return [...text].reduce((sum, letter) => {
+    if (/[iíl1I.:,j]/.test(letter)) return sum + 0.16;
+    if (/[t –]/.test(letter)) return sum + 0.39;
+    if (/[mwMW]/.test(letter)) return sum + 0.84;
+    return sum + (/[A-Z0-9]/.test(letter) ? 0.65 : 0.53);
+  }, 0);
+}
+
+/** Size and spacing of the handwritten roles, matching sketch.scss. */
+const lettering = (role: string) => (role.includes('stamp') ? { size: 18, spacing: 0.06 } : { size: 17, spacing: 0 });
+export const noteWidth = (text: string) => handWidth(text) * lettering('note').size;
+
 /** Main contour of a block, which a crosshair can follow. */
 interface Outline {
   at: number;
@@ -82,6 +96,10 @@ export class Drafter {
   private parts?: string[];
   private running = false;
   private readonly outlines: Outline[] = [];
+  /** Pencil in use: where its tip is and when it is free. */
+  private held?: { free: number; point: Point };
+  /** Movements of the pencils, kept apart so they are drawn over everything else. */
+  readonly pencils: Mark[] = [];
   private seed: number;
 
   constructor(seed = 7) {
@@ -94,7 +112,27 @@ export class Drafter {
     return this;
   }
 
-  /** Moves the pencil forward in time. */
+  /**
+   * Picks up a pencil near a point. Until `putDown`, it makes every line and note
+   * one after another, in the order of the calls and ignoring their own times.
+   */
+  pickUp([x, y]: Point, at = this.clock): this {
+    const from: Point = [x + 34, y + 26];
+    this.held = { free: at + 0.3, point: [x, y] };
+    this.pencils.push({ kind: 'pencil', role: 'arriving', at, lasts: 0.3, d: open([from, [x, y]]) });
+    return this;
+  }
+
+  putDown(): this {
+    if (!this.held) return this;
+    const { free, point: [x, y] } = this.held;
+    this.pencils.push({ kind: 'pencil', role: 'leaving', at: free, lasts: 0.45, d: open([[x, y], [x + 30, y + 22]]) });
+    this.held = undefined;
+    this.clock = free;
+    return this;
+  }
+
+  /** Moves the clock forward. */
   wait(seconds: number): this {
     this.clock += seconds;
     return this;
@@ -391,7 +429,36 @@ export class Drafter {
   }
 
   private add(mark: Mark): void {
-    this.marks.push({ ...mark, ...(this.parts && { parts: this.parts }), ...(this.tone && { tone: this.tone }), ...(this.running && { run: true }) });
+    this.marks.push({ ...(this.held && mark.kind !== 'fill' ? this.byHand(mark, this.held) : mark), ...(this.parts && { parts: this.parts }), ...(this.tone && { tone: this.tone }), ...(this.running && { run: true }) });
+  }
+
+  /** Gives a mark to the held pencil: travel to its start, then draw or write it. */
+  private byHand(mark: Mark, hand: { free: number; point: Point }): Mark {
+    const writing = mark.kind === 'text';
+    const { d, lasts } = writing ? this.handwriting(mark) : { d: mark.d!, lasts: mark.lasts };
+    const numbers = d.match(/-?\d*\.?\d+/g)!.map(Number);
+    const [start, end]: Point[] = [[numbers[0], numbers[1]], [numbers[numbers.length - 2], numbers[numbers.length - 1]]];
+    const travel = Math.min(0.2, distance(hand.point, start) / 500);
+    if (travel > 0.02) this.pencils.push({ kind: 'pencil', role: 'moving', at: hand.free, lasts: travel, d: open([hand.point, start]) });
+    const at = hand.free + (travel > 0.02 ? travel : 0);
+    this.pencils.push({ kind: 'pencil', role: writing ? 'writing' : 'drawing', at, lasts, d });
+    hand.free = at + lasts;
+    hand.point = end;
+    return { ...mark, at, lasts };
+  }
+
+  /** Zigzag along a line of text, which the tip follows while the text is uncovered. */
+  private handwriting({ text = '', role, transform = '' }: Mark): { d: string; lasts: number } {
+    const [a, b, c, e, x, y] = transform.slice(7, -1).split(' ').map(Number);
+    const { size, spacing } = lettering(role);
+    const width = size * (handWidth(text) + spacing * text.length);
+    const left = /centered|stamp/.test(role) ? -width / 2 : 0;
+    const steps = Math.max(2, Math.round(width / 13));
+    const tip = (i: number): Point => {
+      const [u, v] = [left + (width * i) / steps, i % 2 ? -4 : 5];
+      return [x + u * a + v * c, y + u * b + v * e];
+    };
+    return { d: open(Array.from({ length: steps + 1 }, (_, i) => tip(i))), lasts: Math.max(0.2, width / 265) };
   }
 
   private dimension(from: Point, to: Point, label: string, at: number, outside = 1): void {

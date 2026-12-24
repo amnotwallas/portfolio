@@ -1,3 +1,17 @@
+<!-- Pencil shared by every drawing, with its tip at the origin. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <g id="pencil" transform="rotate(-52)">
+      <path class="wood" d="M0 0L11 -4.2V4.2Z" />
+      <path class="lead" d="M0 0L4 -1.5V1.5Z" />
+      <path class="body" d="M11 -4.2H42V4.2H11Z" />
+      <path class="edge" d="M11 -1.4H42M11 1.4H42" />
+      <path class="ferrule" d="M42 -4.2H47V4.2H42Z" />
+      <path class="eraser" d="M47 -4.2H51Q54 -4.2 54 0T51 4.2H47Z" />
+    </g>
+  </defs>
+</svg>
+
 <a class="skip-link" href="#home">{{ copy().skip }}</a>
 
 <header class="site-header">
@@ -30,10 +44,9 @@
 <main id="home" tabindex="-1">
   <section class="hero" aria-labelledby="name">
     <div class="intro">
-      <p class="aside" aria-hidden="true">
-        {{ copy().heroNote }}
-        <svg viewBox="0 0 48 46"><path pathLength="1" d="M45 3C26 5 13 16 9 40" /><path pathLength="1" d="M2 31l7 10 10-7" /></svg>
-      </p>
+      <div class="aside" aria-hidden="true" [style.width.px]="aside().width">
+        <app-sketch [drawing]="aside()" [paused]="paused()" />
+      </div>
       <h1 id="name"><span class="ink">{{ profile.name }}.</span></h1>
       <p class="role"><span>{{ copy().role }}</span></p>
       <p class="statement">{{ copy().intro }}</p>

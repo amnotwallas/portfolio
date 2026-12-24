@@ -69,6 +69,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   .fill { animation: appear var(--for) ease-out var(--at) both; }
   /* Same easing as the outlines, so the crosshair stays on the pencil tip. */
   .cursor { animation: trace var(--for) cubic-bezier(.5, .1, .3, 1) var(--at); }
+  .cursor.writing { animation-timing-function: linear; }
   .cursor.arriving { animation-name: trace, appear-in; }
   .cursor.leaving { animation-name: trace, fade-out; }
   .token { visibility: visible; animation: carry var(--for) cubic-bezier(.4, 0, .4, 1) var(--at) both; }

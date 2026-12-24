@@ -26,6 +26,10 @@ import { stage } from './stage.ts';
           <g [attr.class]="'cursor ' + mark.role" [style.offset-path]="'path(&quot;' + mark.d + '&quot;)'" [style.--at]="mark.at + 's'" [style.--for]="mark.lasts + 's'">
             <path [attr.transform]="drawing().width < 500 ? 'scale(.75)' : null" [attr.d]="crosshair" />
           </g>
+        } @else if (mark.kind === 'pencil') {
+          <g [attr.class]="'cursor ' + mark.role" [style.offset-path]="'path(&quot;' + mark.d + '&quot;)'" [style.--at]="mark.at + 's'" [style.--for]="mark.lasts + 's'">
+            <use href="#pencil" />
+          </g>
         } @else {
           <path
             [attr.class]="mark.kind + ' ' + mark.role + pencil(mark) + emphasis()(mark)"

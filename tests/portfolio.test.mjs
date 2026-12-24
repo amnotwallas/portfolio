@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { profile, translations } from '../src/app/profile.ts';
-import { experienceSketches, heroSketch, heroSketchCompact, projectSketch } from '../src/app/sketches.ts';
+import { asideSketch, experienceSketches, heroSketch, heroSketchCompact, projectSketch, writtenNote } from '../src/app/sketches.ts';
 
 test('contact destinations, the CV, and both language copies are present', () => {
   assert.ok(existsSync(`public/${profile.cvUrl}`));
@@ -76,7 +76,7 @@ test('every project and experience highlight has a described drawing in both lan
       assert.doesNotMatch(marks.map((mark) => `${mark.d}${mark.transform}`).join(), /NaN|Infinity/);
       // A drawing should finish quickly enough to be read, not waited for.
       const ends = (list) => Math.max(...list.map((mark) => mark.at + mark.lasts));
-      assert.ok(ends(marks.filter((mark) => !mark.run)) < 5.5);
+      assert.ok(ends(marks.filter((mark) => !mark.run && mark.kind !== 'pencil')) < 5.5);
       assert.ok(ends(marks) < 15);
     }
   }
@@ -183,5 +183,25 @@ test('pencil colors mark only the blocks they describe', () => {
   // Every color in use is explained in the key.
   for (const id of ['caseLens', 'coffee', 'sentinel', 'harness', 'factory', 'kern', 'forest']) {
     for (const { tone } of projectSketch(id, 'es').marks) assert.ok(!tone || translations.es.colorKey[tone]);
+  }
+});
+
+test('each pencil writes one thing at a time and stays on what it writes', () => {
+  for (const language of ['en', 'es']) {
+    const { heroNote, system } = translations[language];
+    const drawings = [[heroSketch(language), 4], [heroSketchCompact(language), 2], [asideSketch(heroNote), 1], [writtenNote(system.hint, 34, 3), 1]];
+    for (const [{ marks }, pencils] of drawings) {
+      const steps = marks.filter((mark) => mark.kind === 'pencil');
+      assert.equal(steps.filter((step) => step.role === 'arriving').length, pencils);
+      assert.equal(steps.filter((step) => step.role === 'leaving').length, pencils);
+      steps.forEach((step, i) => {
+        assert.doesNotMatch(step.d, /NaN/);
+        if (step.role !== 'arriving') assert.ok(step.at >= steps[i - 1].at + steps[i - 1].lasts - 1e-6);
+        if (step.role === 'writing') assert.ok(marks.some((mark) => mark.kind === 'text' && mark.at === step.at && mark.lasts === step.lasts));
+        if (step.role === 'drawing') assert.ok(marks.some((mark) => mark.kind === 'stroke' && mark.at === step.at && mark.d === step.d));
+      });
+    }
+    // Wrapping keeps every word of the hint.
+    assert.equal(writtenNote(system.hint, 34, 3).marks.flatMap((mark) => mark.text || []).join(' '), system.hint);
   }
 });

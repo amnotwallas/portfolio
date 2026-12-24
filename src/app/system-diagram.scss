@@ -23,7 +23,8 @@ button {
 }
 .notes .shown { visibility: visible; }
 .notes b { margin-right: 6px; text-transform: uppercase; letter-spacing: .03em; }
-.notes .hint { border-color: var(--guide); color: var(--pencil); font: 1.1rem/1.45 var(--hand); align-self: start; }
+.notes .hint { border-color: var(--guide); align-self: start; }
+.hint app-sketch { max-width: 100%; margin: 0; }
 
 @media (min-width: 700px) {
   .wide { display: block; }

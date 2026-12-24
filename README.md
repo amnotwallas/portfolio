@@ -38,6 +38,8 @@ After it is drawn, a sketch either carries a looping pulse on its links or, if i
 
 Four crosshairs draw each sketch. In the hero they are placed by hand with `trace`; elsewhere `crew()` shares the block outlines among them. `title-frame.ts` does the same for the footer frame.
 
+The handwritten notes in the hero are made by pencils. Between `pickUp` and `putDown`, lines and notes are drawn one after another with the pencil on each of them.
+
 Color has one meaning in every diagram: lilac for models and agents, orange for backend services, blue for stored data, lime for checks, and red for outside systems and failures. The key under the project sheets explains them. Pass `tone` to a block to set it.
 
 The hero blocks are buttons. `src/app/system-diagram.ts` highlights the chosen block and its links, and shows the matching note from `system.parts` in `profile.ts`.

@@ -61,17 +61,16 @@ main, .title-block { scroll-margin-top: 90px; }
 
 .hero { display: grid; gap: 30px; padding: 22px var(--gutter) 0; }
 .intro { min-width: 0; }
-.aside {
-  position: relative;
-  width: max-content;
-  margin: 0 0 22px 46px;
-  color: var(--pencil);
-  font: 1.1rem/1.2 var(--hand);
-  transform: rotate(-3deg);
-}
-.aside svg { position: absolute; top: 9px; left: -46px; width: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.aside path { stroke-dasharray: 1.01 1.01; animation: sketch-line .5s ease-out 1s both; }
-.aside path + path { animation-delay: 1.4s; }
+.defs { position: absolute; }
+#pencil { stroke: none; }
+.wood { fill: #f3d9ae; }
+.lead { fill: #1d2b26; }
+.body { fill: #ffcf4d; }
+.edge { fill: none; stroke: #c9952a; stroke-width: .8; }
+.ferrule { fill: var(--pencil); }
+.eraser { fill: var(--outside); }
+
+.aside { max-width: 100%; height: 21px; margin: 0 0 22px; transform: rotate(-3deg); }
 
 h1 {
   position: relative;
@@ -143,7 +142,6 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes grow-y { from { transform: scaleY(0); } }
 @keyframes ink { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -4% -20% 0); } }
-@keyframes sketch-line { from { stroke-dashoffset: 1.01; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .motion-toggle { display: none !important; }
