@@ -1,0 +1,41 @@
+<div class="heading">
+  <svg class="target" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v40M0 20h40M9 20a11 11 0 1 0 22 0a11 11 0 1 0-22 0" /></svg>
+  <h2 id="work-heading">{{ copy().sections.work }}</h2>
+  <span class="rule" aria-hidden="true"></span>
+  <span class="hint" aria-hidden="true">{{ copy().carouselHint }}</span>
+  <div class="controls">
+    <button type="button" aria-controls="sheets" [attr.aria-label]="copy().previous" [attr.aria-disabled]="current() === 0" (click)="go(current() - 1)">
+      <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M26 10H3m7-7-7 7 7 7" /></svg>
+    </button>
+    <span class="count" aria-hidden="true">{{ current() + 1 }} / {{ sheets().length }}</span>
+    <button type="button" aria-controls="sheets" [attr.aria-label]="copy().next" [attr.aria-disabled]="current() === sheets().length - 1" (click)="go(current() + 1)">
+      <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10h23m-7-7 7 7-7 7" /></svg>
+    </button>
+  </div>
+</div>
+<p class="visually-hidden" aria-live="polite">{{ copy().sheet }} {{ current() + 1 }} {{ copy().of }} {{ sheets().length }}: {{ sheets()[current()].title }}</p>
+
+<div id="sheets" #track class="track" role="region" tabindex="0" [attr.aria-label]="copy().carouselLabel" (scroll)="onScroll()" (keydown)="onKey($event)">
+  @for (sheet of sheets(); track sheet.id) {
+    <article
+      class="sheet"
+      [class.active]="$index === current()"
+      [attr.id]="$index === firstLab() ? 'lab' : null"
+      [attr.aria-labelledby]="'sheet-' + sheet.id"
+    >
+      <div class="paper">
+        <div class="caption">
+          <p class="stamp">{{ copy().stamps[sheet.stamp] }}</p>
+          <h3 [id]="'sheet-' + sheet.id">{{ sheet.title }}</h3>
+          <p class="summary">{{ sheet.summary }}</p>
+          <div class="links">
+            <a [href]="links[sheet.id].repository" [attr.tabindex]="$index === current() ? null : -1" [attr.aria-label]="copy().repository + ' · ' + sheet.title">{{ copy().repository }}</a>
+            <a [href]="links[sheet.id].evidence" [attr.tabindex]="$index === current() ? null : -1">{{ sheet.evidence }}</a>
+          </div>
+        </div>
+        <app-sketch class="diagram" [drawing]="sheet.drawing" [active]="$index === current()" [paused]="paused()" />
+      </div>
+      <p class="measure" aria-hidden="true"><span>{{ width() || '' }}</span></p>
+    </article>
+  }
+</div>

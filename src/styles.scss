@@ -1,42 +1,56 @@
+@font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Architects Daughter'; src: url('/fonts/architects-daughter.woff2') format('woff2'); font-display: swap; }
+
 :root {
-  color-scheme: light;
-  --paper: #f6f1e8;
-  --ink: #18201e;
-  --muted: #505d59;
-  --pine: #245449;
-  --line: #aebdb2;
-  --display: 'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+  --paper: #0b4735;
+  --sheet: #0e4f3b;
+  --face: #125643;
+  --ink: #f6fbf8;
+  --pencil: #c6e2d4;
+  --hatch: #8fc2a9;
+  --guide: #6fad91;
+  --signal: #ffe9a8;
+  --correction: #ffab99;
+  --sans: 'Noto Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --hand: 'Architects Daughter', 'Bradley Hand', 'Segoe Print', cursive;
+  --gutter: clamp(20px, 4.6vw, 84px);
   color: var(--ink);
   background: var(--paper);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; overflow: hidden; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
-::selection { background: #d0dfd5; color: var(--ink); }
-
-.static-profile {
-  max-width: 540px;
-  max-height: 100dvh;
-  overflow: auto;
-  margin-inline: auto;
-  padding: clamp(24px, 9vh, 110px) 24px 28px;
-  line-height: 1.55;
+body {
+  margin: 0;
+  overflow-x: clip;
+  /* Drafting paper: fine squares with a heavier line every five. */
+  background:
+    linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(#ffffff06 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px) 0 0 / 16px 16px;
 }
-.static-profile h1 { margin: 0; font: 700 clamp(2.5rem, 6vw, 4.8rem)/1.03 var(--display); letter-spacing: -.055em; }
-.static-profile h2 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); font-weight: 400; }
-.static-profile nav { display: flex; flex-wrap: wrap; gap: 16px; }
-.static-profile a { color: var(--pine); }
+button { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: var(--ink); text-decoration-color: var(--guide); text-decoration-thickness: 1.5px; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+::selection { background: var(--ink); color: var(--paper); }
+h2 { margin: 0; font-size: clamp(1.35rem, 2.3vw, 1.85rem); font-weight: 700; line-height: 1.2; }
 
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.static-profile { max-width: 620px; margin-inline: auto; padding: clamp(24px, 9vh, 110px) 24px 28px; }
+.static-profile h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.8rem); font-weight: 800; line-height: 1.1; }
+.static-profile h2 { margin-top: 16px; font-weight: 400; }
+.static-profile nav { display: flex; flex-wrap: wrap; gap: 16px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

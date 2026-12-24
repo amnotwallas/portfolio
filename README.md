@@ -1,6 +1,6 @@
 # Walter Ambriz — portfolio
 
-A single-screen bilingual portfolio for Walter Ambriz. The interface sits over a full-viewport forest formed by Canvas 2D particles. Work, experience, lab, and contact details open in keyboard-accessible panels while the forest keeps moving.
+A bilingual portfolio for Walter Ambriz, drawn as an engineer's blueprint. System diagrams construct themselves in order: guides, outlines, shading, connections, and handwritten notes. Projects are a horizontal set of technical sheets, each with a diagram of its real architecture.
 
 ## Stack
 
@@ -30,11 +30,23 @@ Edit `src/app/profile.ts` for the name, company, email, LinkedIn URL, CV path, a
 
 Place the finished CV at `public/cv/Walter-Ambriz-CV.pdf`. The CV control checks that a PDF exists before downloading. Until then, it shows “CV not available yet” or “CV no disponible por ahora” without navigating to a missing file.
 
+## Drawings
+
+`src/app/drafting.ts` is a small drafting kit. Its methods (`box`, `cylinder`, `arrow`, `note`, and so on) record SVG marks and the moment each one should appear. `src/app/sketches.ts` uses it to describe the hero, one diagram per project, and three details from the IBICARE work. `src/app/sketch.ts` renders a drawing and plays it with CSS once it is active and on screen.
+
+After it is drawn, a sketch either carries a looping pulse on its links or, if it calls `startRun()`, acts out its flow once with `send`, `light`, and `say`. CaseLens, Sentinel, and Agentic Factory do the latter.
+
+Four crosshairs draw each sketch. In the hero they are placed by hand with `trace`; elsewhere `crew()` shares the block outlines among them. `title-frame.ts` does the same for the footer frame.
+
+The hero blocks are buttons. `src/app/system-diagram.ts` highlights the chosen block and its links, and shows the matching note from `system.parts` in `profile.ts`.
+
+To add a project, add its copy and links in `profile.ts`, extend `ProjectId`, and add a sketch with the same id. Base the diagram on the project's own documentation or code.
+
+The fonts in `public/fonts/` are Noto Sans and Architects Daughter, both under the SIL Open Font License.
+
 ## Living Forest artwork
 
-The original drawing in `public/bonsai.png` supplies the main tree and its branch-growth guides. Two text-free landscape plates provide the portrait and wide scenery. The same Python extractor turns the source artwork into colored points. The browser builds and caches the scenery and bonsai in Canvas, then layers moving water, reflections, mist, foliage, and the raven. The JPEG is a fallback if the Canvas or main particle asset fails.
-
-See [the artwork notes](docs/redesign/README.md) for source files and regeneration, or [the extraction guide](tools/bonsai-particles/README.md) for the binary format.
+The previous version of this site used a Canvas particle landscape. Its code, artwork, and notes are in the git history at [`b8c9e25`](https://github.com/amnotwallas/portfolio/tree/b8c9e25).
 
 ## Deploy to GitHub Pages
 
@@ -44,4 +56,6 @@ The workflow runs `npm ci`, `npm test`, and a production build before uploading 
 
 ## Accessibility and performance
 
-The profile and controls are usable during assembly. Panels restore focus on close and can scroll internally on short viewports. Desktop blur stays within the open panel. Touch layouts use an opaque paper surface. The scene respects reduced motion, pauses on request, and suspends its frame loop while the document is hidden.
+All text is HTML and readable while the drawings are in progress. Each diagram has a written description in both languages. The project sheets work with touch, the previous and next buttons, and the arrow, Home, and End keys. Nothing advances on its own.
+
+The pause control freezes drawings in progress, and sheets opened while paused appear finished. With reduced motion enabled, every drawing is shown complete. Drawings that are off screen do not animate, and each one reserves its space before it starts.

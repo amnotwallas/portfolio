@@ -1,0 +1,45 @@
+/* The host reaches half a crosshair past the frame and clips the rails, so they never cause scrolling. */
+:host {
+  --reach: 14px;
+  position: absolute;
+  inset: calc(-1 * var(--reach));
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+.side { position: absolute; }
+.edge { position: absolute; background: var(--ink); }
+
+/* A rail is as long as its side and carries the crosshair on its leading end. */
+.rail { position: absolute; display: flex; opacity: 0; }
+svg { flex: none; width: calc(2 * var(--reach)); height: calc(2 * var(--reach)); fill: none; stroke: var(--signal); stroke-width: 2.1; }
+
+.top, .bottom {
+  left: var(--reach);
+  right: var(--reach);
+  --folded: scaleX(0);
+  .edge { left: -.75px; right: -.75px; top: -.75px; height: 1.5px; }
+  .rail { width: 100%; top: calc(-1 * var(--reach)); }
+}
+.left, .right {
+  top: var(--reach);
+  bottom: var(--reach);
+  --folded: scaleY(0);
+  .edge { top: -.75px; bottom: -.75px; left: -.75px; width: 1.5px; }
+  .rail { height: 100%; left: calc(-1 * var(--reach)); flex-direction: column; }
+}
+.top { top: var(--reach); --at: .1s; --back: translateX(-100%); .edge { transform-origin: left; } .rail { left: var(--reach); justify-content: flex-end; } }
+.right { right: var(--reach); --at: .22s; --back: translateY(-100%); .edge { transform-origin: top; } .rail { top: var(--reach); justify-content: flex-end; } }
+.bottom { bottom: var(--reach); --at: .34s; --back: translateX(100%); .edge { transform-origin: right; } .rail { right: var(--reach); } }
+.left { left: var(--reach); --at: .46s; --back: translateY(100%); .edge { transform-origin: bottom; } .rail { bottom: var(--reach); } }
+
+:host(.ghost) .edge { opacity: .28; }
+:host(.live) {
+  .edge { animation: extend 1.2s cubic-bezier(.5, .1, .3, 1) var(--at) both; }
+  .rail { animation: ride 1.2s cubic-bezier(.5, .1, .3, 1) var(--at) both, visit 1.7s linear var(--at) both; }
+}
+:host(.halted) * { animation-play-state: paused !important; }
+
+@keyframes extend { from { transform: var(--folded); } }
+@keyframes ride { from { transform: var(--back); } }
+@keyframes visit { 0%, 100% { opacity: 0; } 8%, 72% { opacity: 1; } }

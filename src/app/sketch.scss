@@ -1,0 +1,102 @@
+:host { display: block; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.stroke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.link { stroke-width: 2; }
+.fine { stroke-width: 1.15; stroke: var(--pencil); }
+.hatch { stroke-width: .8; stroke: var(--hatch); }
+.dot { stroke-width: 3.4; }
+.face { fill: var(--face); }
+.guide { fill: none; stroke: var(--guide); stroke-width: 1; stroke-dasharray: 5 5; }
+.pulse { stroke: var(--signal); stroke-width: 3.4; stroke-dasharray: 5 95; stroke-dashoffset: 5; visibility: hidden; }
+
+/* Shown only while a diagram acts out its flow. */
+.token, .flash { visibility: hidden; stroke: var(--signal); }
+.token { stroke-width: 5.5; stroke-dasharray: 10 4000; stroke-dashoffset: 10; }
+.flash { stroke-width: 3.2; }
+.stroke.fail { stroke: var(--correction); }
+
+/* Each step of a crosshair is its own mark, visible only while that step plays. */
+.cursor { opacity: 0; offset-rotate: 0deg; fill: none; stroke: var(--signal); stroke-width: 1.5; }
+
+.text {
+  fill: var(--ink);
+  font: 600 var(--label-size, 17px)/1 var(--sans);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.title { font-size: 31px; font-weight: 700; letter-spacing: .02em; }
+.title.large { font-size: 40px; }
+.title.small { font-size: 22px; font-weight: 700; }
+.small { font-size: var(--small-size, 14px); font-weight: 500; }
+.note { fill: var(--pencil); font: 400 var(--note-size, 17px)/1 var(--hand); text-anchor: start; }
+.note.centered { text-anchor: middle; }
+.note.strong { fill: var(--ink); font-size: 20px; }
+.dimension { fill: var(--pencil); font: 400 15px/1 var(--hand); }
+.stamp { font: 400 18px/1 var(--hand); letter-spacing: .06em; }
+
+.text.cue { visibility: hidden; fill: var(--signal); }
+.text.cue.fail { fill: var(--correction); }
+
+.ghost { opacity: .28; }
+
+.live {
+  .stroke:not(.pulse, .token, .flash) {
+    stroke-dasharray: 1.01 1.01;
+    animation: draw var(--for) cubic-bezier(.5, .1, .3, 1) var(--at) both;
+  }
+  .fill { animation: appear var(--for) ease-out var(--at) both; }
+  /* Same easing as the outlines, so the crosshair stays on the pencil tip. */
+  .cursor { animation: trace var(--for) cubic-bezier(.5, .1, .3, 1) var(--at); }
+  .cursor.arriving { animation-name: trace, appear-in; }
+  .cursor.leaving { animation-name: trace, fade-out; }
+  .token { visibility: visible; animation: carry var(--for) cubic-bezier(.4, 0, .4, 1) var(--at) both; }
+  .flash { visibility: visible; animation: flash var(--for) ease-out var(--at) both; }
+  .text.cue { visibility: visible; animation: flash var(--for) ease-out var(--at) both; }
+  .text:not(.cue) { animation: write var(--for) linear var(--at) both; }
+  .pulse { visibility: visible; animation: travel 3.4s linear var(--at) infinite both; }
+}
+.halted * { animation-play-state: paused !important; }
+
+/* Highlighting uses stroke and fill opacity because the drawing animations hold `opacity`. */
+.stroke, .text, .guide { transition: stroke .2s, stroke-opacity .2s, fill-opacity .2s; }
+.focused {
+  .stroke, .guide { stroke-opacity: .22; }
+  .text { fill-opacity: .3; }
+  .near { stroke-opacity: .75; fill-opacity: .85; }
+  .face { fill-opacity: 1; }
+  .lit { stroke-opacity: 1; fill-opacity: 1; }
+  .lit.line, .lit.link { stroke: var(--signal); }
+}
+
+@keyframes draw {
+  0% { stroke-dashoffset: 1.01; opacity: 0; }
+  5% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes trace { from { offset-distance: 0%; opacity: 1; } to { offset-distance: 100%; opacity: 1; } }
+@keyframes appear-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes carry {
+  0% { stroke-dashoffset: 10; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { stroke-dashoffset: calc(-1 * var(--route)); opacity: 0; }
+}
+@keyframes flash { 0%, 100% { opacity: 0; } 18%, 70% { opacity: 1; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -4% -20% 0); }
+}
+@keyframes travel {
+  0% { stroke-dashoffset: 5; opacity: 0; }
+  8% { opacity: 1; }
+  44% { opacity: 1; }
+  52%, 100% { stroke-dashoffset: -95; opacity: 0; }
+}

@@ -1,9 +1,11 @@
 import { Component, computed, signal, type OnDestroy } from '@angular/core';
-import { profile, translations, type Language } from './profile';
-import { BonsaiCanvas } from './bonsai-canvas';
-import { InterfaceSwarm } from './interface-swarm';
+import { profile, translations, type Language } from './profile.ts';
+import { ProjectSheets } from './project-sheets.ts';
+import { Sketch } from './sketch.ts';
+import { experienceSketches } from './sketches.ts';
+import { SystemDiagram } from './system-diagram.ts';
+import { TitleFrame } from './title-frame.ts';
 
-type Panel = 'work' | 'experience' | 'lab' | 'contact';
 const languageKey = 'portfolio-language';
 
 function loadLanguage(): Language {
@@ -16,19 +18,21 @@ function loadLanguage(): Language {
 
 @Component({
   selector: 'app-root',
-  styleUrls: ['./app.scss', './details-dialog.scss'],
+  styleUrl: './app.scss',
   templateUrl: './app.html',
-  imports: [BonsaiCanvas, InterfaceSwarm],
+  imports: [ProjectSheets, Sketch, SystemDiagram, TitleFrame],
 })
 export class App implements OnDestroy {
   protected readonly profile = profile;
   protected readonly language = signal(loadLanguage());
   protected readonly copy = computed(() => translations[this.language()]);
+  protected readonly details = computed(() => {
+    const drawings = experienceSketches(this.language());
+    return this.copy().experienceHighlights.map((highlight, i) => ({ ...highlight, drawing: drawings[i] }));
+  });
   protected readonly paused = signal(false);
-  protected readonly panel = signal<Panel>('work');
   protected readonly cvFeedback = signal('');
   protected readonly emailFeedback = signal('');
-  private panelTrigger?: HTMLElement;
   private cvFeedbackTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -43,30 +47,12 @@ export class App implements OnDestroy {
     this.language.set(language);
     document.documentElement.lang = language;
     this.cvFeedback.set('');
+    this.emailFeedback.set('');
     try {
       localStorage.setItem(languageKey, language);
     } catch {
       // Language selection is also available when storage is disabled.
     }
-  }
-
-  protected openPanel(dialog: HTMLDialogElement, panel: Panel, event: Event): void {
-    this.panelTrigger = event.currentTarget as HTMLElement;
-    this.panel.set(panel);
-    this.emailFeedback.set('');
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  }
-
-  protected openProjectLink(event: MouseEvent, href: string): void {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    window.location.assign(href);
-  }
-
-  protected restoreFocus(): void {
-    this.panelTrigger?.focus({ preventScroll: true });
-    this.panelTrigger = undefined;
   }
 
   protected async copyEmail(): Promise<void> {

@@ -1,0 +1,31 @@
+:host { display: block; min-width: 0; }
+.view { position: relative; }
+.wide { display: none; }
+.compact { max-width: 440px; margin-inline: auto; }
+
+button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.notes { display: grid; max-width: 62ch; margin: 18px auto 0; }
+.notes p {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding-left: 16px;
+  border-left: 1.5px solid var(--signal);
+  line-height: 1.55;
+  visibility: hidden;
+}
+.notes .shown { visibility: visible; }
+.notes b { margin-right: 6px; text-transform: uppercase; letter-spacing: .03em; }
+.notes .hint { border-color: var(--guide); color: var(--pencil); font: 1.1rem/1.45 var(--hand); align-self: start; }
+
+@media (min-width: 700px) {
+  .wide { display: block; }
+  .compact { display: none; }
+}

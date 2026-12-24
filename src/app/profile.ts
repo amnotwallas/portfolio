@@ -1,5 +1,7 @@
 export type Language = 'en' | 'es';
 
+export type ProjectId = 'caseLens' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern' | 'forest';
+
 export const profile = {
   name: 'Walter Ambriz',
   company: 'IBICARE',
@@ -22,6 +24,10 @@ export const profile = {
       repository: 'https://github.com/amnotwallas/sentinel',
       evidence: 'https://github.com/amnotwallas/sentinel/blob/main/docs/implementation/milestone-5.md#m5-06-integrated-acceptance-record',
     },
+    harness: {
+      repository: 'https://github.com/amnotwallas/local-agent-harness',
+      evidence: 'https://github.com/amnotwallas/local-agent-harness/blob/main/docs/evaluations.md',
+    },
     factory: {
       repository: 'https://github.com/amnotwallas/agentic-factory',
       evidence: 'https://github.com/amnotwallas/agentic-factory#qu%C3%A9-se-verific%C3%B3',
@@ -32,23 +38,42 @@ export const profile = {
     },
     forest: {
       repository: 'https://github.com/amnotwallas/portfolio',
-      evidence: 'https://github.com/amnotwallas/portfolio#living-forest-artwork',
+      evidence: 'https://github.com/amnotwallas/portfolio/blob/b8c9e25/README.md#living-forest-artwork',
     },
   },
 };
 
 export const translations = {
   en: {
-    navLabel: 'Language selection',
+    navLabel: 'Main navigation',
+    nav: { work: 'Work', lab: 'Lab', about: 'About' },
+    skip: 'Skip to content',
     languageLabel: 'Language',
-    heroLabel: 'Introduction',
+    heroNote: 'engineer / experimenter',
+    currentlyAt: 'Currently at',
+    system: {
+      label: 'System blocks',
+      hint: 'Pick a block to see the real work behind it.',
+      parts: {
+        agent: 'I traced a wrong answer from Neuroa, the IBICARE agents, to an external API that had switched from GET to POST. I fixed the integration and added regression tests.',
+        api: 'I connected the Neuroa agents to APIs that retrieve health records and schedule appointments.',
+        data: 'I enforced role permissions for users, administrators, and health professionals across the app and the agents.',
+        eval: 'I built MLflow checks in CI/CD that look for prompt regressions and tool-calling failures before deployment.',
+      },
+    },
     role: 'BACKEND & AI ENGINEER',
     intro: 'I build APIs and integrate AI agents in production.',
     summary: 'At IBICARE, I connected Neuroa agents to APIs that retrieve health records and schedule appointments.',
     homeLink: 'WA, Walter Ambriz, home',
-    detailsLabel: 'Portfolio details',
-    panelTitles: { work: 'Selected work', experience: 'Experience', lab: 'Lab', contact: 'Contact' },
-    closePanel: 'Close panel',
+    profileLinks: 'Profile links',
+    sections: { work: 'Selected work', about: 'About', contact: 'Contact' },
+    stamps: { work: 'Work', lab: 'Lab' },
+    carouselLabel: 'Project sheets',
+    carouselHint: 'swipe or use ← →',
+    previous: 'Previous sheet',
+    next: 'Next sheet',
+    sheet: 'Sheet',
+    of: 'of',
     pause: 'Pause animation',
     play: 'Play animation',
     repository: 'View repository',
@@ -74,6 +99,12 @@ export const translations = {
         evidence: 'See trace validation',
       },
       {
+        id: 'harness',
+        title: 'Local Agent Harness',
+        summary: 'A local sandbox for AIOps experiments. An agent investigates sample services, logs, and incidents with read-only tools, and repeatable scenarios evaluate how it did.',
+        evidence: 'See the evaluations',
+      },
+      {
         id: 'factory',
         title: 'Agentic Factory',
         summary: 'An experimental environment where local models propose code changes and independent tests check them. The inspector records test results and why an attempt was retried.',
@@ -88,12 +119,12 @@ export const translations = {
       {
         id: 'forest',
         title: 'Living Forest',
-        summary: 'The landscape behind this portfolio. I precompute particles from the artwork and cache Canvas layers so the scene can animate without redrawing every point.',
+        summary: 'The landscape behind the previous version of this portfolio. I precompute particles from the artwork and cache Canvas layers so the scene can animate without redrawing every point.',
         evidence: 'Read the technical notes',
       },
     ],
     companySite: 'Company website',
-    openContact: 'Contact by email',
+    titleBlock: { drawnBy: 'Drawn by', role: 'Role', email: 'Email', links: 'Links' },
     experienceHighlights: [
       {
         title: 'Evaluation before deployment.',
@@ -113,25 +144,41 @@ export const translations = {
     emailCopied: 'Email copied',
     emailCopyFailed: 'Could not copy email',
     cvUnavailable: 'CV not available yet',
-    linkedinAction: 'LinkedIn profile',
-    githubAction: 'GitHub profile',
-    experienceLabel: 'EXPERIENCE',
     experienceRole: 'Backend & AI Engineer',
     experienceSubtitle: 'Corporate health & wellbeing platform',
     experienceDate: '2025 — Present',
     companyAppAction: 'Open IBICARE app on Google Play',
   },
   es: {
-    navLabel: 'Selección de idioma',
+    navLabel: 'Navegación principal',
+    nav: { work: 'Proyectos', lab: 'Lab', about: 'Perfil' },
+    skip: 'Ir al contenido',
     languageLabel: 'Idioma',
-    heroLabel: 'Presentación',
+    heroNote: 'ingeniero / experimentador',
+    currentlyAt: 'Actualmente en',
+    system: {
+      label: 'Bloques del sistema',
+      hint: 'Elige un bloque para ver el trabajo real que hay detrás.',
+      parts: {
+        agent: 'Rastreé una respuesta incorrecta de Neuroa, los agentes de IBICARE, hasta una API externa que cambió de GET a POST. Reparé la integración y añadí pruebas de regresión.',
+        api: 'Conecté los agentes de Neuroa con APIs para consultar historiales de salud y agendar citas.',
+        data: 'Apliqué permisos por rol para usuarios, administradores y profesionales de salud en la app y en los agentes.',
+        eval: 'Integré pruebas con MLflow en CI/CD para detectar regresiones de prompts y fallos en llamadas a herramientas antes del despliegue.',
+      },
+    },
     role: 'INGENIERO BACKEND E IA',
     intro: 'Desarrollo APIs e integro agentes de IA en producción.',
     summary: 'En IBICARE, conecté los agentes de Neuroa con APIs para consultar historiales de salud y agendar citas.',
     homeLink: 'WA, Walter Ambriz, inicio',
-    detailsLabel: 'Detalles del portafolio',
-    panelTitles: { work: 'Proyectos', experience: 'Experiencia', lab: 'Laboratorio', contact: 'Contacto' },
-    closePanel: 'Cerrar panel',
+    profileLinks: 'Enlaces de perfil',
+    sections: { work: 'Proyectos', about: 'Perfil', contact: 'Contacto' },
+    stamps: { work: 'Proyecto', lab: 'Laboratorio' },
+    carouselLabel: 'Láminas de proyectos',
+    carouselHint: 'desliza o usa ← →',
+    previous: 'Lámina anterior',
+    next: 'Lámina siguiente',
+    sheet: 'Lámina',
+    of: 'de',
     pause: 'Pausar animación',
     play: 'Reproducir animación',
     repository: 'Ver repositorio',
@@ -157,6 +204,12 @@ export const translations = {
         evidence: 'Ver la validación de trazas',
       },
       {
+        id: 'harness',
+        title: 'Local Agent Harness',
+        summary: 'Entorno local para experimentos de AIOps. Un agente investiga servicios, logs e incidentes de ejemplo con herramientas de solo lectura, y escenarios repetibles evalúan su resultado.',
+        evidence: 'Ver las evaluaciones',
+      },
+      {
         id: 'factory',
         title: 'Agentic Factory',
         summary: 'Entorno experimental en el que modelos locales proponen cambios de código y pruebas independientes los verifican. El inspector registra qué pruebas pasaron y por qué se reintentó un cambio.',
@@ -171,12 +224,12 @@ export const translations = {
       {
         id: 'forest',
         title: 'Bosque vivo',
-        summary: 'El paisaje detrás de este portafolio. Precalculo las partículas a partir de la ilustración y reutilizo capas de Canvas para animar la escena sin redibujar cada punto.',
+        summary: 'El paisaje de la versión anterior de este portafolio. Precalculo las partículas a partir de la ilustración y reutilizo capas de Canvas para animar la escena sin redibujar cada punto.',
         evidence: 'Leer las notas técnicas',
       },
     ],
     companySite: 'Sitio de la empresa',
-    openContact: 'Contacto por correo',
+    titleBlock: { drawnBy: 'Dibujado por', role: 'Puesto', email: 'Correo', links: 'Enlaces' },
     experienceHighlights: [
       {
         title: 'Evaluación antes del despliegue.',
@@ -196,9 +249,6 @@ export const translations = {
     emailCopied: 'Email copiado',
     emailCopyFailed: 'No se pudo copiar el email',
     cvUnavailable: 'CV no disponible por ahora',
-    linkedinAction: 'Perfil de LinkedIn',
-    githubAction: 'Perfil de GitHub',
-    experienceLabel: 'EXPERIENCIA',
     experienceRole: 'Ingeniero Backend e IA',
     experienceSubtitle: 'Plataforma de salud y bienestar corporativo',
     experienceDate: '2025 — Presente',
