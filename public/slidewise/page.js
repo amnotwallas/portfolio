@@ -244,6 +244,15 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   $('volume').classList.add('on');
 } else show();
 
+// --- Cards that pile up: each stops a little lower, or once its end is visible ---
+const cards = [...document.querySelectorAll('.card')];
+function placeCards() {
+  cards.forEach((card, i) => card.style.setProperty('--stop', `${Math.min(24 + i * 16, innerHeight - card.offsetHeight - 20)}px`));
+}
+const resized = new ResizeObserver(placeCards);
+cards.forEach((card) => resized.observe(card));
+addEventListener('resize', placeCards);
+
 // --- Copy the commands --------------------------------------------------------
 $('copy').addEventListener('click', async () => {
   let done = 'copied';

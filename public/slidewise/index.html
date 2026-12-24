@@ -84,17 +84,21 @@
       .steps { display: grid; gap: 26px 44px; margin: 40px 0 0; padding: 0; list-style: none; }
       .steps b { display: block; color: var(--amber); font: 1.7rem/1.3 var(--hand); }
 
-      .zones, .inside, .build { padding-block: clamp(56px, 8vw, 104px); }
+      .build { padding-block: clamp(56px, 8vw, 104px); }
+
+      /* Three cards that pile up while scrolling. page.js sets --stop, so a card taller than the screen is read to its end first. */
+      .stack { display: grid; gap: 36px; padding: clamp(40px, 6vw, 72px) max(clamp(12px, 5vw, 84px), calc((100% - 1200px) / 2)); timeline-scope: --second, --third; }
+      .card { display: grid; align-content: center; min-height: min(620px, 100svh - 110px); padding: clamp(36px, 5vw, 64px) clamp(20px, 5vw, 68px); border: 2.5px solid var(--ink); border-radius: 28px 26px 30px 25px; background: var(--sheet); }
       dl { display: grid; margin: 36px 0 0; }
       dl div { display: grid; gap: 2px 40px; padding: 18px 0; border-top: 2px solid var(--line); }
       dt { font-weight: 700; }
       dd { margin: 0; max-width: 62ch; }
 
-      .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; padding-block: 48px; background: var(--amber); }
-      .facts strong { display: block; font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+      .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; background: var(--amber); }
+      .facts strong { display: block; font-size: clamp(2.6rem, 9vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
 
       .path { display: flex; flex-direction: column; gap: 30px; margin: 40px 0 0; padding: 0; list-style: none; counter-reset: none; }
-      .path li { position: relative; flex: 1; padding: 18px 20px; border: 2.5px solid var(--ink); border-radius: 14px 12px 15px 11px; background: var(--sheet); }
+      .path li { position: relative; flex: 1; padding: 18px 20px; border: 2.5px solid var(--ink); border-radius: 14px 12px 15px 11px; background: var(--paper); }
       .path li + li::before { content: '↓'; position: absolute; top: -33px; left: 50%; font: 1.6rem/1 var(--hand); }
       .path b { display: block; }
       .path span { color: var(--soft); font-size: .98rem; }
@@ -122,7 +126,6 @@
       @media (min-width: 760px) {
         .steps, .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .split { grid-template-columns: 1fr 1fr; align-items: end; }
-        .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         dl div { grid-template-columns: 220px minmax(0, 1fr); }
         .path { flex-direction: row; gap: 42px; }
         .path li + li::before { content: '→'; top: 50%; left: -36px; translate: 0 -50%; }
@@ -130,6 +133,18 @@
       @media (min-width: 1000px) {
         .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 64px; align-items: center; min-height: min(calc(100svh - 78px), 760px); padding-block: 16px 56px; }
       }
+      @media (prefers-reduced-motion: no-preference) {
+        .card { position: sticky; top: var(--stop, 24px); }
+        /* A covered card settles into the pile. Browsers without scroll timelines only pile them up. */
+        @supports (animation-timeline: view()) {
+          .facts { view-timeline: --second block; }
+          .inside { view-timeline: --third block; }
+          .zones { animation: settle-left linear both; animation-timeline: --second; animation-range: entry 20% cover 65%; }
+          .facts { animation: settle-right linear both; animation-timeline: --third; animation-range: entry 20% cover 65%; }
+        }
+      }
+      @keyframes settle-left { to { transform: scale(.95) rotate(-1.4deg); } }
+      @keyframes settle-right { to { transform: scale(.97) rotate(1.1deg); } }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { transition: none !important; }
@@ -212,7 +227,8 @@
         </ol>
       </section>
 
-      <section class="zones">
+      <div class="stack">
+      <section class="card zones">
         <h2 data-t="zonesTitle">What you can set up</h2>
         <dl>
           <div><dt data-t="gestures">Gestures</dt><dd data-t="gesturesText">Slides, swipes, taps, double taps, long presses, and clicks, with one to four fingers and optional modifier keys.</dd></div>
@@ -221,14 +237,14 @@
         </dl>
       </section>
 
-      <section class="facts" aria-label="In numbers" data-label="numbers">
+      <section class="card facts" aria-label="In numbers" data-label="numbers">
         <p><strong>2 MB</strong><span data-t="size">app size</span></p>
         <p><strong>13 MB</strong><span data-t="memory">of memory in the background</span></p>
         <p><strong>83</strong><span data-t="tests">automated tests</span></p>
         <p><strong>0</strong><span data-t="network">accounts, telemetry, or network access</span></p>
       </section>
 
-      <section class="inside">
+      <section class="card inside">
         <h2 data-t="insideTitle">From your finger to the volume</h2>
         <ol class="path">
           <li><b>macOS</b><span data-t="path1">reports where your fingers are</span></li>
@@ -242,6 +258,7 @@
           <div><h3 data-t="note3">The bug that ate double taps</h3><p data-t="note3Text">They failed only with the Accessibility permission. The app paused its own listener between taps and mistook the notice from macOS for a failure. Now it tells them apart.</p></div>
         </div>
       </section>
+      </div>
 
       <section class="build" id="build">
         <h2><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple" /></svg><span data-t="buildTitle">Build it on your Mac</span></h2>
