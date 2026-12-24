@@ -248,6 +248,46 @@ const caseLens: Sketcher = (say) => {
   ));
 };
 
+const slidewise: Sketcher = (say) => {
+  const d = new Drafter(37);
+  // Trackpad with a zone on its right edge.
+  const pad: Point[] = [[14, 34], [136, 34], [136, 108], [14, 108], [14, 34]];
+  d.area(pad);
+  d.contour(pad);
+  const zone: Point[] = [[120, 44], [132, 44], [132, 98], [120, 98], [120, 44]];
+  d.line(zone, 'fine', 0.5, 0.35);
+  d.hatch(zone.slice(1), 4, 0.8, 0.4);
+  d.pointer([106, 92], [106, 50], 0, 1);
+  d.text([75, 126], 'trackpad', 'small', 0.4);
+  d.wait(0.3).box([204, 48], 176, 46, 'MultitouchSupport', { tone: 'outside' });
+  d.wait(0.25).box([222, 146], 140, 46, say('Swift input', 'entrada Swift'), { tone: 'service' });
+  d.wait(0.2).box([18, 146], 130, 46, say('Rust engine', 'motor Rust'), { tone: 'service' });
+  d.wait(0.2).box([406, 146], 56, 46, 'JSON', { tone: 'data' });
+  d.wait(0.2).box([222, 240], 140, 46, say('Swift actions', 'acciones Swift'), { tone: 'service' });
+  d.wait(0.2);
+  [say('volume · light', 'volumen · brillo'), say('keys', 'teclas'), say('windows', 'ventanas')].forEach((output, i) => {
+    d.box([[96, 262, 366][i], 332], [148, 86, 96][i], 36, output, { shade: false });
+    d.wait(0.2);
+  });
+  d.wait(0.2);
+  d.arrow([[138, 71], [194, 71]], { flow: true });
+  d.arrow([[292, 96], [292, 136]], { flow: true });
+  d.arrow([[150, 169], [212, 169]], { both: true, flow: true });
+  d.arrow([[396, 169], [365, 169]]);
+  d.arrow([[292, 194], [292, 230]], { flow: true });
+  d.arrow([[250, 288], [180, 329]], { flow: true });
+  d.arrow([[298, 288], [304, 329]]);
+  d.arrow([[340, 288], [406, 329]]);
+  d.note([204, 28], say('private macOS API', 'API privada de macOS'));
+  d.note([404, 216], say('zones', 'zonas'), 'note', -0.05, d.clock + 0.2);
+  d.note([18, 222], say('if it fails, events', 'si falla, los eventos'), 'note', -0.05, d.clock + 0.3);
+  d.note([18, 246], say('pass through', 'siguen su curso'), 'note', -0.05, d.clock + 0.4);
+  return finish(d, 470, 380, say(
+    'Slidewise architecture. Finger positions come from the trackpad through MultitouchSupport, a private macOS framework. Swift receives them, reads the zones from a JSON file, and passes them to a gesture engine in Rust. Recognized gestures become Swift actions: volume and brightness, keys, or windows. If the engine fails, events pass through unchanged.',
+    'Arquitectura de Slidewise. Las posiciones de los dedos llegan del trackpad mediante MultitouchSupport, un framework privado de macOS. Swift las recibe, lee las zonas de un archivo JSON y las pasa a un motor de gestos en Rust. Los gestos reconocidos se convierten en acciones de Swift: volumen y brillo, teclas o ventanas. Si el motor falla, los eventos siguen su curso sin cambios.',
+  ));
+};
+
 const coffee: Sketcher = (say) => {
   const d = new Drafter(33);
   d.box([22, 40], 84, 46, say('client', 'cliente'));
@@ -456,7 +496,7 @@ const forest: Sketcher = (say) => {
   ));
 };
 
-const projects: Record<ProjectId, Sketcher> = { caseLens, coffee, sentinel, harness, factory, kern, forest };
+const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, coffee, sentinel, harness, factory, kern, forest };
 
 export const projectSketch = (id: ProjectId, language: Language): Drawing => projects[id](speaker(language));
 

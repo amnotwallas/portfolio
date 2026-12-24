@@ -46,6 +46,10 @@ The hero blocks are buttons. `src/app/system-diagram.ts` highlights the chosen b
 
 To add a project, add its copy and links in `profile.ts`, extend `ProjectId`, and add a sketch with the same id. Base the diagram on the project's own documentation or code.
 
+## Product pages
+
+`public/slidewise/` is a static page of its own, served at `https://wallas.dev/slidewise/`. It does not use Angular. The English text is in `index.html` and the Spanish text in `page.js`, under the same keys; a test checks that none is missing. The trackpad in it is a drawing that imitates the app and does not control the visitor's Mac. The project sheet links to it through `productPages` in `profile.ts`.
+
 The fonts in `public/fonts/` are Noto Sans and Architects Daughter, both under the SIL Open Font License.
 
 ## Living Forest artwork

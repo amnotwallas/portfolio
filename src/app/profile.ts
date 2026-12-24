@@ -1,6 +1,6 @@
 export type Language = 'en' | 'es';
 
-export type ProjectId = 'caseLens' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern' | 'forest';
+export type ProjectId = 'caseLens' | 'slidewise' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern' | 'forest';
 
 export const profile = {
   name: 'Walter Ambriz',
@@ -16,6 +16,10 @@ export const profile = {
     caseLens: {
       repository: 'https://github.com/amnotwallas/caselens',
       evidence: 'https://github.com/amnotwallas/caselens/blob/main/docs/api_usage.md#3-query-documents-post-query',
+    },
+    slidewise: {
+      repository: 'https://github.com/amnotwallas/slidewise',
+      evidence: 'https://github.com/amnotwallas/slidewise/blob/main/docs/TESTING.md',
     },
     coffee: {
       repository: 'https://github.com/amnotwallas/the-casa-coffee-api',
@@ -42,6 +46,8 @@ export const profile = {
       evidence: 'https://github.com/amnotwallas/portfolio/blob/b8c9e25/README.md#living-forest-artwork',
     },
   },
+  /** Projects with a page of their own, in `public/`. */
+  productPages: { slidewise: 'slidewise/' } as Partial<Record<ProjectId, string>>,
 };
 
 export const translations = {
@@ -80,12 +86,19 @@ export const translations = {
     pause: 'Pause animation',
     play: 'Play animation',
     repository: 'View repository',
+    productPage: 'Try it',
     work: [
       {
         id: 'caseLens',
         title: 'CaseLens',
         summary: 'Ask questions about legal documents and open the excerpts cited in the answer. CaseLens calls the model only when the search returns at least one excerpt.',
         evidence: 'See an answer with citations',
+      },
+      {
+        id: 'slidewise',
+        title: 'Slidewise',
+        summary: 'A native Mac app that turns the edges of the trackpad into controls, such as volume and brightness. You draw the zones in a visual editor; a Rust engine recognizes the gestures and Swift carries them out.',
+        evidence: 'See what has been tested',
       },
       {
         id: 'coffee',
@@ -187,12 +200,19 @@ export const translations = {
     pause: 'Pausar animación',
     play: 'Reproducir animación',
     repository: 'Ver repositorio',
+    productPage: 'Pruébalo',
     work: [
       {
         id: 'caseLens',
         title: 'CaseLens',
         summary: 'Consulta documentos jurídicos en lenguaje natural y abre los fragmentos citados en la respuesta. CaseLens solo llama al modelo si la búsqueda devuelve al menos un fragmento.',
         evidence: 'Ver una respuesta con citas',
+      },
+      {
+        id: 'slidewise',
+        title: 'Slidewise',
+        summary: 'App nativa para Mac que convierte los bordes del trackpad en controles, como volumen y brillo. Dibujas las zonas en un editor visual; un motor en Rust reconoce los gestos y Swift los ejecuta.',
+        evidence: 'Ver qué está probado',
       },
       {
         id: 'coffee',

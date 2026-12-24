@@ -29,6 +29,9 @@
           <h3 [id]="'sheet-' + sheet.id">{{ sheet.title }}</h3>
           <p class="summary">{{ sheet.summary }}</p>
           <div class="links">
+            @if (pages[sheet.id]; as page) {
+              <a class="page" [href]="page" [attr.tabindex]="$index === current() ? null : -1" [attr.aria-label]="copy().productPage + ' · ' + sheet.title">{{ copy().productPage }}</a>
+            }
             <a [href]="links[sheet.id].repository" [attr.tabindex]="$index === current() ? null : -1" [attr.aria-label]="copy().repository + ' · ' + sheet.title">{{ copy().repository }}</a>
             <a [href]="links[sheet.id].evidence" [attr.tabindex]="$index === current() ? null : -1">{{ sheet.evidence }}</a>
           </div>

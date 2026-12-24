@@ -16,6 +16,7 @@ export class ProjectSheets {
 
   protected readonly tones = ['ai', 'service', 'data', 'check', 'outside'] as const;
   protected readonly links = profile.projectLinks;
+  protected readonly pages = profile.productPages;
   protected readonly copy = computed(() => translations[this.language()]);
   protected readonly sheets = computed(() => {
     const { work, lab } = this.copy();
