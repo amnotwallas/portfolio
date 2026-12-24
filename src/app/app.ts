@@ -2,7 +2,7 @@ import { Component, computed, signal, type OnDestroy } from '@angular/core';
 import { profile, translations, type Language } from './profile.ts';
 import { ProjectSheets } from './project-sheets.ts';
 import { Sketch } from './sketch.ts';
-import { asideSketch, experienceSketches } from './sketches.ts';
+import { asideSketch, experienceSketches, splashSketch } from './sketches.ts';
 import { SystemDiagram } from './system-diagram.ts';
 import { TitleFrame } from './title-frame.ts';
 
@@ -27,6 +27,7 @@ export class App implements OnDestroy {
   protected readonly language = signal(loadLanguage());
   protected readonly copy = computed(() => translations[this.language()]);
   protected readonly aside = computed(() => asideSketch(this.copy().heroNote));
+  protected readonly splash = splashSketch();
   protected readonly details = computed(() => {
     const drawings = experienceSketches(this.language());
     return this.copy().experienceHighlights.map((highlight, i) => ({ ...highlight, drawing: drawings[i] }));

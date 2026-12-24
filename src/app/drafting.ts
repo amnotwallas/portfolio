@@ -67,7 +67,7 @@ const distance = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 /** Approximate width of handwriting, in ems of Architects Daughter. */
 function handWidth(text: string): number {
   return [...text].reduce((sum, letter) => {
-    if (/[iíl1I.:,j]/.test(letter)) return sum + 0.16;
+    if (/[iíl1I.:,j!¡]/.test(letter)) return sum + 0.16;
     if (/[t –]/.test(letter)) return sum + 0.39;
     if (/[mwMW]/.test(letter)) return sum + 0.84;
     return sum + (/[A-Z0-9]/.test(letter) ? 0.65 : 0.53);
@@ -75,7 +75,11 @@ function handWidth(text: string): number {
 }
 
 /** Size and spacing of the handwritten roles, matching sketch.scss. */
-const lettering = (role: string) => (role.includes('stamp') ? { size: 18, spacing: 0.06 } : { size: 17, spacing: 0 });
+const lettering = (role: string) => {
+  if (role.includes('stamp')) return { size: 18, spacing: 0.06 };
+  if (role.includes('splash')) return { size: 46, spacing: 0 };
+  return { size: 17, spacing: 0 };
+};
 export const noteWidth = (text: string) => handWidth(text) * lettering('note').size;
 
 /** Main contour of a block, which a crosshair can follow. */
@@ -452,7 +456,7 @@ export class Drafter {
     const [a, b, c, e, x, y] = transform.slice(7, -1).split(' ').map(Number);
     const { size, spacing } = lettering(role);
     const width = size * (handWidth(text) + spacing * text.length);
-    const left = /centered|stamp/.test(role) ? -width / 2 : 0;
+    const left = /centered|stamp|splash/.test(role) ? -width / 2 : 0;
     const steps = Math.max(2, Math.round(width / 13));
     const tip = (i: number): Point => {
       const [u, v] = [left + (width * i) / steps, i % 2 ? -4 : 5];

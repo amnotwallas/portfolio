@@ -10,6 +10,7 @@ export const profile = {
   email: 'hello@wallas.dev',
   linkedinUrl: 'https://www.linkedin.com/in/walterambriz',
   githubUrl: 'https://github.com/amnotwallas',
+  xUrl: 'https://x.com/notwallas',
   cvUrl: 'cv/Walter-Ambriz-CV.pdf',
   projectLinks: {
     caseLens: {
@@ -62,7 +63,7 @@ export const translations = {
       },
     },
     role: 'BACKEND & AI ENGINEER',
-    intro: 'I build APIs and integrate AI agents in production.',
+    intro: 'I build APIs and integrate AI\u00a0agents in production.',
     summary: 'At IBICARE, I connected Neuroa agents to APIs that retrieve health records and schedule appointments.',
     homeLink: 'WA, Walter Ambriz, home',
     profileLinks: 'Profile links',

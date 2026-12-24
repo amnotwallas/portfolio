@@ -173,6 +173,16 @@ export function asideSketch(text: string): Drawing {
   return finish(d, Math.ceil(54 + noteWidth(text)), 21, text);
 }
 
+/** Nickname under the name, tilted like the splash text of a game's title screen. */
+export function splashSketch(): Drawing {
+  const d = new Drafter(5);
+  // The arrow starts above the drawing, beside the end of the name.
+  d.pickUp([116, -43], 2.2).pointer([116, -43], [136, 10], -22);
+  d.text([80, 45], 'wallas!', 'splash', d.clock, '0.966 -0.259 0.259 0.966');
+  d.putDown();
+  return finish(d, 160, 79, 'wallas!');
+}
+
 /** A sentence written by hand, wrapped to a number of letters per line. */
 export function writtenNote(text: string, letters: number, at: number): Drawing {
   const lines: string[] = [];

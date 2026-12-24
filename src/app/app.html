@@ -47,7 +47,10 @@
       <div class="aside" aria-hidden="true" [style.width.px]="aside().width">
         <app-sketch [drawing]="aside()" [paused]="paused()" />
       </div>
-      <h1 id="name"><span class="ink">{{ profile.name }}.</span></h1>
+      <div class="name">
+        <h1 id="name"><span class="ink">{{ profile.name }}.</span></h1>
+        <app-sketch class="splash" [drawing]="splash" [paused]="paused()" />
+      </div>
       <p class="role"><span>{{ copy().role }}</span></p>
       <p class="statement">{{ copy().intro }}</p>
       <p class="current">{{ copy().currentlyAt }} <a href="#about">{{ profile.company }}</a></p>
@@ -118,6 +121,7 @@
       <a [href]="profile.cvUrl" download (click)="downloadCv($event)">{{ copy().downloadCv }}</a>
       <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a [href]="profile.xUrl" target="_blank" rel="noopener noreferrer">X (&#64;notwallas)</a>
     </p>
   </div>
 </footer>

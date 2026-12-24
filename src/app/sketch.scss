@@ -55,6 +55,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .dimension { fill: var(--pencil); font: 400 15px/1 var(--hand); }
 .stamp { font: 400 18px/1 var(--hand); letter-spacing: .06em; }
 
+.splash { fill: var(--splash); stroke: var(--splash); stroke-width: 1.4; font: 400 46px/1 var(--hand); filter: drop-shadow(1.5px 1.5px 0 #06291f); transform-origin: 80px 45px; }
+
 .text.cue { visibility: hidden; fill: var(--signal); }
 .text.cue.fail { fill: var(--outside); }
 .stamp.toned { fill: var(--tone); }
@@ -76,6 +78,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   .flash { visibility: visible; animation: flash var(--for) ease-out var(--at) both; }
   .text.cue { visibility: visible; animation: flash var(--for) ease-out var(--at) both; }
   .text:not(.cue) { animation: write var(--for) linear var(--at) both; }
+  /* `scale` adds to the tilt, which is in the transform attribute. */
+  .text.splash { animation: write var(--for) linear var(--at) both, throb .7s ease-in-out 4.2s infinite alternate; }
   .pulse { visibility: visible; animation: travel 3.4s linear var(--at) infinite both; }
 }
 .halted * { animation-play-state: paused !important; }
@@ -110,6 +114,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   from { clip-path: inset(-20% 100% -20% 0); }
   to { clip-path: inset(-20% -4% -20% 0); }
 }
+@keyframes throb { to { scale: 1.07; } }
 @keyframes travel {
   0% { stroke-dashoffset: 5; opacity: 0; }
   8% { opacity: 1; }

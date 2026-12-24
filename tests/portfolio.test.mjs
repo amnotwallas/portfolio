@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { profile, translations } from '../src/app/profile.ts';
-import { asideSketch, experienceSketches, heroSketch, heroSketchCompact, projectSketch, writtenNote } from '../src/app/sketches.ts';
+import { asideSketch, splashSketch, experienceSketches, heroSketch, heroSketchCompact, projectSketch, writtenNote } from '../src/app/sketches.ts';
 
 test('contact destinations, the CV, and both language copies are present', () => {
   assert.ok(existsSync(`public/${profile.cvUrl}`));
@@ -193,7 +193,7 @@ test('pencil colors mark only the blocks they describe', () => {
 test('each pencil writes one thing at a time and stays on what it writes', () => {
   for (const language of ['en', 'es']) {
     const { heroNote, system } = translations[language];
-    const drawings = [[heroSketch(language), 4], [heroSketchCompact(language), 2], [asideSketch(heroNote), 1], [writtenNote(system.hint, 34, 3), 1]];
+    const drawings = [[heroSketch(language), 4], [heroSketchCompact(language), 2], [asideSketch(heroNote), 1], [splashSketch(), 1], [writtenNote(system.hint, 34, 3), 1]];
     for (const [{ marks }, pencils] of drawings) {
       const steps = marks.filter((mark) => mark.kind === 'pencil');
       assert.equal(steps.filter((step) => step.role === 'arriving').length, pencils);
