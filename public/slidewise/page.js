@@ -5,8 +5,10 @@ const spanish = {
   title: 'Convierte los bordes del trackpad de tu Mac en controles.',
   lead: 'Desliza por un borde para el volumen y por otro para el brillo. O dibuja tus propias zonas y decide qué hacen.',
   source: 'Ver en GitHub',
+  download: 'Descargar para Mac',
+  soon: 'Aún no disponible',
   buildLink: 'Compílala en tu Mac',
-  status: 'Gratis y de código abierto, para Mac con Apple silicon y macOS 14 o posterior. Está en una etapa temprana y todavía no hay descarga.',
+  status: 'Gratis y de código abierto, para Mac con Apple silicon y macOS 14 o posterior. Está en una etapa temprana.',
   demo: 'Trackpad que puedes probar',
   volume: 'Volumen',
   brightness: 'Brillo',
@@ -252,6 +254,43 @@ function placeCards() {
 const resized = new ResizeObserver(placeCards);
 cards.forEach((card) => resized.observe(card));
 addEventListener('resize', placeCards);
+
+// --- Figures: they start far off and settle on the real value, once -----------
+const figures = [...document.querySelectorAll('.facts strong')].map((element) => {
+  const [value, unit = ''] = element.textContent.split(' ');
+  const write = (number) => (element.textContent = `${Math.round(number)} ${unit}`.trim());
+  return { from: Number(element.dataset.from), to: Number(value), write };
+});
+function settle() {
+  const began = performance.now();
+  const step = (now) => {
+    let moving = false;
+    figures.forEach(({ from, to, write }, i) => {
+      const t = Math.max(0, Math.min(1, (now - began - i * 80) / 900));
+      write(to + (from - to) * (1 - t) ** 3);
+      moving ||= t < 1;
+    });
+    if (moving) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const card = document.querySelector('.facts');
+  let ready = false;
+  const follow = () => {
+    const { top } = card.getBoundingClientRect();
+    if (top > innerHeight) return;
+    if (!ready) figures.forEach(({ from, write }) => write(from));
+    ready = true;
+    // The card has arrived once it rests on the pile, or when the page cannot scroll any further.
+    const rest = Math.max(24, parseFloat(card.style.getPropertyValue('--stop')) || 0);
+    if (top > rest + 12 && scrollY + innerHeight < document.documentElement.scrollHeight - 4) return;
+    removeEventListener('scroll', follow);
+    settle();
+  };
+  addEventListener('scroll', follow, { passive: true });
+  follow();
+}
 
 // --- Copy the commands --------------------------------------------------------
 $('copy').addEventListener('click', async () => {
