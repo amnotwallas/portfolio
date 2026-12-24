@@ -39,3 +39,9 @@
     </article>
   }
 </div>
+
+<ul class="key" [attr.aria-label]="copy().colorKeyLabel">
+  @for (tone of tones; track tone) {
+    <li [style.--tone]="'var(--' + tone + ')'">{{ copy().colorKey[tone] }}</li>
+  }
+</ul>

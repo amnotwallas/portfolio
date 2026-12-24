@@ -21,14 +21,14 @@ import { stage } from './stage.ts';
     >
       @for (mark of drawing().marks; track $index) {
         @if (mark.kind === 'text') {
-          <text [attr.class]="'text ' + mark.role + emphasis()(mark)" [attr.transform]="mark.transform" [style.--at]="mark.at + 's'" [style.--for]="mark.lasts + 's'">{{ mark.text }}</text>
+          <text [attr.class]="'text ' + mark.role + pencil(mark) + emphasis()(mark)" [attr.transform]="mark.transform" [style.--at]="mark.at + 's'" [style.--for]="mark.lasts + 's'">{{ mark.text }}</text>
         } @else if (mark.kind === 'cursor') {
           <g [attr.class]="'cursor ' + mark.role" [style.offset-path]="'path(&quot;' + mark.d + '&quot;)'" [style.--at]="mark.at + 's'" [style.--for]="mark.lasts + 's'">
             <path [attr.transform]="drawing().width < 500 ? 'scale(.75)' : null" [attr.d]="crosshair" />
           </g>
         } @else {
           <path
-            [attr.class]="mark.kind + ' ' + mark.role + emphasis()(mark)"
+            [attr.class]="mark.kind + ' ' + mark.role + pencil(mark) + emphasis()(mark)"
             [attr.d]="mark.d"
             [attr.pathLength]="mark.kind === 'fill' || mark.route ? null : mark.role === 'pulse' ? 100 : 1"
             [style.--route]="mark.route ? mark.route + 'px' : null"
@@ -57,6 +57,7 @@ export class Sketch {
     };
   });
 
+  protected readonly pencil = ({ tone }: Mark) => (tone ? ` toned ${tone}` : '');
   protected readonly crosshair = crosshair;
   protected readonly stage = stage(this.active, this.paused);
 }

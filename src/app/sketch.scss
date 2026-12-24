@@ -16,11 +16,25 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .guide { fill: none; stroke: var(--guide); stroke-width: 1; stroke-dasharray: 5 5; }
 .pulse { stroke: var(--signal); stroke-width: 3.4; stroke-dasharray: 5 95; stroke-dashoffset: 5; visibility: hidden; }
 
+/* A color always means the same thing. Labels stay white, so color is never the only clue. */
+.ai { --tone: var(--ai); }
+.data { --tone: var(--data); }
+.check { --tone: var(--check); }
+.service { --tone: var(--service); }
+.outside { --tone: var(--outside); }
+.toned.line, .toned.fine { stroke: var(--tone); }
+.toned.hatch { stroke: color-mix(in srgb, var(--tone) 70%, var(--face)); }
+.toned.face { fill: color-mix(in srgb, var(--tone) 14%, var(--face)); }
+/* These turn gray or brown over green, so their faces mix in a deeper color. */
+.ai.face { fill: color-mix(in srgb, #8f63e6 38%, var(--face)); }
+.service.face { fill: color-mix(in srgb, #c25a12 52%, var(--face)); }
+.outside.face { fill: color-mix(in srgb, #d8323c 44%, var(--face)); }
+
 /* Shown only while a diagram acts out its flow. */
 .token, .flash { visibility: hidden; stroke: var(--signal); }
 .token { stroke-width: 5.5; stroke-dasharray: 10 4000; stroke-dashoffset: 10; }
 .flash { stroke-width: 3.2; }
-.stroke.fail { stroke: var(--correction); }
+.stroke.fail { stroke: var(--outside); }
 
 /* Each step of a crosshair is its own mark, visible only while that step plays. */
 .cursor { opacity: 0; offset-rotate: 0deg; fill: none; stroke: var(--signal); stroke-width: 1.5; }
@@ -42,7 +56,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .stamp { font: 400 18px/1 var(--hand); letter-spacing: .06em; }
 
 .text.cue { visibility: hidden; fill: var(--signal); }
-.text.cue.fail { fill: var(--correction); }
+.text.cue.fail { fill: var(--outside); }
+.stamp.toned { fill: var(--tone); }
 
 .ghost { opacity: .28; }
 

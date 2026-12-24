@@ -41,26 +41,27 @@ export function heroSketch(language: Language): Drawing {
 
   // Four crosshairs outline the blocks together, each starting a moment after the last.
   d.clock = 0.4;
-  d.belongsTo('agent');
+  d.belongsTo('agent').tone = 'ai';
   d.solid([350, 283], 208, 138, 58, '', { dims: 'right', trace: [300, 200] });
   d.text([446, 218], 'AGENT', 'title large', 1, '1 -0.22 0 1');
   d.clock = 1.25;
   robot(d, [492, 152]);
   d.clock = 0.52;
-  d.belongsTo('api');
+  d.belongsTo('api').tone = 'service';
   d.solid([90, 318], 160, 88, 42, '', { dims: 'left', trace: [30, 390] });
   d.text([143, 262], 'API', 'title', 1.12, '1 -0.22 0 1');
   d.path('M186 259l-11 13 11 7M212 253l11 7-11 12M204 248l-10 32', 'line', 1.42, 0.4);
   d.clock = 0.64;
-  d.belongsTo('data');
+  d.belongsTo('data').tone = 'data';
   d.solid([350, 465], 204, 82, 56, '', { trace: [290, 540] });
   d.text([486, 394], 'DATA', 'title', 1.24, '1 -0.22 0 1');
   d.path('M382 402a21 8 0 1 0 42 0a21 8 0 1 0 -42 0V436a21 8 0 0 0 42 0V402M382 414a21 8 0 0 0 42 0M382 425a21 8 0 0 0 42 0', 'line', 1.44, 0.7);
   d.clock = 0.76;
-  d.belongsTo('eval');
+  d.belongsTo('eval').tone = 'check';
   d.solid([667, 316], 157, 84, 40, '', { dims: 'right', trace: [610, 390] });
   d.text([738, 238], 'EVAL', 'title', 1.36, '1 -0.22 0 1');
   d.path('M748 270l4 4 8-11M768 265l34-8M748 287l4 4 8-11M768 282l34-8', 'line', 1.66, 0.5);
+  d.tone = undefined;
 
   d.clock = 2.2;
   d.belongsTo('api', 'agent').arrow([[258, 238], [326, 222]], { both: true, flow: true });
@@ -108,11 +109,14 @@ export function heroSketch(language: Language): Drawing {
   d.text([872, 502], 'x', 'dimension', 3.9);
   d.text([868, 450], 'y', 'dimension', 4);
 
+  // The stamp is red, as on paper.
+  d.tone = 'outside';
   d.line([[640, 26], [862, 0]], 'fine', 3.9, 0.3);
   d.line([[640, 62], [874, 35]], 'fine', 4, 0.3);
   d.line([[652, 14], [656, 70]], 'fine', 4.1, 0.2);
   d.line([[858, -8], [863, 48]], 'fine', 4.15, 0.2);
   d.text([758, 31], say('WORK IN PROGRESS', 'OBRA EN CURSO'), 'stamp', 4.2, '1 -0.11 0.11 1');
+  d.tone = undefined;
 
   return finish(d, 890, 604, heroDescription(say));
 }
@@ -126,13 +130,13 @@ export function heroSketchCompact(language: Language): Drawing {
   d.guide([[250, 98], [346, 120]], 0.15);
 
   d.clock = 0.4;
-  d.belongsTo('agent').solid([118, 148], 136, 84, 36, 'AGENT', { trace: [84, 186] });
+  d.belongsTo('agent').solid([118, 148], 136, 84, 36, 'AGENT', { tone: 'ai', trace: [84, 186] });
   d.clock = 0.52;
-  d.belongsTo('api').solid([40, 262], 98, 58, 26, 'API', { size: 'small', trace: [10, 300] });
+  d.belongsTo('api').solid([40, 262], 98, 58, 26, 'API', { size: 'small', tone: 'service', trace: [10, 300] });
   d.clock = 0.64;
-  d.belongsTo('data').solid([134, 372], 112, 58, 30, 'DATA', { size: 'small', trace: [96, 390] });
+  d.belongsTo('data').solid([134, 372], 112, 58, 30, 'DATA', { size: 'small', tone: 'data', trace: [96, 390] });
   d.clock = 0.76;
-  d.belongsTo('eval').solid([250, 262], 98, 58, 26, 'EVAL', { size: 'small', trace: [220, 300] });
+  d.belongsTo('eval').solid([250, 262], 98, 58, 26, 'EVAL', { size: 'small', tone: 'check', trace: [220, 300] });
 
   d.clock = 2;
   d.belongsTo('api', 'agent').arrow([[56, 184], [56, 114], [82, 109]], { both: true, flow: true });
@@ -155,12 +159,12 @@ const caseLens: Sketcher = (say) => {
   const d = new Drafter(21);
   d.page([14, 30], 54, 66);
   d.text([41, 114], 'PDF · DOCX', 'small');
-  d.wait(0.3).box([114, 42], 154, 46, say('parse + chunk', 'extraer + dividir'));
-  d.wait(0.25).box([314, 42], 124, 46, 'embeddings');
+  d.wait(0.3).box([114, 42], 154, 46, say('parse + chunk', 'extraer + dividir'), { tone: 'service' });
+  d.wait(0.25).box([314, 42], 124, 46, 'embeddings', { tone: 'ai' });
   const store = d.wait(0.25).cylinder([312, 140], 116, 74, 'ChromaDB');
-  const search = d.wait(0.25).box([122, 156], 104, 46, say('search', 'búsqueda'));
-  const decision = d.wait(0.25).box([108, 262], 136, 46, say('any excerpts?', '¿fragmentos?'));
-  const model = d.wait(0.2).box([290, 262], 58, 46, 'LLM');
+  const search = d.wait(0.25).box([122, 156], 104, 46, say('search', 'búsqueda'), { tone: 'service' });
+  const decision = d.wait(0.25).box([108, 262], 136, 46, say('any excerpts?', '¿fragmentos?'), { tone: 'check' });
+  const model = d.wait(0.2).box([290, 262], 58, 46, 'LLM', { tone: 'ai' });
   const answer = d.wait(0.2).page([386, 246], 52, 70, 4);
   d.wait(0.2);
   d.arrow([[70, 65], [104, 65]], { flow: true });
@@ -202,12 +206,12 @@ const caseLens: Sketcher = (say) => {
 const coffee: Sketcher = (say) => {
   const d = new Drafter(33);
   d.box([22, 40], 84, 46, say('client', 'cliente'));
-  d.wait(0.25).box([164, 40], 136, 46, 'routers');
-  d.wait(0.2).box([164, 122], 136, 46, 'services');
-  d.wait(0.2).box([164, 204], 136, 46, 'repositories');
+  d.wait(0.25).box([164, 40], 136, 46, 'routers', { tone: 'service' });
+  d.wait(0.2).box([164, 122], 136, 46, 'services', { tone: 'service' });
+  d.wait(0.2).box([164, 204], 136, 46, 'repositories', { tone: 'service' });
   d.wait(0.2).cylinder([170, 292], 124, 74, 'PostgreSQL');
-  d.wait(0.2).box([360, 40], 86, 46, 'Firebase');
-  d.wait(0.15).box([360, 122], 86, 46, 'Groq');
+  d.wait(0.2).box([360, 40], 86, 46, 'Firebase', { tone: 'outside' });
+  d.wait(0.15).box([360, 122], 86, 46, 'Groq', { tone: 'ai' });
   d.wait(0.2);
   d.arrow([[108, 63], [154, 63]], { flow: true });
   d.arrow([[232, 88], [232, 113]], { flow: true });
@@ -232,11 +236,11 @@ const coffee: Sketcher = (say) => {
 const sentinel: Sketcher = (say) => {
   const d = new Drafter(45);
   d.box([22, 40], 76, 46, 'React');
-  const api = d.wait(0.2).box([152, 40], 96, 46, 'FastAPI');
+  const api = d.wait(0.2).box([152, 40], 96, 46, 'FastAPI', { tone: 'service' });
   const queue = d.wait(0.25).cylinder([142, 136], 116, 78, 'PostgreSQL');
-  const worker = d.wait(0.25).box([330, 152], 100, 46, 'worker');
-  const target = d.wait(0.2).box([310, 40], 140, 46, say('API under test', 'API a probar'));
-  const checks = d.wait(0.2).box([14, 262], 236, 42, say('assertions + baselines', 'aserciones + referencias'));
+  const worker = d.wait(0.25).box([330, 152], 100, 46, 'worker', { tone: 'service' });
+  const target = d.wait(0.2).box([310, 40], 140, 46, say('API under test', 'API a probar'), { tone: 'outside' });
+  const checks = d.wait(0.2).box([14, 262], 236, 42, say('assertions + baselines', 'aserciones + referencias'), { tone: 'check' });
   const tempo = d.wait(0.2).cylinder([336, 268], 88, 66, 'Tempo');
   for (let i = 0; i < 3; i++) {
     const x = 50 + i * 62;
@@ -278,9 +282,9 @@ const harness: Sketcher = (say) => {
   d.box([22, 44], 84, 52, '');
   d.line([[36, 60], [46, 69], [36, 78]], 'line', 0.5, 0.25);
   d.line([[52, 80], [68, 80]], 'line', 0.7, 0.15);
-  d.wait(0.25).box([164, 47], 98, 46, 'FastAPI');
-  d.wait(0.25).box([128, 150], 170, 60, say('agent runtime', 'agente'));
-  d.wait(0.25).box([346, 157], 96, 46, 'llama.cpp');
+  d.wait(0.25).box([164, 47], 98, 46, 'FastAPI', { tone: 'service' });
+  d.wait(0.25).box([128, 150], 170, 60, say('agent runtime', 'agente'), { tone: 'ai' });
+  d.wait(0.25).box([346, 157], 96, 46, 'llama.cpp', { tone: 'ai' });
   d.wait(0.25);
   d.region([22, 270], 420, 88, say('read-only tools', 'herramientas de solo lectura'));
   d.wait(0.2).box([28, 294], 138, 44, say('service health', 'servicios'), { shade: false });
@@ -306,12 +310,12 @@ const factory: Sketcher = (say) => {
   const d = new Drafter(69);
   d.page([20, 34], 52, 62);
   d.text([46, 114], 'issue', 'small');
-  const planner = d.wait(0.25).box([130, 42], 96, 46, 'planner');
-  const coder = d.wait(0.25).box([290, 42], 86, 46, 'coder');
+  const planner = d.wait(0.25).box([130, 42], 96, 46, 'planner', { tone: 'ai' });
+  const coder = d.wait(0.25).box([290, 42], 86, 46, 'coder', { tone: 'ai' });
   d.wait(0.3);
   d.region([158, 160], 232, 92, say('Docker, no network', 'Docker, sin red'));
-  const tests = d.wait(0.2).box([198, 184], 170, 46, say('independent tests', 'pruebas externas'));
-  const inspector = d.wait(0.3).box([222, 306], 120, 46, 'inspector');
+  const tests = d.wait(0.2).box([198, 184], 170, 46, say('independent tests', 'pruebas externas'), { tone: 'check' });
+  const inspector = d.wait(0.3).box([222, 306], 120, 46, 'inspector', { tone: 'service' });
   d.wait(0.2);
   d.arrow([[74, 65], [120, 65]], { flow: true });
   d.arrow([[228, 65], [280, 65]], { flow: true });
@@ -342,14 +346,14 @@ const factory: Sketcher = (say) => {
 const kern: Sketcher = (say) => {
   const d = new Drafter(81);
   d.box([12, 116], 122, 50, say('MCP client', 'cliente MCP'));
-  d.wait(0.25).box([194, 108], 98, 66, 'Kern MCP');
+  d.wait(0.25).box([194, 108], 98, 66, 'Kern MCP', { tone: 'service' });
   d.wait(0.3);
   d.region([336, 46], 126, 206, say('Linux host', 'equipo Linux'));
   ['CPU · RAM', say('processes', 'procesos'), say('sensors', 'sensores'), 'systemd'].forEach((unit, i) => {
     d.box([346, 60 + i * 46], 106, 36, unit, { shade: false });
     d.wait(0.14);
   });
-  d.wait(0.2).box([184, 280], 112, 46, 'llama.cpp');
+  d.wait(0.2).box([184, 280], 112, 46, 'llama.cpp', { tone: 'ai' });
   d.wait(0.3);
   d.arrow([[136, 141], [184, 141]], { both: true, flow: true });
   d.arrow([[294, 141], [333, 141]], { flow: true });
@@ -372,7 +376,7 @@ const forest: Sketcher = (say) => {
   d.page([20, 40], 92, 104, 0);
   d.path('M64 132C60 116 74 108 66 92C62 84 54 82 50 78M66 96C72 86 82 88 88 80', 'line', 0.4, 0.5);
   d.path('M36 78q-4 -12 10 -14q6 -10 18 -4q10 -6 14 4M74 80q2 -10 12 -8q12 -2 10 8q-6 8 -18 4zM36 78q12 8 26 2', 'line', 0.7, 0.6);
-  d.wait(0.4).box([176, 68], 114, 48, say('extractor', 'extractor'));
+  d.wait(0.4).box([176, 68], 114, 48, say('extractor', 'extractor'), { tone: 'service' });
   d.wait(0.3);
   for (let i = 0; i < 42; i++) {
     const [column, row] = [i % 7, Math.floor(i / 7)];
@@ -416,20 +420,20 @@ const details: Sketcher[] = [
   (say) => {
     const d = new Drafter(105);
     d.region([108, 44], 124, 84, 'CI/CD');
-    d.wait(0.2).box([124, 64], 94, 46, 'MLflow');
+    d.wait(0.2).box([124, 64], 94, 46, 'MLflow', { tone: 'check' });
     d.wait(0.3);
     d.note([4, 82], 'prompt');
     d.arrow([[66, 87], [112, 87]], { flow: true });
     d.arrow([[220, 76], [262, 56]], { flow: true });
     d.arrow([[220, 100], [262, 122]]);
     d.tick([270, 48], d.clock + 0.3);
-    d.cross([270, 118], d.clock + 0.3);
+    d.cross([270, 118], d.clock + 0.3, 'line fail');
     return finish(d, 300, 160, say('A prompt passes through an MLflow check in CI/CD before deployment.', 'Un prompt pasa por una prueba de MLflow en CI/CD antes del despliegue.'));
   },
   (say) => {
     const d = new Drafter(117);
-    d.box([12, 56], 78, 48, 'Neuroa');
-    d.wait(0.2).box([178, 56], 116, 48, say('external API', 'API externa'));
+    d.box([12, 56], 78, 48, 'Neuroa', { tone: 'ai' });
+    d.wait(0.2).box([178, 56], 116, 48, say('external API', 'API externa'), { tone: 'outside' });
     d.wait(0.3);
     d.arrow([[92, 82], [168, 82]], { flow: true });
     d.note([112, 62], 'GET', 'note', 0);
@@ -445,7 +449,7 @@ const details: Sketcher[] = [
       d.note([32, y], role, 'note', 0, 0.2 + i * 0.15);
       d.line([[120, y], [140, 82]], 'fine', 0.7 + i * 0.12, 0.3);
     });
-    d.wait(0.7).box([150, 58], 62, 48, say('role', 'rol'));
+    d.wait(0.7).box([150, 58], 62, 48, say('role', 'rol'), { tone: 'check' });
     d.wait(0.3);
     d.arrow([[214, 74], [244, 54]], { flow: true });
     d.arrow([[214, 92], [244, 114]], { flow: true });

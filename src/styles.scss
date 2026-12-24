@@ -11,7 +11,13 @@
   --hatch: #8fc2a9;
   --guide: #6fad91;
   --signal: #ffe9a8;
-  --correction: #ffab99;
+  /* Pencil colors for the diagrams: models and agents, stored data, checks,
+     backend services, and outside systems. Failures share the last one. */
+  --ai: #d3baff;
+  --data: #9bdcff;
+  --check: #d2ec84;
+  --service: #ffb866;
+  --outside: #ff958c;
   --sans: 'Noto Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --hand: 'Architects Daughter', 'Bradley Hand', 'Segoe Print', cursive;
   --gutter: clamp(20px, 4.6vw, 84px);

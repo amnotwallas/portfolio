@@ -164,3 +164,24 @@ test('up to four crosshairs share the blocks of every other drawing', () => {
     }
   }
 });
+
+test('pencil colors mark only the blocks they describe', () => {
+  const toned = (drawing, tone) => drawing.marks.filter((mark) => mark.tone === tone);
+  for (const drawing of [heroSketch('en'), heroSketchCompact('en')]) {
+    for (const [part, tone] of [['agent', 'ai'], ['api', 'service'], ['data', 'data'], ['eval', 'check']]) {
+      assert.ok(toned(drawing, tone).length > 0);
+      assert.ok(toned(drawing, tone).every((mark) => mark.parts?.length === 1 && mark.parts[0] === part));
+    }
+  }
+  const labels = (id, tone) => toned(projectSketch(id, 'en'), tone).flatMap((mark) => mark.text || []);
+  assert.deepEqual(labels('factory', 'ai'), ['planner', 'coder']);
+  assert.deepEqual(labels('factory', 'check'), ['independent tests']);
+  assert.deepEqual(labels('sentinel', 'data'), ['PostgreSQL', 'Tempo']);
+  assert.deepEqual(labels('caseLens', 'check'), ['any excerpts?']);
+  assert.deepEqual(labels('sentinel', 'outside'), ['API under test']);
+  assert.deepEqual(labels('coffee', 'service'), ['routers', 'services', 'repositories']);
+  // Every color in use is explained in the key.
+  for (const id of ['caseLens', 'coffee', 'sentinel', 'harness', 'factory', 'kern', 'forest']) {
+    for (const { tone } of projectSketch(id, 'es').marks) assert.ok(!tone || translations.es.colorKey[tone]);
+  }
+});

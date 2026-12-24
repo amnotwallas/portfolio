@@ -14,6 +14,7 @@ export class ProjectSheets {
   readonly language = input.required<Language>();
   readonly paused = input(false);
 
+  protected readonly tones = ['ai', 'service', 'data', 'check', 'outside'] as const;
   protected readonly links = profile.projectLinks;
   protected readonly copy = computed(() => translations[this.language()]);
   protected readonly sheets = computed(() => {

@@ -4,10 +4,14 @@
  */
 export type Point = readonly [number, number];
 
+/** Pencil colors, each with one meaning in every drawing. Everything else is white. */
+export type Tone = 'ai' | 'data' | 'check' | 'service' | 'outside';
+
 export interface Mark {
   kind: 'stroke' | 'fill' | 'text' | 'cursor';
   /** Visual role, used as a CSS class. */
   role: string;
+  tone?: Tone;
   /** Seconds after the drawing starts. */
   at: number;
   /** Seconds the mark takes to appear. */
@@ -73,6 +77,8 @@ export class Drafter {
   readonly marks: Mark[] = [];
   readonly hotspots: Hotspot[] = [];
   clock = 0;
+  /** Pencil color of the marks that follow. A block's own tone applies only to that block. */
+  tone?: Tone;
   private parts?: string[];
   private running = false;
   private readonly outlines: Outline[] = [];
@@ -167,8 +173,10 @@ export class Drafter {
    * Solid block in oblique projection. `origin` is the front face's lower left corner.
    * With `trace`, a crosshair comes from that point to draw the front face.
    */
-  solid(origin: Point, width: number, height: number, depth: number, title: string, options: { size?: string; dims?: 'left' | 'right'; trace?: Point } = {}): Block {
+  solid(origin: Point, width: number, height: number, depth: number, title: string, options: { size?: string; dims?: 'left' | 'right'; trace?: Point; tone?: Tone } = {}): Block {
     const start = this.clock;
+    const previous = this.tone;
+    this.tone = options.tone ?? previous;
     const face = (u: number, v: number): Point => [origin[0] + width * u, origin[1] + width * u * slope - height * v];
     const back = ([x, y]: Point): Point => [x + receding[0] * depth, y + receding[1] * depth];
     const [bl, br, tr, tl] = [face(0, 0), face(1, 0), face(1, 1), face(0, 1)];
@@ -185,6 +193,7 @@ export class Drafter {
     this.hatch(side, 5, start + 0.75, 0.8);
     this.hatch(top, 5, start + 0.95, 0.8);
     this.text(face(0.5, 0.5), title, `title ${options.size ?? ''}`.trim(), start + 0.6, `1 ${slope} 0 1`);
+    this.tone = previous;
 
     if (this.parts?.length === 1) {
       const [x, y] = [back(bl)[0], back(tr)[1]];
@@ -202,8 +211,10 @@ export class Drafter {
   }
 
   /** Flat component box with a shaded edge, for diagrams that need upright labels. */
-  box([x, y]: Point, width: number, height: number, title: string, options: { role?: string; shade?: boolean } = {}): Block {
+  box([x, y]: Point, width: number, height: number, title: string, options: { role?: string; shade?: boolean; tone?: Tone } = {}): Block {
     const start = this.clock;
+    const previous = this.tone;
+    this.tone = options.tone ?? previous;
     const edge = 7;
     const outline: Point[] = [[x, y], [x + width, y], [x + width, y + height], [x, y + height], [x, y]];
     if (options.shade !== false) {
@@ -218,12 +229,15 @@ export class Drafter {
     this.area(outline, 'face', start + 0.1);
     this.contour(outline, start);
     this.text([x + width / 2, y + height / 2 + 1], title, options.role ?? 'label', start + 0.35);
+    this.tone = previous;
     return { face: (u, v) => [x + width * u, y + height * (1 - v)], outline: closed(outline) };
   }
 
-  /** Data store. */
+  /** Data store, always in the data color. */
   cylinder([x, y]: Point, width: number, height: number, title: string): Block {
     const start = this.clock;
+    const previous = this.tone;
+    this.tone = 'data';
     const r = round(width / 2);
     const lip = round(Math.min(12, height / 5));
     const [bottom, right] = [round(y + height), round(x + width)];
@@ -233,6 +247,7 @@ export class Drafter {
     this.path(`M${x} ${y + lip}V${bottom - lip}A${r} ${lip} 0 0 0 ${right} ${bottom - lip}V${y + lip}`, 'line', start + 0.25, 0.5);
     this.follow([x, y + lip], [right, y + lip], start + 0.25, 0.5);
     this.text([x + width / 2, y + height / 2 + lip / 2 + 1], title, 'label', start + 0.45);
+    this.tone = previous;
     return { face: (u, v) => [x + width * u, y + height * (1 - v)], outline: body };
   }
 
@@ -376,7 +391,7 @@ export class Drafter {
   }
 
   private add(mark: Mark): void {
-    this.marks.push({ ...mark, ...(this.parts && { parts: this.parts }), ...(this.running && { run: true }) });
+    this.marks.push({ ...mark, ...(this.parts && { parts: this.parts }), ...(this.tone && { tone: this.tone }), ...(this.running && { run: true }) });
   }
 
   private dimension(from: Point, to: Point, label: string, at: number, outside = 1): void {
