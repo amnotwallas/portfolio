@@ -73,27 +73,28 @@ export function heroSketch(language: Language): Drawing {
 
   // Four pencils fill in the margins, one per group of notes.
   d.clock = 2;
-  const todo: [string, boolean][] = [
-    [say('v0: core flow', 'v0: flujo base'), true],
-    [say('evals + metrics', 'evals + métricas'), false],
-    [say('prod hardening', 'listo para prod'), false],
+  // The notes restate the IBICARE work that the blocks and the About section describe.
+  const done = [
+    say('APIs connected', 'APIs conectadas'),
+    say('roles enforced', 'permisos por rol'),
+    say('evals in CI/CD', 'evals en CI/CD'),
   ];
   d.pickUp([44, 27]);
-  todo.forEach(([text, done], i) => {
+  done.forEach((text, i) => {
     const [x, y] = [44 + i * 4, 32 + i * 28];
     d.line([[x, y - 5], [x + 12, y - 7], [x + 13, y + 5], [x + 1, y + 7], [x, y - 5]], 'fine', d.clock, 0.2);
-    if (done) d.line([[x + 3, y - 1], [x + 7, y + 4], [x + 17, y - 11]], 'line', d.clock, 0.15);
+    d.line([[x + 3, y - 1], [x + 7, y + 4], [x + 17, y - 11]], 'line', d.clock, 0.15);
     d.note([x + 25, y], text, 'note', -0.1);
   });
   d.putDown();
-  const plan = [
-    say('integrate agent', 'integrar agente'),
-    say('define evals', 'definir evals'),
-    say('tune prompts?', '¿ajustar prompts?'),
-    say('measure impact', 'medir impacto'),
+  const incident = [
+    say('wrong answer', 'mala respuesta'),
+    say('GET, now POST', 'GET, ahora POST'),
+    say('fixed the call', 'llamada reparada'),
+    say('added tests', 'pruebas añadidas'),
   ];
   d.pickUp([6, 452], 1.7);
-  plan.forEach((text, i) => d.note([6 + i * 2, 452 + i * 27], `– ${text}`, 'note', -0.1));
+  incident.forEach((text, i) => d.note([6 + i * 2, 452 + i * 27], `– ${text}`, 'note', -0.1));
   d.pointer([172, 496], [214, 448], 14);
   d.putDown();
 
@@ -115,14 +116,14 @@ export function heroSketch(language: Language): Drawing {
   d.text([872, 502], 'x', 'dimension', 3.9);
   d.text([868, 450], 'y', 'dimension', 4);
 
-  // The stamp is red, as on paper.
-  d.tone = 'outside';
+  // The stamp shares the color of the checks that passed.
+  d.tone = 'check';
   d.pickUp([640, 26], 2.3);
   d.line([[640, 26], [862, 0]], 'fine', 3.9, 0.3);
   d.line([[640, 62], [874, 35]], 'fine', 4, 0.3);
   d.line([[652, 14], [656, 70]], 'fine', 4.1, 0.2);
   d.line([[858, -8], [863, 48]], 'fine', 4.15, 0.2);
-  d.text([758, 31], say('WORK IN PROGRESS', 'OBRA EN CURSO'), 'stamp', d.clock, '1 -0.11 0.11 1');
+  d.text([758, 31], say('IN PRODUCTION', 'EN PRODUCCIÓN'), 'stamp', d.clock, '1 -0.11 0.11 1');
   d.putDown();
   d.tone = undefined;
 
@@ -154,7 +155,7 @@ export function heroSketchCompact(language: Language): Drawing {
   d.belongsTo('data', 'eval').arrow([[252, 330], [300, 320], [300, 262]], { flow: true });
   d.belongsTo();
 
-  d.pickUp([262, 34], 2.2).note([262, 34], say('v0: core flow', 'v0: flujo base'), 'note', -0.08);
+  d.pickUp([262, 34], 2.2).note([262, 34], say('in production', 'en producción'), 'note', -0.08);
   d.putDown().pickUp([6, 14], 2.4);
   [say('build,', 'crear,'), say('test,', 'probar,'), say('iterate', 'iterar')].forEach((text, i) =>
     d.note([6, 14 + i * 23], text, 'note', -0.08));

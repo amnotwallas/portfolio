@@ -169,8 +169,12 @@ test('pencil colors mark only the blocks they describe', () => {
   const toned = (drawing, tone) => drawing.marks.filter((mark) => mark.tone === tone);
   for (const drawing of [heroSketch('en'), heroSketchCompact('en')]) {
     for (const [part, tone] of [['agent', 'ai'], ['api', 'service'], ['data', 'data'], ['eval', 'check']]) {
-      assert.ok(toned(drawing, tone).length > 0);
-      assert.ok(toned(drawing, tone).every((mark) => mark.parts?.length === 1 && mark.parts[0] === part));
+      // The stamp belongs to no block and borrows the color of the checks.
+      const onBlocks = toned(drawing, tone).filter((mark) => mark.parts);
+      assert.ok(onBlocks.length > 0);
+      assert.ok(onBlocks.every((mark) => mark.parts.length === 1 && mark.parts[0] === part));
+      const loose = toned(drawing, tone).filter((mark) => !mark.parts).flatMap((mark) => mark.text || []);
+      assert.deepEqual(loose, tone === 'check' && drawing.width > 500 ? ['IN PRODUCTION'] : []);
     }
   }
   const labels = (id, tone) => toned(projectSketch(id, 'en'), tone).flatMap((mark) => mark.text || []);
