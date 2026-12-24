@@ -6,9 +6,13 @@ const spanish = {
   lead: 'Desliza por un borde para el volumen y por otro para el brillo. O dibuja tus propias zonas y decide qué hacen.',
   source: 'Ver en GitHub',
   download: 'Descargar para Mac',
-  soon: 'Aún no disponible',
   buildLink: 'Compílala en tu Mac',
-  status: 'Gratis y de código abierto, para Mac con Apple silicon y macOS 14 o posterior. Está en una etapa temprana.',
+  status: 'Gratis, de código abierto y en una etapa temprana. Para Mac con Apple silicon y macOS 14 o posterior. macOS la bloquea la primera vez:',
+  installLink: 'cómo abrirla',
+  installTitle: 'Instálala',
+  install1: 'Descarga el archivo .zip, ábrelo y mueve Slidewise a Aplicaciones.',
+  install2: 'Abre Slidewise. macOS la va a bloquear, porque Apple no la ha notarizado.',
+  install3: 'Si confías en ella, ve a Configuración del Sistema → Privacidad y seguridad y elige Abrir de todos modos.',
   demo: 'Trackpad que puedes probar',
   volume: 'Volumen',
   brightness: 'Brillo',
@@ -274,22 +278,26 @@ function settle() {
   };
   requestAnimationFrame(step);
 }
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const card = document.querySelector('.facts');
-  let ready = false;
-  const follow = () => {
+/** Calls `seen` when the card enters the screen and `placed` once it rests on the pile, or when the page cannot scroll any further. */
+function follow(card, seen, placed) {
+  let entered = false;
+  const check = () => {
     const { top } = card.getBoundingClientRect();
     if (top > innerHeight) return;
-    if (!ready) figures.forEach(({ from, write }) => write(from));
-    ready = true;
-    // The card has arrived once it rests on the pile, or when the page cannot scroll any further.
+    if (!entered) seen();
+    entered = true;
     const rest = Math.max(24, parseFloat(card.style.getPropertyValue('--stop')) || 0);
     if (top > rest + 12 && scrollY + innerHeight < document.documentElement.scrollHeight - 4) return;
-    removeEventListener('scroll', follow);
-    settle();
+    removeEventListener('scroll', check);
+    placed();
   };
-  addEventListener('scroll', follow, { passive: true });
-  follow();
+  addEventListener('scroll', check, { passive: true });
+  check();
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  follow(document.querySelector('.facts'), () => figures.forEach(({ from, write }) => write(from)), settle);
+  const path = document.querySelector('.path');
+  follow(document.querySelector('.inside'), () => path.classList.add('waiting'), () => path.classList.replace('waiting', 'run'));
 }
 
 // --- Copy the commands --------------------------------------------------------

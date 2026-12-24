@@ -54,8 +54,8 @@
       .actions { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; margin-top: 28px; }
       .button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 12px; background: var(--ink); color: var(--on-slab); font-weight: 700; text-decoration: none; }
       .button:hover { background: #41445a; }
-      .soon, .soon:hover { border: 2px dashed #8b7d62; background: none; color: var(--soft); line-height: 1.25; cursor: default; }
-      .soon small { display: block; font-size: .82rem; font-weight: 400; }
+      .second { border: 2px solid var(--ink); background: none; color: var(--ink); }
+      .second:hover { background: var(--sheet); }
       .plain { display: inline-flex; align-items: center; min-height: 44px; }
       .mark { flex: none; width: 1em; height: 1em; margin-right: .4em; fill: currentColor; }
       h2 .mark { vertical-align: -.06em; }
@@ -104,6 +104,17 @@
       .path li + li::before { content: '↓'; position: absolute; top: -33px; left: 50%; font: 1.6rem/1 var(--hand); }
       .path b { display: block; }
       .path span { color: var(--soft); font-size: .98rem; }
+      .level { display: block; height: 8px; margin-top: 12px; border-radius: 4px; background: linear-gradient(var(--ink) 0 0) 0 / 75% 100% no-repeat #2b2d3a38; }
+      /* A touch goes from box to box and ends up raising the volume. */
+      .path li + li::after { content: ''; position: absolute; top: -36px; left: 50%; width: 16px; height: 16px; margin-left: -2px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--amber); opacity: 0; }
+      .path.waiting .level { background-size: 30% 100%; }
+      .path.run li { animation: light .9s ease-out calc(var(--i) * .8s) backwards; }
+      .path.run li + li::after { animation: hop .42s ease-in-out calc(var(--i) * .8s - .4s); }
+      .path.run .level { animation: raise .9s ease-out 2.6s backwards; }
+      .path li:nth-child(1) { --i: 0; } .path li:nth-child(2) { --i: 1; } .path li:nth-child(3) { --i: 2; } .path li:nth-child(4) { --i: 3; }
+      @keyframes light { 0%, 100% { background-color: var(--paper); } 18%, 45% { background-color: var(--amber); } }
+      @keyframes hop { 0% { opacity: 1; transform: none; } 99% { opacity: 1; transform: var(--hop, translateY(24px)); } 100% { opacity: 0; } }
+      @keyframes raise { from { background-size: 30% 100%; } }
       .notes { display: grid; gap: 30px 60px; margin-top: 48px; }
       .notes p { margin-top: 8px; }
 
@@ -112,6 +123,9 @@
       pre { flex: 1 1 260px; margin: 0; overflow-x: auto; font: .98rem/1.7 ui-monospace, Menlo, Consolas, monospace; }
       .command button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--amber); color: var(--ink); font: 700 1rem 'Noto Sans', Arial, sans-serif; cursor: pointer; }
       .build p { max-width: 62ch; margin-top: 18px; }
+      .install { max-width: 62ch; margin: 24px 0 0; padding-left: 1.4em; }
+      .install li { padding-left: 8px; margin-top: 12px; }
+      .install li::marker { font: 1.4rem var(--hand); }
       footer { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; padding-block: 26px; border-top: 2px solid var(--line); }
       footer p { margin-right: auto; }
       footer a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -131,6 +145,7 @@
         dl div { grid-template-columns: 220px minmax(0, 1fr); }
         .path { flex-direction: row; gap: 42px; }
         .path li + li::before { content: '→'; top: 50%; left: -36px; translate: 0 -50%; }
+        .path li + li::after { --hop: translateX(30px); top: calc(50% - 13px); left: -46px; margin: 0; }
       }
       @media (min-width: 1000px) {
         .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 64px; align-items: center; min-height: min(calc(100svh - 78px), 760px); padding-block: 16px 56px; }
@@ -169,12 +184,11 @@
           <h1 data-t="title">Turn the edges of your Mac trackpad into controls.</h1>
           <p class="lead" data-t="lead">Slide along one edge for the volume, along another for the brightness. Or draw your own zones and decide what they do.</p>
           <div class="actions">
-            <a class="button" href="https://github.com/amnotwallas/slidewise"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#github" /></svg><span data-t="source">View it on GitHub</span></a>
-            <!-- When a build is published: make this an <a class="button" href="…/releases/latest/download/…"> and drop the second line. -->
-            <span class="button soon"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3h3v9.2l3.4-3.4 2.1 2.1-7 7-7-7 2.1-2.1 3.4 3.4zM4 19h16v3H4z" /></svg><span><span data-t="download">Download for Mac</span> <small data-t="soon">Not available yet</small></span></span>
+            <a class="button" href="https://github.com/amnotwallas/slidewise/releases/latest"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3h3v9.2l3.4-3.4 2.1 2.1-7 7-7-7 2.1-2.1 3.4 3.4zM4 19h16v3H4z" /></svg><span data-t="download">Download for Mac</span></a>
+            <a class="button second" href="https://github.com/amnotwallas/slidewise"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#github" /></svg><span data-t="source">View it on GitHub</span></a>
             <a class="plain" href="#build"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple" /></svg><span data-t="buildLink">Build it on your Mac</span></a>
           </div>
-          <p class="status" data-t="status">Free and open source, for Apple silicon Macs with macOS 14 or later. It is in early development.</p>
+          <p class="status"><span data-t="status">Free, open source, and in early development. For Apple silicon Macs with macOS 14 or later. macOS blocks it the first time:</span> <a href="#install" data-t="installLink">how to open it</a>.</p>
         </div>
         <div class="demo">
           <svg viewBox="0 0 640 612" role="group" aria-label="Trackpad you can try" data-label="demo">
@@ -244,7 +258,7 @@
       <section class="card facts" aria-label="In numbers" data-label="numbers">
         <p><strong data-from="20">2 MB</strong><span data-t="size">app size</span></p>
         <p><strong data-from="60">13 MB</strong><span data-t="memory">of memory in the background</span></p>
-        <p><strong data-from="0">83</strong><span data-t="tests">automated tests</span></p>
+        <p><strong data-from="0">84</strong><span data-t="tests">automated tests</span></p>
         <p><strong data-from="5">0</strong><span data-t="network">accounts, telemetry, or network access</span></p>
       </section>
 
@@ -254,7 +268,7 @@
           <li><b>macOS</b><span data-t="path1">reports where your fingers are</span></li>
           <li><b>Swift</b><span data-t="path2">hands each touch to the engine</span></li>
           <li><b>Rust</b><span data-t="path3">finds the zone and the gesture</span></li>
-          <li><b>Swift</b><span data-t="path4">carries out the action</span></li>
+          <li><b>Swift</b><span data-t="path4">carries out the action</span><i class="level"></i></li>
         </ol>
         <div class="notes">
           <div><h3 data-t="note1">Normal use comes first</h3><p data-t="note1Text">Slidewise listens to pointer events only while a touch may need it. If the engine fails, every event passes through unchanged.</p></div>
@@ -263,6 +277,15 @@
         </div>
       </section>
       </div>
+
+      <section class="build" id="install">
+        <h2 data-t="installTitle">Install it</h2>
+        <ol class="install">
+          <li data-t="install1">Download the .zip file, open it, and move Slidewise to Applications.</li>
+          <li data-t="install2">Open Slidewise. macOS will block it, because Apple has not notarized it.</li>
+          <li data-t="install3">If you trust it, go to System Settings → Privacy &amp; Security and choose Open Anyway.</li>
+        </ol>
+      </section>
 
       <section class="build" id="build">
         <h2><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple" /></svg><span data-t="buildTitle">Build it on your Mac</span></h2>
