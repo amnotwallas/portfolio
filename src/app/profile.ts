@@ -86,7 +86,7 @@ export const translations = {
     pause: 'Pause animation',
     play: 'Play animation',
     repository: 'View repository',
-    productPage: 'Try it',
+    productPage: 'Open',
     work: [
       {
         id: 'caseLens',
@@ -200,7 +200,7 @@ export const translations = {
     pause: 'Pausar animación',
     play: 'Reproducir animación',
     repository: 'Ver repositorio',
-    productPage: 'Pruébalo',
+    productPage: 'Abrir',
     work: [
       {
         id: 'caseLens',

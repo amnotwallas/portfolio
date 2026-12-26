@@ -73,7 +73,9 @@ h3 { margin: 10px 0 0; font-size: clamp(1.6rem, 2.7vw, 2.35rem); font-weight: 70
 .summary { max-width: 42ch; margin: 14px 0 0; line-height: 1.6; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
-.links .page { font-weight: 700; }
+/* The one project with a page of its own gets a button, above the plain links. */
+.page { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px; padding: 0 22px; border-radius: 10px; background: var(--splash); color: var(--paper); font-weight: 700; text-decoration: none; transition: transform .2s, background-color .2s; }
+.page:hover { background: var(--signal); transform: translateY(-2px); }
 .diagram { width: 100%; max-width: 620px; margin-inline: auto; }
 
 .measure {
