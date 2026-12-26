@@ -82,7 +82,10 @@
       .slab { background: var(--slab); color: var(--on-slab); padding-block: clamp(56px, 8vw, 104px); }
       .slab p { color: #d9d3c6; }
       .split { display: grid; gap: 18px 60px; }
-      .editor { display: block; width: 100%; height: auto; margin-top: 40px; border-radius: 2.5% / 4.1%; }
+      .editor { display: block; width: 100%; height: auto; margin-top: 40px; border-radius: 2.5% / 3.9%; }
+      .radial { display: grid; gap: 32px 60px; align-items: center; margin-top: clamp(56px, 8vw, 104px); }
+      .radial p { margin-top: 18px; max-width: 48ch; }
+      .radial img { display: block; width: 100%; height: auto; border-radius: 20px; }
       .steps { display: grid; gap: 26px 44px; margin: 40px 0 0; padding: 0; list-style: none; }
       .steps b { display: block; color: var(--amber); font: 1.7rem/1.3 var(--hand); }
 
@@ -142,6 +145,7 @@
       @media (min-width: 760px) {
         .steps, .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .split { grid-template-columns: 1fr 1fr; align-items: end; }
+        .radial { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
         dl div { grid-template-columns: 220px minmax(0, 1fr); }
         .path { flex-direction: row; gap: 42px; }
         .path li + li::before { content: '→'; top: 50%; left: -36px; translate: 0 -50%; }
@@ -235,30 +239,39 @@
       <section class="slab">
         <div class="split">
           <h2 data-t="editorTitle">Draw your trackpad the way you use it.</h2>
-          <p data-t="editorText">The editor shows it to scale, in millimeters, with a grid, alignment guides, and undo. It also warns you when a zone conflicts with a macOS gesture.</p>
+          <p data-t="editorText">The editor shows it to scale, in millimeters, with a grid, alignment guides, and undo. Drag components and actions from a tray: it draws the path of each gesture, and warns you when there is no room for it or when a zone conflicts with a macOS gesture.</p>
         </div>
-        <img class="editor" src="/slidewise/editor.jpg" width="1740" height="1050" loading="lazy" alt="The Slidewise editor: profiles on the left, a trackpad with colored zones in the center, and the settings of the volume zone on the right." data-alt="editorAlt" />
+        <img class="editor" src="/slidewise/editor.jpg" width="1740" height="1110" loading="lazy" alt="The Slidewise editor: profiles on the left, a trackpad with colored zones above a tray of components, and the gestures of the Media Controls zone on the right." data-alt="editorAlt" />
         <ol class="steps">
-          <li><b data-t="step1">Draw a zone</b><p data-t="step1Text">Drag on an empty area and place it to the millimeter.</p></li>
-          <li><b data-t="step2">Choose an action</b><p data-t="step2Text">Pick the gesture, the number of fingers, and what it does.</p></li>
+          <li><b data-t="step1">Add a zone</b><p data-t="step1Text">Drag a shape from the tray, or draw one, and place it to the millimeter.</p></li>
+          <li><b data-t="step2">Choose an action</b><p data-t="step2Text">Drag one onto the zone, then adjust the gesture and the number of fingers.</p></li>
           <li><b data-t="step3">Slide</b><p data-t="step3Text">Test mode shows your fingers and gestures without doing anything.</p></li>
         </ol>
+        <div class="radial">
+          <div>
+            <h2 data-t="radialTitle">Or open a menu around the pointer.</h2>
+            <p data-t="radialText">The radial menu holds 4 to 8 shortcuts: applications, copy and paste, media, keyboard shortcuts, windows, and clicks. Each application can have its own. Escape or a click outside closes it without doing anything.</p>
+            <p data-t="radialOpen">Open it with a gesture on the trackpad. A keyboard shortcut or a mouse button can open it too, although I have not tried those two by hand yet.</p>
+          </div>
+          <img src="/slidewise/radial.jpg" width="1202" height="725" loading="lazy" alt="The radial menu editor: eight round shortcuts in a ring, among them copy, paste, play or pause, and Safari." data-alt="radialAlt" />
+        </div>
       </section>
 
       <div class="stack">
       <section class="card zones">
         <h2 data-t="zonesTitle">What you can set up</h2>
         <dl>
-          <div><dt data-t="gestures">Gestures</dt><dd data-t="gesturesText">Slides, swipes, taps, double taps, long presses, and clicks, with one to four fingers and optional modifier keys.</dd></div>
-          <div><dt data-t="actions">Actions</dt><dd data-t="actionsText">Volume, brightness, media keys, tabs, keyboard shortcuts, clicks, opening applications, and placing windows.</dd></div>
+          <div><dt data-t="gestures">Gestures</dt><dd data-t="gesturesText">Slides, swipes, taps, double taps, long presses, and clicks, with one to four fingers and optional modifier keys. One zone can hold several.</dd></div>
+          <div><dt data-t="actions">Actions</dt><dd data-t="actionsText">Volume, brightness, media keys, tabs, keyboard shortcuts, copy and paste, clicks, opening applications, placing windows, and the radial menu.</dd></div>
+          <div><dt data-t="media">Media Controls</dt><dd data-t="mediaText">An optional set for one zone: slide up or down for the volume, swipe for the next or previous track, and double-tap to play or pause.</dd></div>
           <div><dt data-t="profiles">Profiles</dt><dd data-t="profilesText">One for everything, and others that replace it while a certain application is active. You can export and import them.</dd></div>
         </dl>
       </section>
 
       <section class="card facts" aria-label="In numbers" data-label="numbers">
-        <p><strong data-from="20">2 MB</strong><span data-t="size">app size</span></p>
-        <p><strong data-from="60">13 MB</strong><span data-t="memory">of memory in the background</span></p>
-        <p><strong data-from="0">84</strong><span data-t="tests">automated tests</span></p>
+        <p><strong data-from="20">2.7 MB</strong><span data-t="size">app size</span></p>
+        <p><strong data-from="60">12 MB</strong><span data-t="memory">of memory in the background, 19 MB with the radial menu ready</span></p>
+        <p><strong data-from="0">133</strong><span data-t="tests">automated tests</span></p>
         <p><strong data-from="5">0</strong><span data-t="network">accounts, telemetry, or network access</span></p>
       </section>
 
@@ -297,7 +310,7 @@ scripts/build-app.sh
 open dist/Slidewise.app</code></pre>
           <button type="button" id="copy" data-t="copy">Copy</button>
         </div>
-        <p data-t="limits">So far I have only tested it on a MacBook Air (M4) with macOS 27. Because it relies on private macOS frameworks, a system update can break it, and it cannot be on the Mac App Store.</p>
+        <p data-t="limits">So far I have only tested it on a MacBook Air (M4) with macOS 27. Because it relies on private macOS frameworks, a system update can break it, and it cannot be on the Mac App Store. The radial menu has not been tried with a mouse or with more than one display.</p>
         <p><a href="https://github.com/amnotwallas/slidewise/blob/main/docs/TESTING.md" data-t="testing">See what works and what is still unchecked</a></p>
       </section>
     </main>

@@ -23,24 +23,30 @@ const spanish = {
   again: 'Otra vez: son dos toques seguidos.',
   track: 'Canción',
   editorTitle: 'Dibuja tu trackpad como lo usas.',
-  editorText: 'El editor lo muestra a escala, en milímetros, con cuadrícula, guías de alineación y deshacer. También te avisa si una zona choca con un gesto de macOS.',
-  editorAlt: 'El editor de Slidewise: perfiles a la izquierda, un trackpad con zonas de colores en el centro y los ajustes de la zona de volumen a la derecha.',
-  step1: 'Dibuja una zona',
-  step1Text: 'Arrastra sobre un área vacía y colócala con precisión de milímetros.',
+  editorText: 'El editor lo muestra a escala, en milímetros, con cuadrícula, guías de alineación y deshacer. Arrastras componentes y acciones desde una bandeja: dibuja el recorrido de cada gesto y te avisa si no le queda espacio o si una zona choca con un gesto de macOS.',
+  editorAlt: 'El editor de Slidewise: perfiles a la izquierda, un trackpad con zonas de colores sobre una bandeja de componentes y los gestos de la zona de controles multimedia a la derecha.',
+  step1: 'Agrega una zona',
+  step1Text: 'Arrastra una forma desde la bandeja, o dibújala, y colócala con precisión de milímetros.',
   step2: 'Elige una acción',
-  step2Text: 'Define el gesto, cuántos dedos usa y qué hace.',
+  step2Text: 'Arrastra una sobre la zona y ajusta el gesto y cuántos dedos usa.',
   step3: 'Desliza',
   step3Text: 'El modo de prueba muestra tus dedos y gestos sin ejecutar nada.',
+  radialTitle: 'O abre un menú alrededor del puntero.',
+  radialText: 'El menú radial reúne de 4 a 8 accesos: aplicaciones, copiar y pegar, multimedia, atajos de teclado, ventanas y clics. Cada aplicación puede tener el suyo. Escape o un clic fuera lo cierran sin ejecutar nada.',
+  radialOpen: 'Ábrelo con un gesto en el trackpad. También puede abrirse con un atajo de teclado o un botón del mouse, aunque esas dos formas todavía no las he probado a mano.',
+  radialAlt: 'El editor del menú radial: ocho accesos redondos en un anillo, entre ellos copiar, pegar, reproducir o pausar y Safari.',
   zonesTitle: 'Qué puedes configurar',
   gestures: 'Gestos',
-  gesturesText: 'Deslizamientos, barridos, toques, dobles toques, pulsaciones largas y clics, con uno a cuatro dedos y teclas modificadoras opcionales.',
+  gesturesText: 'Deslizamientos, barridos, toques, dobles toques, pulsaciones largas y clics, con uno a cuatro dedos y teclas modificadoras opcionales. Una zona puede tener varios.',
   actions: 'Acciones',
-  actionsText: 'Volumen, brillo, teclas multimedia, pestañas, atajos de teclado, clics, abrir aplicaciones y acomodar ventanas.',
+  actionsText: 'Volumen, brillo, teclas multimedia, pestañas, atajos de teclado, copiar y pegar, clics, abrir aplicaciones, acomodar ventanas y el menú radial.',
+  media: 'Controles multimedia',
+  mediaText: 'Un conjunto opcional para una zona: desliza arriba o abajo para el volumen, barre a los lados para cambiar de canción y toca dos veces para reproducir o pausar.',
   profiles: 'Perfiles',
   profilesText: 'Uno para todo y otros que lo reemplazan mientras cierta aplicación está activa. Puedes exportarlos e importarlos.',
   numbers: 'En números',
   size: 'pesa la app',
-  memory: 'de memoria en segundo plano',
+  memory: 'de memoria en segundo plano, 19 MB con el menú radial listo',
   tests: 'pruebas automáticas',
   network: 'cuentas, telemetría o acceso a la red',
   insideTitle: 'De tu dedo al volumen',
@@ -59,7 +65,7 @@ const spanish = {
   copy: 'Copiar',
   copied: 'Copiado',
   notCopied: 'No se pudo copiar',
-  limits: 'Hasta ahora solo la he probado en una MacBook Air (M4) con macOS 27. Como depende de frameworks privados de macOS, una actualización del sistema puede romperla, y no puede estar en la Mac App Store.',
+  limits: 'Hasta ahora solo la he probado en una MacBook Air (M4) con macOS 27. Como depende de frameworks privados de macOS, una actualización del sistema puede romperla, y no puede estar en la Mac App Store. El menú radial no se ha probado con un mouse ni con más de una pantalla.',
   testing: 'Ver qué funciona y qué falta comprobar',
   by: 'hecha por',
   architecture: 'Arquitectura',
@@ -262,7 +268,8 @@ addEventListener('resize', placeCards);
 // --- Figures: they start far off and settle on the real value, once -----------
 const figures = [...document.querySelectorAll('.facts strong')].map((element) => {
   const [value, unit = ''] = element.textContent.split(' ');
-  const write = (number) => (element.textContent = `${Math.round(number)} ${unit}`.trim());
+  const decimals = (value.split('.')[1] || '').length;
+  const write = (number) => (element.textContent = `${number.toFixed(decimals)} ${unit}`.trim());
   return { from: Number(element.dataset.from), to: Number(value), write };
 });
 function settle() {
