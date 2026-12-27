@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>yThread — for when starting is the hard part</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="yThread gives you one step at a time, keeps whatever crosses your mind and waits where you left off. An open-source app for Android and iOS, designed with ADHD in mind." />
+    <meta name="theme-color" content="#f3f6f4" />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/ythread/icon.svg" />
+    <link rel="canonical" href="https://wallas.dev/ythread/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="yThread — for when starting is the hard part" />
+    <meta property="og:description" content="One step at a time, and your place is kept. Open source, for Android and iOS." />
+    <meta property="og:url" content="https://wallas.dev/ythread/" />
+    <meta property="og:image" content="https://wallas.dev/ythread/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="yThread, for when starting is the hard part. A card shows one step, Take the cups to the kitchen, and a snail on a green thread below it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://wallas.dev/ythread/share.png" />
+    <style>
+      @font-face { font-family: 'Atkinson Next'; src: url('/fonts/atkinson-hyperlegible-next.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+      :root {
+        color-scheme: light;
+        --ground: #f3f6f4; --raised: #fff; --ink: #15201b; --quiet: #55635c; --rule: #d5ddd8;
+        --green: #1c6a4a; --wash: #dfeae3; --loose: #7f8783; --shell: #9a5312; --shell-wash: #f2e2d1;
+        --gutter: clamp(20px, 5vw, 84px);
+        --side: max(var(--gutter), calc((100% - 1160px) / 2));
+      }
+      * { box-sizing: border-box; min-width: 0; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      body { margin: 0; overflow-x: clip; background: var(--ground); color: var(--ink); font: 1.125rem/1.55 'Atkinson Next', 'Segoe UI', Arial, sans-serif; }
+      a { color: inherit; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+      :focus-visible { outline: 3px solid #0a66c2; outline-offset: 3px; border-radius: 6px; }
+      h1, h2, h3, p, ul { margin: 0; text-wrap: pretty; }
+      h1 { max-width: 11ch; font-size: clamp(2.7rem, 5.6vw, 4.7rem); font-weight: 700; line-height: 1.03; letter-spacing: -.025em; }
+      h2 { max-width: 16ch; font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; }
+      h3 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); font-weight: 660; line-height: 1.18; letter-spacing: -.01em; }
+      button { font: inherit; color: inherit; cursor: pointer; }
+
+      header { display: flex; align-items: center; gap: 4px 26px; padding: 16px var(--side); }
+      .brand { margin-right: auto; }
+      .brand img { display: block; width: 152px; height: auto; }
+      header .github { display: inline-flex; align-items: center; min-height: 48px; }
+      .mark { flex: none; width: 1em; height: 1em; margin-right: .45em; fill: currentColor; }
+      .languages { display: flex; }
+      .languages button { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--quiet); }
+      .languages [aria-pressed='true'] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+      .hero { display: grid; gap: 44px; padding: 28px var(--side) 88px; }
+      .lead { max-width: 36ch; margin-top: 24px; font-size: 1.28rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 30px; }
+      .button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 16px; background: var(--green); color: #fff; font-weight: 640; text-decoration: none; }
+      .button:hover { background: #15573c; }
+      .status { max-width: 44ch; margin-top: 24px; color: var(--quiet); font-size: 1rem; }
+
+      /* Today, as in the app: one step, the snail on its trail, one main button. */
+      .today { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 470px; height: 610px; margin-inline: auto; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 44px; background: var(--raised); box-shadow: 0 30px 60px -34px #15201b59; }
+      .today svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .now { position: relative; padding: 56px 34px 0 78px; min-height: 236px; }
+      .now small { display: block; min-height: 1.55em; color: var(--green); font-size: 1.05rem; font-weight: 640; }
+      .now strong { display: block; margin-top: 4px; font-size: 2.05rem; font-weight: 700; line-height: 1.16; letter-spacing: -.01em; transition: opacity .3s; }
+      .now.changing strong { opacity: 0; }
+      .kept { position: absolute; left: 78px; right: 34px; bottom: 128px; min-height: 1.55em; color: var(--shell); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .5s .3s; }
+      .kept:empty { opacity: 0; }
+      .dock { position: absolute; inset: auto 16px 16px; display: flex; gap: 10px; }
+      .dock button { min-height: 64px; border: 0; border-radius: 22px; }
+      .dock .main { flex: 1; background: var(--green); color: #fff; font-size: 1.15rem; font-weight: 640; }
+      .dock .main:hover { background: #15573c; }
+      .dock .add { display: grid; place-items: center; width: 68px; background: var(--shell-wash); color: var(--shell); }
+      .dock .add:hover { background: #ebd3ba; }
+      .dock .add svg { position: static; width: 26px; height: 26px; }
+      .dock input { flex: 1; min-height: 64px; padding: 0 20px; border: 2px solid var(--shell); border-radius: 22px; background: var(--raised); color: var(--ink); font: inherit; }
+      .dock input::placeholder { color: var(--quiet); opacity: 1; }
+      .dock .keep { padding: 0 22px; background: var(--green); color: #fff; font-weight: 640; }
+      [hidden] { display: none !important; }
+
+      /* One thread comes out of the tangle and runs past every moment of the day. */
+      .day { position: relative; padding: 40px var(--side) 0; }
+      .day > svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+      .knotted { display: grid; min-height: 460px; }
+      .moment { padding: 40px 0 40px var(--hang); }
+      .hold { display: grid; gap: 28px; }
+      .day { --hang: 84px; }
+      .moment p { max-width: 34ch; margin-top: 14px; color: var(--quiet); font-size: 1.2rem; }
+      .moment img { display: block; width: 100%; max-width: 400px; height: auto; border: 1.5px solid var(--rule); border-radius: 34px; }
+      .end { padding: 70px 0 190px var(--hang); }
+      .end p { max-width: 40ch; margin-top: 18px; font-size: 1.28rem; }
+
+      .without { position: relative; padding: clamp(70px, 9vw, 124px) var(--side); background: var(--green); color: #fff; }
+      .without ul { display: grid; gap: 34px 48px; margin-top: 48px; padding: 0; list-style: none; }
+      .without b { display: block; margin-bottom: 8px; font-size: 1.45rem; line-height: 1.2; }
+      .without li { max-width: 34ch; }
+
+      .state { padding: clamp(70px, 9vw, 124px) var(--side) 0; }
+      .lists { display: grid; gap: 40px 72px; margin-top: 40px; }
+      .lists ul { padding: 0; list-style: none; }
+      .lists h3 { padding-bottom: 14px; font-size: 1.3rem; }
+      .lists li { display: flex; gap: 16px; padding: 13px 0; border-top: 1.5px solid var(--rule); }
+      .lists svg { flex: none; width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: var(--loose); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .lists .works svg { stroke: var(--green); }
+
+      footer { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; margin-top: clamp(70px, 9vw, 124px); padding: 24px var(--side); border-top: 1.5px solid var(--rule); }
+      footer p { margin-right: auto; }
+      footer a { display: inline-flex; align-items: center; min-height: 48px; }
+
+      @media (max-width: 599px) {
+        .github span { display: none; }
+        .github { justify-content: center; min-width: 48px; }
+        .github .mark { width: 24px; height: 24px; margin: 0; }
+        header { column-gap: 6px; }
+        .day { --hang: 60px; }
+        .knotted { min-height: 520px; }
+        .today { height: 580px; border-radius: 36px; }
+        .now { padding: 44px 22px 0 66px; }
+        .now strong { font-size: 1.8rem; }
+        .kept { left: 66px; }
+      }
+      @media (min-width: 760px) {
+        .day { --hang: 190px; }
+        .knotted { grid-template-columns: 1fr 1fr; }
+        .knotted h2 { max-width: 13ch; padding-top: 84px; }
+        .hold { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: center; gap: 48px; }
+        .without ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .lists { grid-template-columns: 1fr 1fr; }
+      }
+      @media (min-width: 760px) and (max-width: 999px) {
+        .day { --hang: 140px; }
+        .hold { grid-template-columns: minmax(0, 1fr) minmax(0, 310px); gap: 32px; }
+      }
+      @media (min-width: 1000px) {
+        .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; min-height: min(calc(100svh - 90px), 780px); padding-block: 8px 72px; }
+      }
+      /* Each moment stays on screen while the snail walks past it. The page scrolls as usual. */
+      @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+        .moment { min-height: calc(var(--tall) + 80px + 50svh); }
+        .hold { position: sticky; top: calc(50svh - var(--tall) / 2); min-height: var(--tall); align-content: center; }
+        .day { --tall: 540px; }
+      }
+      @media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 760px) { .day { --tall: 444px; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <path id="github" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+        <g id="knot"><path d="M4 12.5l5 5L20 6.5" /></g>
+        <g id="loop"><path d="M2 17c7 1 14-1 14-7a4.5 4.5 0 0 0-9 0c0 6 8 8 15 7" /></g>
+      </defs>
+    </svg>
+
+    <header>
+      <a class="brand" href="/ythread/"><img src="/ythread/name.svg" alt="yThread" width="953" height="214" /></a>
+      <a class="github" href="https://github.com/amnotwallas/ythread" aria-label="GitHub"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#github" /></svg><span>GitHub</span></a>
+      <div class="languages" role="group" aria-label="Language" data-label="language">
+        <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 data-t="title">For when starting is the hard part.</h1>
+          <p class="lead" data-t="lead">yThread gives you one step at a time, keeps whatever crosses your mind and waits where you left off. Designed with ADHD in mind.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/amnotwallas/ythread"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#github" /></svg><span data-t="source">View it on GitHub</span></a>
+          </div>
+          <p class="status" data-t="status">An open-source prototype for Android and iOS. It does not save your tasks yet, and there is no download.</p>
+        </div>
+        <div class="today" id="today" role="group" aria-label="A task you can try" data-label="demo">
+          <svg id="stage" aria-hidden="true"></svg>
+          <div class="now" id="now" aria-live="polite"><small id="place"></small><strong id="step"></strong></div>
+          <p class="kept" id="kept"></p>
+          <div class="dock" id="buttons">
+            <button class="main" type="button" id="main"></button>
+            <button class="add" type="button" id="add" aria-label="Write something down" data-label="write"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg></button>
+          </div>
+          <form class="dock" id="form" hidden>
+            <input id="idea" maxlength="40" autocomplete="off" placeholder="Write something down" aria-label="Write something down" data-label="write" />
+            <button class="keep" type="submit" data-t="keep">Keep it</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="day" id="day">
+        <svg id="thread" aria-hidden="true"></svg>
+        <div class="knotted"><h2 data-t="dayTitle">Some days start like this.</h2></div>
+        <article class="moment">
+          <div class="hold">
+            <div><h3 data-t="m1">You don’t know where to start</h3><p data-t="m1Text">Today shows one step, in large type. The rest of the day waits further down.</p></div>
+            <img data-shot="today" src="/ythread/today-en.webp" width="824" height="960" loading="lazy" alt="Today in the app: Find the old passport in the blue folder, with the snail below it." data-alt="m1Alt" />
+          </div>
+        </article>
+        <article class="moment">
+          <div class="hold">
+            <div><h3 data-t="m2">The step feels too big</h3><p data-t="m2Text">“I’m stuck” offers something smaller, like standing up and walking to the shelf.</p></div>
+            <img data-shot="stuck" src="/ythread/stuck-en.webp" width="824" height="960" loading="lazy" alt="Three smaller steps, and a button to switch to an easier task." data-alt="m2Alt" />
+          </div>
+        </article>
+        <article class="moment">
+          <div class="hold">
+            <div><h3 data-t="m3">Something else crosses your mind</h3><p data-t="m3Text">Write it down with the + and it is kept. Your step stays where it was.</p></div>
+            <img data-shot="aside" src="/ythread/aside-en.webp" width="824" height="960" loading="lazy" alt="Buy milk, written on a loose end of the thread while the passport step waits above." data-alt="m3Alt" />
+          </div>
+        </article>
+        <article class="moment">
+          <div class="hold">
+            <div><h3 data-t="m4">You got distracted</h3><p data-t="m4Text">The snail is asleep right where you stopped. Resume wakes it up.</p></div>
+            <img data-shot="paused" src="/ythread/paused-en.webp" width="824" height="960" loading="lazy" alt="The same step, paused, with the snail asleep in its shell." data-alt="m4Alt" />
+          </div>
+        </article>
+        <article class="moment">
+          <div class="hold">
+            <div><h3 data-t="m5">Everything is too much</h3><p data-t="m5Text">One strand comes out of the tangle: a single easy task, and nothing else on the screen.</p></div>
+            <img data-shot="tangle" src="/ythread/tangle-en.webp" width="824" height="960" loading="lazy" alt="A tangle of thread with one strand pulled free, and one task: Water the balcony plants." data-alt="m5Alt" />
+          </div>
+        </article>
+        <div class="end" id="end">
+          <h2 data-t="snailTitle">Why a snail?</h2>
+          <p data-t="snailText">Because it takes its time and always carries its place with it. It moves forward when you finish a step, and it never goes back for being late.</p>
+        </div>
+      </section>
+
+      <section class="without">
+        <h2 data-t="withoutTitle">What you won’t find</h2>
+        <ul>
+          <li><b data-t="w1">Streaks or points</b><span data-t="w1Text">A bad day leaves no mark.</span></li>
+          <li><b data-t="w2">Timers to beat</b><span data-t="w2Text">Nothing starts by itself.</span></li>
+          <li><b data-t="w3">Accounts or ads</b><span data-t="w3Text">What you write stays on your phone. The app does not use the internet.</span></li>
+        </ul>
+      </section>
+
+      <section class="state">
+        <h2 data-t="stateTitle">Where it is today</h2>
+        <div class="lists">
+          <div class="works">
+            <h3 data-t="works">You can try</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#knot" /></svg><span data-t="a1">Today, Agenda and Reminders</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#knot" /></svg><span data-t="a2">Tasks with a note, steps, a day and an hour</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#knot" /></svg><span data-t="a3">Smaller steps for when you are stuck</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#knot" /></svg><span data-t="a4">English and Spanish, light and dark</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-t="coming">Still to come</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#loop" /></svg><span data-t="b1">Saving your tasks on the phone</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#loop" /></svg><span data-t="b2">Reminders that notify you</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#loop" /></svg><span data-t="b3">Home-screen widgets</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#loop" /></svg><span data-t="b4">Tasks that repeat</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><span data-t="by">made by</span> <a href="/"><b>wallas</b></a></p>
+      <a href="https://github.com/amnotwallas/ythread/blob/main/docs/design.md" data-t="design">Design notes</a>
+      <a href="https://github.com/amnotwallas/ythread/blob/main/LICENSE" data-t="license">MIT license</a>
+    </footer>
+    <script src="/ythread/page.js"></script>
+  </body>
+</html>

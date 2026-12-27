@@ -288,6 +288,36 @@ const slidewise: Sketcher = (say) => {
   ));
 };
 
+const ythread: Sketcher = (say) => {
+  const d = new Drafter(41);
+  d.box([24, 46], 112, 44, say('Today', 'Hoy'));
+  d.wait(0.2).box([170, 46], 112, 44, 'Agenda');
+  d.wait(0.2).box([316, 46], 124, 44, say('Reminders', 'Avisos'));
+  d.wait(0.25).box([116, 150], 188, 46, say('state in memory', 'estado en memoria'));
+  d.wait(0.25).cylinder([350, 142], 112, 62, say('welcome', 'bienvenida'));
+  d.wait(0.2).box([24, 246], 150, 46, 'CustomPainter');
+  d.wait(0.2).box([244, 328], 92, 38, 'Android', { shade: false });
+  d.wait(0.2).box([362, 328], 92, 38, 'iOS', { shade: false });
+  d.wait(0.2);
+  d.arrow([[80, 92], [148, 140]], { both: true, flow: true });
+  d.arrow([[226, 92], [214, 140]], { both: true, flow: true });
+  d.arrow([[378, 92], [280, 140]], { both: true, flow: true });
+  d.arrow([[306, 173], [346, 173]]);
+  d.arrow([[158, 198], [112, 236]], { flow: true });
+  d.arrow([[290, 282], [290, 318]]);
+  d.arrow([[408, 282], [408, 318]]);
+  // The thread that the painter draws: a loop is something still to do.
+  d.path('M14 344C52 344 92 348 112 338C132 326 122 304 106 308C90 312 96 340 122 344C150 348 182 344 214 344', 'line', d.clock, 0.9);
+  d.note([244, 268], say('one Dart codebase', 'un solo código en Dart'), 'note', -0.02, d.clock + 0.2);
+  d.note([312, 228], say('all it saves so far', 'lo único que guarda'), 'note', -0.02, d.clock + 0.3);
+  d.note([14, 372], say('thread and snail', 'hilo y caracol'), 'note', -0.02, d.clock + 0.4);
+  d.note([10, 150], say('no network', 'sin red'), 'note', -0.05, d.clock + 0.5);
+  return finish(d, 470, 380, say(
+    'yThread architecture. Three Flutter screens, Today, Agenda, and Reminders, read and change one state kept in memory. A CustomPainter draws the thread and the snail from that state. The only thing stored on the phone so far is that the welcome was seen. One Dart codebase builds the Android and iOS apps, and the app does not use the network.',
+    'Arquitectura de yThread. Tres pantallas de Flutter, Hoy, Agenda y Avisos, leen y cambian un solo estado en memoria. Un CustomPainter dibuja el hilo y el caracol a partir de ese estado. Por ahora, lo único que se guarda en el teléfono es que ya se vio la bienvenida. Un solo código en Dart genera las apps de Android y iOS, y la app no usa la red.',
+  ));
+};
+
 const coffee: Sketcher = (say) => {
   const d = new Drafter(33);
   d.box([22, 40], 84, 46, say('client', 'cliente'));
@@ -496,7 +526,7 @@ const forest: Sketcher = (say) => {
   ));
 };
 
-const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, coffee, sentinel, harness, factory, kern, forest };
+const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, ythread, coffee, sentinel, harness, factory, kern, forest };
 
 export const projectSketch = (id: ProjectId, language: Language): Drawing => projects[id](speaker(language));
 

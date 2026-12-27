@@ -1,6 +1,6 @@
 export type Language = 'en' | 'es';
 
-export type ProjectId = 'caseLens' | 'slidewise' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern' | 'forest';
+export type ProjectId = 'caseLens' | 'slidewise' | 'ythread' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern' | 'forest';
 
 export const profile = {
   name: 'Walter Ambriz',
@@ -20,6 +20,10 @@ export const profile = {
     slidewise: {
       repository: 'https://github.com/amnotwallas/slidewise',
       evidence: 'https://github.com/amnotwallas/slidewise/blob/main/docs/TESTING.md',
+    },
+    ythread: {
+      repository: 'https://github.com/amnotwallas/ythread',
+      evidence: 'https://github.com/amnotwallas/ythread/blob/main/docs/design.md',
     },
     coffee: {
       repository: 'https://github.com/amnotwallas/the-casa-coffee-api',
@@ -47,7 +51,7 @@ export const profile = {
     },
   },
   /** Projects with a page of their own, in `public/`. */
-  productPages: { slidewise: 'slidewise/' } as Partial<Record<ProjectId, string>>,
+  productPages: { slidewise: 'slidewise/', ythread: 'ythread/' } as Partial<Record<ProjectId, string>>,
 };
 
 export const translations = {
@@ -99,6 +103,12 @@ export const translations = {
         title: 'Slidewise',
         summary: 'A native Mac app that turns the edges of the trackpad into controls, such as volume and brightness. You draw the zones in a visual editor; a Rust engine recognizes the gestures and Swift carries them out.',
         evidence: 'See what has been tested',
+      },
+      {
+        id: 'ythread',
+        title: 'yThread',
+        summary: 'A prototype app for Android and iOS, designed with ADHD in mind. It shows one step at a time, keeps the thoughts that interrupt you, and waits where you left off. It does not save tasks yet.',
+        evidence: 'Read the design notes',
       },
       {
         id: 'coffee',
@@ -213,6 +223,12 @@ export const translations = {
         title: 'Slidewise',
         summary: 'App nativa para Mac que convierte los bordes del trackpad en controles, como volumen y brillo. Dibujas las zonas en un editor visual; un motor en Rust reconoce los gestos y Swift los ejecuta.',
         evidence: 'Ver qué está probado',
+      },
+      {
+        id: 'ythread',
+        title: 'yThread',
+        summary: 'Prototipo de app para Android y iOS, diseñado pensando en el TDAH. Muestra un paso a la vez, guarda aparte las ideas que te interrumpen y te espera donde te quedaste. Todavía no conserva las tareas al cerrarse.',
+        evidence: 'Leer las notas de diseño',
       },
       {
         id: 'coffee',

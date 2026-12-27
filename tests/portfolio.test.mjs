@@ -16,7 +16,7 @@ test('both languages present the same projects with public sources and a separat
   for (const language of ['en', 'es']) {
     const copy = translations[language];
     assert.match(copy.summary ?? '', /IBICARE.*Neuroa/);
-    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'slidewise', 'coffee']);
+    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'slidewise', 'ythread', 'coffee']);
     assert.deepEqual(copy.lab.map((entry) => entry.id), ['sentinel', 'harness', 'factory', 'kern', 'forest']);
     assert.equal(copy.experienceHighlights.length, 3);
     assert.match(copy.experienceHighlights[0].summary, /MLflow.*400/);
@@ -144,7 +144,7 @@ test('each hero block has its own crosshair that arrives, draws, and leaves with
 });
 
 test('up to four crosshairs share the blocks of every other drawing', () => {
-  const blocks = { caseLens: 8, slidewise: 9, coffee: 7, sentinel: 7, harness: 7, factory: 5, kern: 7, forest: 5 };
+  const blocks = { caseLens: 8, slidewise: 9, ythread: 8, coffee: 7, sentinel: 7, harness: 7, factory: 5, kern: 7, forest: 5 };
   const drawings = [
     ...Object.entries(blocks).map(([id, count]) => [projectSketch(id, 'en'), count]),
     ...experienceSketches('en').map((drawing, i) => [drawing, [1, 2, 1][i]]),
@@ -185,7 +185,7 @@ test('pencil colors mark only the blocks they describe', () => {
   assert.deepEqual(labels('sentinel', 'outside'), ['API under test']);
   assert.deepEqual(labels('coffee', 'service'), ['routers', 'services', 'repositories']);
   // Every color in use is explained in the key.
-  for (const id of ['caseLens', 'slidewise', 'coffee', 'sentinel', 'harness', 'factory', 'kern', 'forest']) {
+  for (const id of ['caseLens', 'slidewise', 'ythread', 'coffee', 'sentinel', 'harness', 'factory', 'kern', 'forest']) {
     for (const { tone } of projectSketch(id, 'es').marks) assert.ok(!tone || translations.es.colorKey[tone]);
   }
 });
@@ -210,13 +210,22 @@ test('each pencil writes one thing at a time and stays on what it writes', () =>
   }
 });
 
-test('the Slidewise page is complete in both languages and linked from its sheet', () => {
-  const html = readFileSync('public/slidewise/index.html', 'utf8');
-  const script = readFileSync('public/slidewise/page.js', 'utf8');
-  const spanish = script.match(/const spanish = \{([\s\S]*?)\n\};/)[1];
-  for (const [, key] of html.matchAll(/data-(?:t|label|alt)="(\w+)"/g)) assert.match(spanish, new RegExp(`^  ${key}: '.+',$`, 'm'), key);
-  assert.match(html, /rel="canonical" href="https:\/\/wallas\.dev\/slidewise\/"/);
-  for (const [, file] of html.matchAll(/(?:src|href|content)="(?:https:\/\/wallas\.dev)?(\/[\w/-]+\.\w+)"/g)) assert.ok(existsSync(`public${file}`), file);
-  assert.equal(profile.productPages.slidewise, 'slidewise/');
-  assert.match(readFileSync('src/app/project-sheets.html', 'utf8'), /\[href\]="page"/);
+for (const [name, id] of [['Slidewise', 'slidewise'], ['yThread', 'ythread']]) {
+  test(`the ${name} page is complete in both languages and linked from its sheet`, () => {
+    const html = readFileSync(`public/${id}/index.html`, 'utf8');
+    const script = readFileSync(`public/${id}/page.js`, 'utf8');
+    const spanish = script.match(/const spanish = \{([\s\S]*?)\n\};/)[1];
+    for (const [, key] of html.matchAll(/data-(?:t|label|alt)="(\w+)"/g)) assert.match(spanish, new RegExp(`^  ${key}: '.+',$`, 'm'), key);
+    assert.ok(html.includes(`rel="canonical" href="https://wallas.dev/${id}/"`));
+    for (const [, file] of html.matchAll(/(?:src|href|content)="(?:https:\/\/wallas\.dev)?(\/[\w/-]+\.\w+)"/g)) assert.ok(existsSync(`public${file}`), file);
+    assert.equal(profile.productPages[id], `${id}/`);
+    assert.match(readFileSync('src/app/project-sheets.html', 'utf8'), /\[href\]="page"/);
+  });
+}
+
+test('every yThread screenshot exists in both languages', () => {
+  const html = readFileSync('public/ythread/index.html', 'utf8');
+  const shots = [...html.matchAll(/data-shot="(\w+)"/g)];
+  assert.equal(shots.length, 5);
+  for (const [, shot] of shots) for (const language of ['en', 'es']) assert.ok(existsSync(`public/ythread/${shot}-${language}.webp`), shot);
 });
