@@ -22,6 +22,8 @@ const spanish = {
   hint: 'Desliza los bordes. Toca dos veces la esquina.',
   again: 'Otra vez: son dos toques seguidos.',
   track: 'Canción',
+  videoTitle: 'Míralo en un trackpad de verdad.',
+  videoLink: 'Ver la demo en X',
   editorTitle: 'Dibuja tu trackpad como lo usas.',
   editorText: 'El editor lo muestra a escala, en milímetros, con cuadrícula, guías de alineación y deshacer. Arrastras componentes y acciones desde una bandeja: dibuja el recorrido de cada gesto y te avisa si no le queda espacio o si una zona choca con un gesto de macOS.',
   editorAlt: 'El editor de Slidewise: perfiles a la izquierda, un trackpad con zonas de colores sobre una bandeja de componentes y los gestos de la zona de controles multimedia a la derecha.',
