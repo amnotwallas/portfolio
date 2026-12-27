@@ -109,7 +109,9 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
 .current a::after { content: ''; position: absolute; inset: -4px 3px -1px -5px; border: 1px solid var(--signal); border-radius: inherit; opacity: .5; rotate: 2.5deg; pointer-events: none; }
 .current a:hover, .current a:focus-visible { background: rgb(255 233 168 / .1); }
 .profile-links { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.2vw, 28px); margin: 6px 0 0; padding: 0; list-style: none; }
-.profile-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.profile-links a, .profile-links button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.profile-links button { padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline var(--guide) 1.5px; text-underline-offset: 5px; cursor: pointer; }
+.profile-links button:hover { text-decoration-color: var(--ink); }
 .profile-links svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .profile-links li:first-child svg { margin-left: -4px; }
 .profile-links .logo { fill: var(--ink); stroke: none; }

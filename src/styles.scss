@@ -154,3 +154,8 @@ app-flip.chips { rotate: 7deg; }
 .tool-antigravity { rotate: 13deg; }
 .title-block img[alt="Codex"] { rotate: -11deg; }
 .title-block img[alt="JavaScript"] { rotate: 10deg; }
+
+/* Empty it stays in the page, so screen readers announce the text when it arrives. */
+.toast { position: fixed; z-index: 10; bottom: 24px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 14px 28px; border: 2px solid var(--signal); border-radius: 18px 14px 20px 12px; background: var(--sheet); box-shadow: 0 10px 30px rgb(0 0 0 / .35); color: var(--signal); font: 1.35rem/1.4 var(--hand); transition: opacity .25s, translate .25s; }
+.toast strong { color: var(--ink); font: 600 1rem/1.5 var(--sans); }
+.toast:empty { translate: -50% 12px; opacity: 0; pointer-events: none; }

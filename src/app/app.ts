@@ -47,6 +47,7 @@ export class App implements OnDestroy {
   protected readonly cvFeedback = signal('');
   protected readonly emailFeedback = signal('');
   private cvFeedbackTimer?: ReturnType<typeof setTimeout>;
+  private emailFeedbackTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     document.documentElement.lang = this.language();
@@ -54,6 +55,7 @@ export class App implements OnDestroy {
 
   ngOnDestroy(): void {
     clearTimeout(this.cvFeedbackTimer);
+    clearTimeout(this.emailFeedbackTimer);
   }
 
   protected setLanguage(language: Language): void {
@@ -76,6 +78,8 @@ export class App implements OnDestroy {
     } catch {
       this.emailFeedback.set(this.copy().emailCopyFailed);
     }
+    clearTimeout(this.emailFeedbackTimer);
+    this.emailFeedbackTimer = setTimeout(() => this.emailFeedback.set(''), 4000);
   }
 
   protected async downloadCv(event: Event): Promise<void> {
