@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="216" viewBox="0 0 400 216"><style>path,circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dot{stroke-dasharray:0 100;animation:run 3s linear infinite}
+.blink,.float{animation:none}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.flow{stroke-dasharray:3 11;animation:flow 3.5s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+.spin{animation:spin 14s linear infinite}.back{animation:spin 9s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop 6s ease-in-out infinite}@keyframes pop{0%,100%{opacity:.55}50%{opacity:1}}
+.drift{animation:drift 11s ease-in-out infinite}@keyframes drift{50%{transform:translateX(7px)}}
+.petal{opacity:0;animation:petal 7s linear infinite}@keyframes petal{10%{opacity:.9}85%{opacity:.7}100%{transform:translate(-34px,150px) rotate(220deg);opacity:0}}
+#still:target~.art *{animation:none!important}#still:target~.art .dot,#still:target~.art .petal{display:none}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}.art .dot,.art .petal{display:none}}</style><g id="still"/><g class="art"><g class="drift" style="animation-delay:0.0s"><path d="M20 176 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g><g class="drift" style="animation-delay:0.5s"><path d="M66 188 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g><g class="drift" style="animation-delay:1.0s"><path d="M150 172 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g><g class="drift" style="animation-delay:1.5s"><path d="M206 186 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g><g class="drift" style="animation-delay:2.0s"><path d="M240 170 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g><g class="drift" style="animation-delay:2.5s"><path d="M322 180 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g><g class="drift" style="animation-delay:3.0s"><path d="M356 192 q9 -7 18 0 t18 0" stroke="#9bdcff" stroke-width="1.08" opacity="1" fill="none"/></g></g></svg>

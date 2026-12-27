@@ -1,4 +1,5 @@
 import { Component, computed, signal, type OnDestroy } from '@angular/core';
+import { FlipSketch } from './flip-sketch.ts';
 import { profile, translations, type Language } from './profile.ts';
 import { ProjectSheets } from './project-sheets.ts';
 import { Sketch } from './sketch.ts';
@@ -20,7 +21,7 @@ function loadLanguage(): Language {
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
-  imports: [ProjectSheets, Sketch, SystemDiagram, TitleFrame],
+  imports: [FlipSketch, ProjectSheets, Sketch, SystemDiagram, TitleFrame],
 })
 export class App implements OnDestroy {
   protected readonly profile = profile;
@@ -33,6 +34,16 @@ export class App implements OnDestroy {
     return this.copy().experienceHighlights.map((highlight, i) => ({ ...highlight, drawing: drawings[i] }));
   });
   protected readonly paused = signal(false);
+  /** The sketch under the diagram follows the picked block; `null` is the one shown before any pick. */
+  protected readonly boards = [
+    { part: null, name: 'search' },
+    { part: 'agent', name: 'trace' },
+    { part: 'api', name: 'calls' },
+    { part: 'data', name: 'roles' },
+    { part: 'eval', name: 'evals' },
+  ];
+  /** The plane takes off when the email is copied or the CV downloaded. */
+  protected readonly flying = signal(false);
   protected readonly cvFeedback = signal('');
   protected readonly emailFeedback = signal('');
   private cvFeedbackTimer?: ReturnType<typeof setTimeout>;
@@ -61,6 +72,7 @@ export class App implements OnDestroy {
     try {
       await navigator.clipboard.writeText(profile.email);
       this.emailFeedback.set(this.copy().emailCopied);
+      this.flying.set(!this.paused());
     } catch {
       this.emailFeedback.set(this.copy().emailCopyFailed);
     }
@@ -77,6 +89,7 @@ export class App implements OnDestroy {
       link.href = profile.cvUrl;
       link.download = 'Walter-Ambriz-CV.pdf';
       link.click();
+      this.flying.set(!this.paused());
     } catch {
       this.cvFeedback.set(this.copy().cvUnavailable);
       clearTimeout(this.cvFeedbackTimer);

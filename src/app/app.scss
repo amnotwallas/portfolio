@@ -60,7 +60,7 @@ main, .title-block { scroll-margin-top: 90px; }
 .work, .about { scroll-margin-top: 24px; }
 
 .hero { display: grid; gap: 30px; padding: 22px var(--gutter) 0; }
-.intro { min-width: 0; }
+.intro, .board { min-width: 0; }
 .defs { position: absolute; }
 #pencil { stroke: none; }
 .wood { fill: #f3d9ae; }
@@ -103,8 +103,11 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
 .role span::after { right: 0; animation-delay: .9s; }
 
 .statement { max-width: 24ch; margin: 24px 0 0; font-size: clamp(1.35rem, 5.6vw, 1.75rem); line-height: 1.36; text-wrap: pretty; }
-.current { margin: 28px 0 0; }
-.current a { display: inline-block; padding-block: 10px; font-weight: 700; letter-spacing: .03em; }
+/* A note in the same hand as the rest of the board, with the company circled in chalk. */
+.current { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 28px 0 0; color: var(--pencil); font: 1.35rem/1.4 var(--hand); }
+.current a { position: relative; padding: 8px 22px; border: 2px solid var(--signal); border-radius: 50% 46% 52% 44% / 58% 50% 60% 46%; color: var(--signal); font-size: 1.7rem; text-decoration: none; rotate: -2deg; }
+.current a::after { content: ''; position: absolute; inset: -4px 3px -1px -5px; border: 1px solid var(--signal); border-radius: inherit; opacity: .5; rotate: 2.5deg; pointer-events: none; }
+.current a:hover, .current a:focus-visible { background: rgb(255 233 168 / .1); }
 .profile-links { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.2vw, 28px); margin: 6px 0 0; padding: 0; list-style: none; }
 .profile-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .profile-links svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -114,7 +117,7 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
 
 .work { padding-top: 56px; }
 
-.about { display: grid; gap: 48px; padding: 88px var(--gutter) 0; }
+.about { display: grid; gap: 48px; padding: 16px var(--gutter) 0; }
 .about-summary { max-width: 34ch; margin: 18px 0 0; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
 .post { margin-top: 30px; }
 .post h3 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: .03em; }
@@ -132,7 +135,7 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
 .title-block {
   position: relative;
   display: grid;
-  margin: 96px var(--gutter) 48px;
+  margin: 0 var(--gutter) 48px;
 }
 .cell { padding: 18px 22px; }
 .cell + .cell { border-top: 1px solid var(--guide); }
@@ -182,6 +185,6 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
   .role { font-size: clamp(1.2rem, 1.75vw, 1.7rem); }
   .statement { font-size: clamp(1.5rem, 2.1vw, 2.1rem); }
   .work { padding-top: 72px; }
-  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 72px; padding-top: 128px; }
-  .title-block { margin-top: 136px; }
+  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 72px; padding-top: 16px; }
+  .title-block { margin-top: 0; }
 }

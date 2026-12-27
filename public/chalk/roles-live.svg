@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="260" viewBox="0 0 620 260"><style>path,circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dot{stroke-dasharray:0 100;animation:run 3s linear infinite}
+.blink,.float{animation:none}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.flow{stroke-dasharray:3 11;animation:flow 3.5s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+.spin{animation:spin 14s linear infinite}.back{animation:spin 9s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop 6s ease-in-out infinite}@keyframes pop{0%,100%{opacity:.55}50%{opacity:1}}
+.drift{animation:drift 11s ease-in-out infinite}@keyframes drift{50%{transform:translateX(7px)}}
+.petal{opacity:0;animation:petal 7s linear infinite}@keyframes petal{10%{opacity:.9}85%{opacity:.7}100%{transform:translate(-34px,150px) rotate(220deg);opacity:0}}
+#still:target~.art *{animation:none!important}#still:target~.art .dot,#still:target~.art .petal{display:none}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}.art .dot,.art .petal{display:none}}</style><g id="still"/><g class="art"><path class="dot" d="M180 112 H268 L310 112 H462" pathLength="100" stroke="#ffe9a8" stroke-width="5.20" style="animation-duration:8.8s;animation-delay:0.0s"/></g></svg>

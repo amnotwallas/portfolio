@@ -53,7 +53,7 @@ export class SystemDiagram {
 
   protected readonly preview = signal<string | null>(null);
   protected readonly pinned = signal<string | null>(null);
-  protected readonly current = computed(() => this.preview() ?? this.pinned());
+  readonly current = computed(() => this.preview() ?? this.pinned());
   protected readonly copy = computed(() => translations[this.language()].system);
   protected readonly notes = computed(() => Object.entries(this.copy().parts).map(([part, text]) => ({ part, text })));
   protected readonly spoken = computed(() => {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190" viewBox="0 0 300 190"><style>path,circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dot{stroke-dasharray:0 100;animation:run 3s linear infinite}
+.blink,.float{animation:none}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.flow{stroke-dasharray:3 11;animation:flow 3.5s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+.spin{animation:spin 14s linear infinite}.back{animation:spin 9s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop 6s ease-in-out infinite}@keyframes pop{0%,100%{opacity:.55}50%{opacity:1}}
+.drift{animation:drift 11s ease-in-out infinite}@keyframes drift{50%{transform:translateX(7px)}}
+.petal{opacity:0;animation:petal 7s linear infinite}@keyframes petal{10%{opacity:.9}85%{opacity:.7}100%{transform:translate(-34px,150px) rotate(220deg);opacity:0}}
+#still:target~.art *{animation:none!important}#still:target~.art .dot,#still:target~.art .petal{display:none}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}.art .dot,.art .petal{display:none}}</style><g id="still"/><g class="art"><path class="flow" d="M30 74 V36 H196 H250 V106 V140 H150 M132 140 H30 V86" stroke="#ffe9a8" stroke-width="1.92"/><g class="blink" style="animation-delay:0s"><path d="M268 66 l13 -12 m-9 0 h9 v9 M274 82 l13 -12 m-9 0 h9 v9" stroke="#ffe9a8" stroke-width="1.68" opacity="1" fill="none"/></g><g class="blink" style="animation-delay:0.9s"><circle cx="196.0" cy="86.0" r="12" stroke="#d2ec84" stroke-width="1.92" opacity="1" fill="none"/></g></g></svg>

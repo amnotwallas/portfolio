@@ -61,3 +61,96 @@ h2 { margin: 0; font-size: clamp(1.35rem, 2.3vw, 1.85rem); font-weight: 700; lin
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Chalk sketches: each one has its own place along the page. */
+.art { display: block; position: relative; height: auto; opacity: .36; pointer-events: none; user-select: none; }
+/* All in color; opacity sets the order of attention: bridge and plants first, the rest further back. */
+.art-bridge, img.art-monstera, img.art-cactus, img.art-fern, img.art-vine { opacity: .55; }
+.art-torii, .art-plane { opacity: .44; }
+.art img { display: block; width: 100%; height: auto; }
+.art img + img { position: absolute; inset: 0; }
+img.art { rotate: var(--tilt, 0deg); transform-origin: bottom; animation: sway 14s ease-in-out infinite; }
+img.art.still { animation-play-state: paused; }
+@keyframes sway { 0%, 100% { rotate: calc(var(--tilt, 0deg) - .6deg); } 50% { rotate: calc(var(--tilt, 0deg) + .6deg); } }
+
+.hero { position: relative; }
+img.art-vine { position: absolute; top: 0; right: 0; width: 36px; transform-origin: top; }
+.art-bridge { width: min(100%, 540px); margin-top: 20px; }
+.ledge { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 16px calc(var(--gutter) + 12px) 0; }
+.plants { margin-bottom: -2px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-inline: auto; }
+img.art-cactus { width: 34px; }
+img.art-monstera { width: 90px; }
+img.art-fern { width: 62px; }
+.art-circuit { width: 140px; }
+/* Plants and gate rest on the edge of the title block, so anything that wraps goes above them. */
+.art-circuit, .art-plane, .tool-antigravity { order: -1; }
+.art-plane { width: 140px; margin: 0 auto; animation: float 12s ease-in-out infinite; }
+.art-plane.still { animation-play-state: paused; }
+@keyframes float { 50% { translate: 0 -8px; } }
+/* Drawings that change on click: stacked in a box of fixed height. */
+app-flip { display: block; }
+app-flip.lab { width: min(100%, 340px); margin: 28px auto 14px; }
+app-flip.chips { width: 180px; margin-top: 16px; }
+.art.flip { display: grid; width: 100%; opacity: .42; }
+.flip > span { grid-area: 1 / 1; position: relative; height: 190px; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+.chips .flip > span { height: 130px; }
+.flip > .shown { visibility: visible; opacity: 1; }
+.flip span img { width: 100%; height: 100%; object-fit: contain; }
+.flip small { justify-self: center; font-size: .9rem; color: #fff; }
+/* One slot under the diagram: the drawings are stacked and only the picked one shows. */
+.art-board { display: grid; width: min(100%, 480px); margin: 0 auto; opacity: .5; transition: opacity .3s; }
+.art-board.picked { opacity: .8; }
+.art-board > span { grid-area: 1 / 1; position: relative; align-self: center; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+.art-board > .shown { visibility: visible; opacity: 1; }
+/* The sketches that do something: the circuit is a switch, the gate leads back up, the plane takes off. */
+button.art, a.art { padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; transition: opacity .2s; }
+button.art:hover, a.art:hover, button.art:focus-visible, a.art:focus-visible { opacity: .7; }
+button.art.off { opacity: .14; }
+button.art.off:hover, button.art.off:focus-visible { opacity: .45; }
+.art-plane.away { animation: takeoff 1.8s ease-in; }
+@keyframes takeoff { 55% { translate: 45vw -30vh; opacity: 0; } 56% { translate: -60px 24px; opacity: 0; } }
+@media (min-width: 700px) {
+  img.art-cactus { width: clamp(40px, 5vw, 70px); }
+  img.art-monstera { width: clamp(110px, 13vw, 180px); }
+  img.art-fern { width: clamp(70px, 8.5vw, 130px); }
+  .art-circuit { width: clamp(140px, 16vw, 240px); }
+  .art-plane { width: clamp(150px, 18vw, 250px); }
+  img.art-vine { width: 62px; }
+}
+@media (min-width: 1080px) {
+  .ledge { padding-top: 0; }
+  .title-block a.art-torii { position: absolute; right: 24px; top: 50%; translate: 0 -50%; width: 84px; margin: 0; }
+  .art-circuit, .art-plane, .tool-antigravity { order: 0; }
+  app-flip.chips { position: absolute; right: 16px; bottom: 16px; width: min(38%, 220px); margin: 0; }
+}
+/* Tool logos keep their colors and are spread along the page, each in a spot that was empty. */
+.tool { width: 38px; height: 38px; transition: scale .2s; }
+.tool:hover { scale: 1.18; }
+.tool-python { display: block; margin: 8px var(--gutter) 0 auto; }
+.board { position: relative; }
+.tool-docker { display: block; margin: 14px 8px 0 auto; }
+.about-title { display: flex; align-items: center; gap: 16px; }
+.about-title h2 { margin-block: 0; }
+.tool-antigravity { align-self: flex-start; animation: float 9s ease-in-out infinite; }
+.tool-antigravity.still { animation-play-state: paused; }
+.title-block .cell { position: relative; }
+.title-block .art-torii { width: 72px; margin: 10px 0 0 auto; }
+.title-block .tool { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; }
+@media (min-width: 700px) {
+  .tool-python { margin-top: -34px; }
+  .tool-docker { position: absolute; margin: 0; right: 8px; bottom: 28px; }
+}
+/* Hand-placed look: each drawing sits at its own angle. The hanging vine stays plumb. */
+.art-bridge { rotate: -2deg; }
+.art-board { rotate: 1.5deg; }
+.art-circuit { rotate: -7deg; }
+.art-plane { rotate: -7deg; margin-bottom: 14px; }
+.art-torii { rotate: 4deg; }
+app-flip.lab { rotate: -4deg; }
+app-flip.chips { rotate: 7deg; }
+.tool-python { rotate: -14deg; }
+.tool-docker { rotate: -10deg; }
+.tool-claude { rotate: 16deg; }
+.tool-antigravity { rotate: 13deg; }
+.title-block img[alt="Codex"] { rotate: -11deg; }
+.title-block img[alt="JavaScript"] { rotate: 10deg; }
