@@ -16,12 +16,11 @@ test('both languages present the same projects with public sources and a separat
   for (const language of ['en', 'es']) {
     const copy = translations[language];
     assert.match(copy.summary ?? '', /IBICARE.*Neuroa/);
-    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'slidewise', 'ythread', 'coffee']);
-    assert.deepEqual(copy.lab.map((entry) => entry.id), ['sentinel', 'harness', 'factory', 'kern', 'forest']);
+    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'slidewise', 'ythread', 'coffee', 'sentinel', 'harness', 'factory', 'kern']);
     assert.equal(copy.experienceHighlights.length, 3);
     assert.match(copy.experienceHighlights[0].summary, /MLflow.*400/);
     assert.match(copy.experienceHighlights[1].summary, /GET.*POST/);
-    for (const entry of [...copy.work, ...copy.lab]) {
+    for (const entry of copy.work) {
       assert.ok(entry.title && entry.summary && entry.evidence);
       const { repository, evidence } = profile.projectLinks[entry.id];
       assert.equal(new URL(repository).origin, 'https://github.com');
@@ -65,7 +64,7 @@ test('every project and experience highlight has a described drawing in both lan
     const drawings = [
       heroSketch(language),
       heroSketchCompact(language),
-      ...[...copy.work, ...copy.lab].map((entry) => projectSketch(entry.id, language)),
+      ...copy.work.map((entry) => projectSketch(entry.id, language)),
       ...experienceSketches(language),
     ];
     assert.equal(experienceSketches(language).length, copy.experienceHighlights.length);
@@ -144,7 +143,7 @@ test('each hero block has its own crosshair that arrives, draws, and leaves with
 });
 
 test('up to four crosshairs share the blocks of every other drawing', () => {
-  const blocks = { caseLens: 8, slidewise: 9, ythread: 8, coffee: 7, sentinel: 7, harness: 7, factory: 5, kern: 7, forest: 5 };
+  const blocks = { caseLens: 8, slidewise: 9, ythread: 8, coffee: 7, sentinel: 7, harness: 7, factory: 5, kern: 7 };
   const drawings = [
     ...Object.entries(blocks).map(([id, count]) => [projectSketch(id, 'en'), count]),
     ...experienceSketches('en').map((drawing, i) => [drawing, [1, 2, 1][i]]),
@@ -185,7 +184,7 @@ test('pencil colors mark only the blocks they describe', () => {
   assert.deepEqual(labels('sentinel', 'outside'), ['API under test']);
   assert.deepEqual(labels('coffee', 'service'), ['routers', 'services', 'repositories']);
   // Every color in use is explained in the key.
-  for (const id of ['caseLens', 'slidewise', 'ythread', 'coffee', 'sentinel', 'harness', 'factory', 'kern', 'forest']) {
+  for (const id of ['caseLens', 'slidewise', 'ythread', 'coffee', 'sentinel', 'harness', 'factory', 'kern']) {
     for (const { tone } of projectSketch(id, 'es').marks) assert.ok(!tone || translations.es.colorKey[tone]);
   }
 });

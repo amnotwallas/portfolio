@@ -1,6 +1,6 @@
 export type Language = 'en' | 'es';
 
-export type ProjectId = 'caseLens' | 'slidewise' | 'ythread' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern' | 'forest';
+export type ProjectId = 'caseLens' | 'slidewise' | 'ythread' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern';
 
 export const profile = {
   name: 'Walter Ambriz',
@@ -45,10 +45,6 @@ export const profile = {
       repository: 'https://github.com/amnotwallas/kern-mcp',
       evidence: 'https://github.com/amnotwallas/kern-mcp#tools',
     },
-    forest: {
-      repository: 'https://github.com/amnotwallas/portfolio',
-      evidence: 'https://github.com/amnotwallas/portfolio/blob/b8c9e25/README.md#living-forest-artwork',
-    },
   },
   /** Projects with a page of their own, in `public/`. */
   productPages: { slidewise: 'slidewise/', ythread: 'ythread/' } as Partial<Record<ProjectId, string>>,
@@ -57,7 +53,7 @@ export const profile = {
 export const translations = {
   en: {
     navLabel: 'Main navigation',
-    nav: { work: 'Work', lab: 'Lab', about: 'About' },
+    nav: { work: 'Work', about: 'About' },
     skip: 'Skip to content',
     languageLabel: 'Language',
     heroNote: 'engineer / experimenter',
@@ -78,7 +74,6 @@ export const translations = {
     homeLink: 'WA, Walter Ambriz, home',
     profileLinks: 'Profile links',
     sections: { work: 'Selected work', about: 'About', contact: 'Contact' },
-    stamps: { work: 'Work', lab: 'Lab' },
     carouselLabel: 'Project sheets',
     carouselHint: 'swipe or use ← →',
     colorKeyLabel: 'What the diagram colors mean',
@@ -116,8 +111,6 @@ export const translations = {
         summary: 'A backend for a café’s catalog, carts, and orders. At checkout, the API fetches all products in the order in one query.',
         evidence: 'View Postman collection',
       },
-    ],
-    lab: [
       {
         id: 'sentinel',
         title: 'Sentinel',
@@ -141,12 +134,6 @@ export const translations = {
         title: 'Kern MCP',
         summary: 'An MCP server for inspecting a Linux host. It can report available memory, running processes, and which systemd services are failing.',
         evidence: 'Explore the tools',
-      },
-      {
-        id: 'forest',
-        title: 'Living Forest',
-        summary: 'The landscape behind the previous version of this portfolio. I precompute particles from the artwork and cache Canvas layers so the scene can animate without redrawing every point.',
-        evidence: 'Read the technical notes',
       },
     ],
     companySite: 'Company website',
@@ -178,7 +165,7 @@ export const translations = {
   },
   es: {
     navLabel: 'Navegación principal',
-    nav: { work: 'Proyectos', lab: 'Lab', about: 'Perfil' },
+    nav: { work: 'Proyectos', about: 'Perfil' },
     skip: 'Ir al contenido',
     languageLabel: 'Idioma',
     heroNote: 'ingeniero / experimentador',
@@ -199,7 +186,6 @@ export const translations = {
     homeLink: 'WA, Walter Ambriz, inicio',
     profileLinks: 'Enlaces de perfil',
     sections: { work: 'Proyectos', about: 'Perfil', contact: 'Contacto' },
-    stamps: { work: 'Proyecto', lab: 'Laboratorio' },
     carouselLabel: 'Láminas de proyectos',
     carouselHint: 'desliza o usa ← →',
     colorKeyLabel: 'Qué significan los colores de los diagramas',
@@ -237,8 +223,6 @@ export const translations = {
         summary: 'Backend para el catálogo, el carrito y los pedidos de una cafetería. Al confirmar el pedido, la API carga todos sus productos en una sola consulta.',
         evidence: 'Ver colección de Postman',
       },
-    ],
-    lab: [
       {
         id: 'sentinel',
         title: 'Sentinel',
@@ -262,12 +246,6 @@ export const translations = {
         title: 'Kern MCP',
         summary: 'Servidor MCP para inspeccionar un equipo Linux. Permite consultar la memoria disponible, los procesos activos y qué servicios de systemd están fallando.',
         evidence: 'Explorar las herramientas',
-      },
-      {
-        id: 'forest',
-        title: 'Bosque vivo',
-        summary: 'El paisaje de la versión anterior de este portafolio. Precalculo las partículas a partir de la ilustración y reutilizo capas de Canvas para animar la escena sin redibujar cada punto.',
-        evidence: 'Leer las notas técnicas',
       },
     ],
     companySite: 'Sitio de la empresa',

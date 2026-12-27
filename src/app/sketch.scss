@@ -11,7 +11,6 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .link { stroke-width: 2; }
 .fine { stroke-width: 1.15; stroke: var(--pencil); }
 .hatch { stroke-width: .8; stroke: var(--hatch); }
-.dot { stroke-width: 3.4; }
 .face { fill: var(--face); }
 .guide { fill: none; stroke: var(--guide); stroke-width: 1; stroke-dasharray: 5 5; }
 .pulse { stroke: var(--signal); stroke-width: 3.4; stroke-dasharray: 5 95; stroke-dashoffset: 5; visibility: hidden; }

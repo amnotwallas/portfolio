@@ -20,12 +20,10 @@
     <article
       class="sheet"
       [class.active]="$index === current()"
-      [attr.id]="$index === firstLab() ? 'lab' : null"
       [attr.aria-labelledby]="'sheet-' + sheet.id"
     >
       <div class="paper">
         <div class="caption">
-          <p class="stamp">{{ copy().stamps[sheet.stamp] }}</p>
           <h3 [id]="'sheet-' + sheet.id">{{ sheet.title }}</h3>
           <p class="summary">{{ sheet.summary }}</p>
           @if (pages[sheet.id]; as page) {

@@ -18,14 +18,8 @@ export class ProjectSheets {
   protected readonly links = profile.projectLinks;
   protected readonly pages = profile.productPages;
   protected readonly copy = computed(() => translations[this.language()]);
-  protected readonly sheets = computed(() => {
-    const { work, lab } = this.copy();
-    return [
-      ...work.map((entry) => ({ ...entry, stamp: 'work' as const })),
-      ...lab.map((entry) => ({ ...entry, stamp: 'lab' as const })),
-    ].map((entry) => ({ ...entry, drawing: projectSketch(entry.id, this.language()) }));
-  });
-  protected readonly firstLab = computed(() => this.copy().work.length);
+  protected readonly sheets = computed(() =>
+    this.copy().work.map((entry) => ({ ...entry, drawing: projectSketch(entry.id, this.language()) })));
   protected readonly current = signal(0);
   protected readonly width = signal(0);
 

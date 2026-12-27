@@ -486,47 +486,7 @@ const kern: Sketcher = (say) => {
   ));
 };
 
-const forest: Sketcher = (say) => {
-  const d = new Drafter(93);
-  d.page([20, 40], 92, 104, 0);
-  d.path('M64 132C60 116 74 108 66 92C62 84 54 82 50 78M66 96C72 86 82 88 88 80', 'line', 0.4, 0.5);
-  d.path('M36 78q-4 -12 10 -14q6 -10 18 -4q10 -6 14 4M74 80q2 -10 12 -8q12 -2 10 8q-6 8 -18 4zM36 78q12 8 26 2', 'line', 0.7, 0.6);
-  d.wait(0.4).box([176, 68], 114, 48, say('extractor', 'extractor'), { tone: 'service' });
-  d.wait(0.3);
-  for (let i = 0; i < 42; i++) {
-    const [column, row] = [i % 7, Math.floor(i / 7)];
-    const x = 350 + column * 13 + ((i * 5) % 7);
-    const y = 54 + row * 14 + ((i * 3) % 6);
-    d.path(`M${x} ${y}h.1`, 'dot', d.clock + ((i * 11) % 42) * 0.018, 0.1);
-  }
-  d.wait(0.3);
-  const plate = (x: number, y: number, at: number) => {
-    const corners: Point[] = [[x, y], [x + 150, y - 24], [x + 210, y + 8], [x + 60, y + 34]];
-    d.area(corners, 'face', at);
-    d.contour([...corners, corners[0]], at, 0.5);
-  };
-  plate(196, 292, d.clock);
-  plate(196, 262, d.clock + 0.3);
-  plate(196, 232, d.clock + 0.6);
-  d.hatch([[196, 232], [346, 208], [406, 240], [256, 266]], 9, d.clock + 0.9, 0.8);
-  d.wait(0.4);
-  d.arrow([[114, 92], [166, 92]], { flow: true });
-  d.arrow([[292, 92], [342, 92]], { flow: true });
-  d.arrow([[394, 142], [394, 196]], { flow: true });
-  d.text([66, 164], say('artwork', 'ilustración'), 'small');
-  d.text([233, 136], 'Python', 'small');
-  d.text([398, 34], say('points', 'puntos'), 'small');
-  d.note([28, 250], say('cached Canvas', 'capas Canvas'), 'note', -0.05, d.clock + 0.3);
-  d.note([28, 274], say('layers', 'en caché'), 'note', -0.05, d.clock + 0.4);
-  d.pointer([146, 262], [188, 262], -8, d.clock + 0.6);
-  d.note([28, 362], say('no full redraw per frame', 'sin redibujar todo en cada cuadro'), 'note', -0.02, d.clock + 0.6);
-  return finish(d, 470, 380, say(
-    'Living Forest rendering. A Python extractor turns the artwork into points. The browser paints them into cached Canvas layers, so it does not redraw every point on each frame.',
-    'Renderizado de Bosque vivo. Un extractor en Python convierte la ilustración en puntos. El navegador los pinta en capas de Canvas en caché y evita redibujar cada punto en cada cuadro.',
-  ));
-};
-
-const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, ythread, coffee, sentinel, harness, factory, kern, forest };
+const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, ythread, coffee, sentinel, harness, factory, kern };
 
 export const projectSketch = (id: ProjectId, language: Language): Drawing => projects[id](speaker(language));
 
