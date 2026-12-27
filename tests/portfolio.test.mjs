@@ -16,7 +16,7 @@ test('both languages present the same projects with public sources and a separat
   for (const language of ['en', 'es']) {
     const copy = translations[language];
     assert.match(copy.summary ?? '', /IBICARE.*Neuroa/);
-    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'slidewise', 'ythread', 'coffee', 'sentinel', 'harness', 'factory', 'kern']);
+    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'sentinel', 'harness', 'slidewise', 'ythread', 'factory', 'coffee', 'kern']);
     assert.equal(copy.experienceHighlights.length, 3);
     assert.match(copy.experienceHighlights[0].summary, /MLflow.*400/);
     assert.match(copy.experienceHighlights[1].summary, /GET.*POST/);

@@ -75,7 +75,9 @@ img.art.still { animation-play-state: paused; }
 
 .hero { position: relative; }
 img.art-vine { position: absolute; top: 0; right: 0; width: 36px; transform-origin: top; }
-.art-bridge { width: min(100%, 540px); margin-top: 20px; }
+/* Narrow screens dissolve the wrapper, so the bridge follows the diagram instead of pushing it off the first screen. */
+.lead { display: contents; }
+.art-bridge { order: 1; width: min(100%, 540px); }
 .ledge { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 16px calc(var(--gutter) + 12px) 0; }
 .plants { margin-bottom: -2px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-inline: auto; }
 img.art-cactus { width: 34px; }
@@ -83,7 +85,7 @@ img.art-monstera { width: 90px; }
 img.art-fern { width: 62px; }
 .art-circuit { width: 140px; }
 /* Plants and gate rest on the edge of the title block, so anything that wraps goes above them. */
-.art-circuit, .art-plane, .tool-antigravity { order: -1; }
+.art-circuit, .art-plane { order: -1; }
 .art-plane { width: 140px; margin: 0 auto; animation: float 12s ease-in-out infinite; }
 .art-plane.still { animation-play-state: paused; }
 @keyframes float { 50% { translate: 0 -8px; } }
@@ -119,43 +121,99 @@ button.art.off:hover, button.art.off:focus-visible { opacity: .45; }
 }
 @media (min-width: 1080px) {
   .ledge { padding-top: 0; }
+  .lead { display: block; min-width: 0; }
+  .art-bridge { margin: 20px 0 0; }
   .title-block a.art-torii { position: absolute; right: 24px; top: 50%; translate: 0 -50%; width: 84px; margin: 0; }
-  .art-circuit, .art-plane, .tool-antigravity { order: 0; }
+  .art-circuit, .art-plane { order: 0; }
   app-flip.chips { position: absolute; right: 16px; bottom: 16px; width: min(38%, 220px); margin: 0; }
 }
-/* Tool logos keep their colors and are spread along the page, each in a spot that was empty. */
-.tool { width: 38px; height: 38px; transition: scale .2s; }
-.tool:hover { scale: 1.18; }
-.tool-python { display: block; margin: 8px var(--gutter) 0 auto; }
-.board { position: relative; }
-.tool-docker { display: block; margin: 14px 8px 0 auto; }
-.about-title { display: flex; align-items: center; gap: 16px; }
-.about-title h2 { margin-block: 0; }
-.tool-antigravity { align-self: flex-start; animation: float 9s ease-in-out infinite; }
-.tool-antigravity.still { animation-play-state: paused; }
 .title-block .cell { position: relative; }
-.title-block .art-torii { width: 72px; margin: 10px 0 0 auto; }
-.title-block .tool { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; }
-@media (min-width: 700px) {
-  .tool-python { margin-top: -34px; }
-  .tool-docker { position: absolute; margin: 0; right: 8px; bottom: 28px; }
+/* The tools, together on the first screen, each a little askew. */
+.toolkit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--pencil); font: 1.15rem/1.3 var(--hand); }
+.toolkit img { width: 28px; height: 28px; rotate: -8deg; transition: scale .2s; }
+.toolkit img:nth-of-type(even) { rotate: 7deg; }
+.toolkit img:hover { scale: 1.18; }
+@media (max-width: 359px) {
+  .toolkit span { flex-basis: 100%; }
 }
-/* Hand-placed look: each drawing sits at its own angle. The hanging vine stays plumb. */
-.art-bridge { rotate: -2deg; }
-.art-board { rotate: 1.5deg; }
-.art-circuit { rotate: -7deg; }
-.art-plane { rotate: -7deg; margin-bottom: 14px; }
-.art-torii { rotate: 4deg; }
-app-flip.lab { rotate: -4deg; }
-app-flip.chips { rotate: 7deg; }
-.tool-python { rotate: -14deg; }
-.tool-docker { rotate: -10deg; }
-.tool-claude { rotate: 16deg; }
-.tool-antigravity { rotate: 13deg; }
-.title-block img[alt="Codex"] { rotate: -11deg; }
-.title-block img[alt="JavaScript"] { rotate: 10deg; }
-
+@media (min-width: 700px) {
+  .toolkit { gap: 8px 16px; }
+  .toolkit img { width: 38px; height: 38px; }
+}
+.title-block .art-torii { width: 72px; margin: 10px 0 0 auto; }
 /* Empty it stays in the page, so screen readers announce the text when it arrives. */
 .toast { position: fixed; z-index: 10; bottom: 24px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 14px 28px; border: 2px solid var(--signal); border-radius: 18px 14px 20px 12px; background: var(--sheet); box-shadow: 0 10px 30px rgb(0 0 0 / .35); color: var(--signal); font: 1.35rem/1.4 var(--hand); transition: opacity .25s, translate .25s; }
 .toast strong { color: var(--ink); font: 600 1rem/1.5 var(--sans); }
 .toast:empty { translate: -50% 12px; opacity: 0; pointer-events: none; }
+
+/* A chalkboard, not a grid: every drawing has its own angle, size and height, and some spill out of their column.
+   Offsets use left/top so the page keeps its length. The vine hangs plumb and the pots stand on their line. */
+.art-bridge { rotate: -5deg; width: min(108%, 560px); margin-left: calc(-1 * var(--gutter)); }
+.art-board { rotate: 4deg; width: min(94%, 480px); margin: 0 0 0 auto; }
+.art-circuit { rotate: -13deg; }
+.art-plane { rotate: -17deg; margin-bottom: 14px; }
+.art-torii { rotate: 10deg; }
+app-flip.lab { rotate: -9deg; position: relative; margin-inline: auto 0; }
+app-flip.chips { rotate: 12deg; }
+@media (min-width: 700px) {
+  .art-bridge { width: min(84%, 580px); }
+  .art-board { position: relative; left: calc(var(--gutter) * .5); width: min(68%, 500px); }
+  .plants { margin-inline: 0; }
+  img.art-cactus { width: clamp(34px, 3.8vw, 56px); }
+  img.art-monstera { width: clamp(130px, 15vw, 220px); }
+  img.art-fern { width: clamp(72px, 8vw, 118px); margin-left: clamp(8px, 3vw, 48px); }
+  .art-circuit { top: -40px; }
+  .art-plane { top: -6px; }
+  app-flip.lab { left: var(--gutter); width: min(100%, 390px); margin-top: 8px; }
+}
+@media (min-width: 1080px) {
+  .art-bridge { width: calc(100% + var(--gutter)); margin-top: 8px; }
+  app-flip.lab { left: calc(var(--gutter) * -.6); margin: 30px auto 14px 0; }
+  .art-plane { top: -76px; }
+  .title-block a.art-torii { right: 16px; width: 80px; }
+}
+
+/* Phone and tablet: smaller drawings tucked into free corners, so they barely lengthen the scroll. */
+@media (max-width: 1079.98px) {
+  .art-board { width: 56%; }
+  /* The bridge climbs beside the sketch under the diagram instead of taking a row of its own. */
+  .art-bridge { width: 43%; margin: calc(-24vw - 16px) 0 0 calc(var(--gutter) * -.5); }
+  .ledge { flex-wrap: nowrap; gap: 8px; padding-inline: var(--gutter); }
+  .art-circuit, .art-plane { order: 0; }
+  .plants { flex-wrap: nowrap; gap: 6px; }
+  img.art-cactus { width: 22px; }
+  img.art-monstera { width: 56px; }
+  img.art-fern { width: 38px; margin-left: 0; }
+  .art-circuit { width: 66px; top: 0; }
+  .art-plane { width: 72px; top: -6px; margin-bottom: 8px; }
+  app-flip.lab { width: 190px; left: 0; margin: 4px 0 0 auto; }
+  .lab .flip > span { height: 105px; }
+  app-flip.chips { position: absolute; right: 4px; bottom: 4px; width: 68px; margin: 0; }
+  .chips .flip > span { height: 50px; }
+  .title-block a.art-torii { position: absolute; right: 6px; bottom: 6px; width: 46px; margin: 0; }
+}
+@media (min-width: 700px) and (max-width: 1079.98px) {
+  .art-bridge { margin-top: calc(-24vw - 30px); }
+  img.art-cactus { width: 36px; }
+  img.art-monstera { width: 100px; }
+  img.art-fern { width: 66px; }
+  .art-circuit { width: 130px; }
+  .art-plane { width: 140px; top: -34px; }
+  app-flip.chips { width: 110px; }
+  .chips .flip > span { height: 80px; }
+  /* The neuron sits in the empty column beside the summary. */
+  .about-lead { position: relative; }
+  app-flip.lab { position: absolute; top: 18px; left: auto; right: 0; width: 240px; margin: 0; }
+  .lab .flip > span { height: 150px; }
+}
+
+/* Phones: the five profile links tighten up to stay on one row. The :not(#_) outranks the component styles. */
+@media (max-width: 439px) {
+  app-root:not(#_) .profile-links { column-gap: 9px; font-size: .94rem; }
+  app-root:not(#_) .profile-links :is(a, button) { gap: 4px; }
+  app-root:not(#_) .profile-links svg { width: 17px; height: 17px; }
+  app-root:not(#_) .profile-links .icon-only { min-width: 24px; }
+}
+@media (max-width: 359px) {
+  app-root:not(#_) .profile-links li:not(:last-child) svg { display: none; }
+}

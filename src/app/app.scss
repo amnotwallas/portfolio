@@ -115,6 +115,7 @@ h1::after { left: -26px; bottom: 2px; width: calc(100% + 40px); height: 1px; tra
 .profile-links svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .profile-links li:first-child svg { margin-left: -4px; }
 .profile-links .logo { fill: var(--ink); stroke: none; }
+.profile-links .icon-only { justify-content: center; min-width: 32px; }
 .feedback { margin: 4px 0 0; min-height: 1.6em; color: var(--pencil); font: 1.05rem/1.5 var(--hand); }
 
 .work { padding-top: 56px; }

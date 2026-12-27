@@ -58,6 +58,7 @@ export const translations = {
     languageLabel: 'Language',
     heroNote: 'engineer / experimenter',
     currentlyAt: 'Currently at',
+    toolkit: 'I work with',
     system: {
       label: 'System blocks',
       hint: 'Pick a block to see the real work behind it.',
@@ -94,24 +95,6 @@ export const translations = {
         evidence: 'See an answer with citations',
       },
       {
-        id: 'slidewise',
-        title: 'Slidewise',
-        summary: 'A native Mac app that turns the edges of the trackpad into controls, such as volume and brightness. You draw the zones in a visual editor; a Rust engine recognizes the gestures and Swift carries them out.',
-        evidence: 'See what has been tested',
-      },
-      {
-        id: 'ythread',
-        title: 'yThread',
-        summary: 'A prototype app for Android and iOS, designed with ADHD in mind. It shows one step at a time, keeps the thoughts that interrupt you, and waits where you left off. It does not save tasks yet.',
-        evidence: 'Read the design notes',
-      },
-      {
-        id: 'coffee',
-        title: 'The Casa Coffee API',
-        summary: 'A backend for a café’s catalog, carts, and orders. At checkout, the API fetches all products in the order in one query.',
-        evidence: 'View Postman collection',
-      },
-      {
         id: 'sentinel',
         title: 'Sentinel',
         summary: 'An open-source platform for API regression testing. It evaluates responses against assertions and versioned baselines, then uses OpenTelemetry traces to help investigate failures.',
@@ -124,10 +107,28 @@ export const translations = {
         evidence: 'See the evaluations',
       },
       {
+        id: 'slidewise',
+        title: 'Slidewise',
+        summary: 'A native Mac app that turns the edges of the trackpad into controls, such as volume and brightness. You draw the zones in a visual editor; a Rust engine recognizes the gestures and Swift carries them out.',
+        evidence: 'See what has been tested',
+      },
+      {
+        id: 'ythread',
+        title: 'yThread',
+        summary: 'A prototype app for Android and iOS, designed with ADHD in mind. It shows one step at a time, keeps the thoughts that interrupt you, and waits where you left off. It does not save tasks yet.',
+        evidence: 'Read the design notes',
+      },
+      {
         id: 'factory',
         title: 'Agentic Factory',
         summary: 'An experimental environment where local models propose code changes and independent tests check them. The inspector records test results and why an attempt was retried.',
         evidence: 'See the inspector',
+      },
+      {
+        id: 'coffee',
+        title: 'The Casa Coffee API',
+        summary: 'A backend for a café’s catalog, carts, and orders. At checkout, the API fetches all products in the order in one query.',
+        evidence: 'View Postman collection',
       },
       {
         id: 'kern',
@@ -170,6 +171,7 @@ export const translations = {
     languageLabel: 'Idioma',
     heroNote: 'ingeniero / experimentador',
     currentlyAt: 'Actualmente en',
+    toolkit: 'Trabajo con',
     system: {
       label: 'Bloques del sistema',
       hint: 'Elige un bloque para ver el trabajo real que hay detrás.',
@@ -206,24 +208,6 @@ export const translations = {
         evidence: 'Ver una respuesta con citas',
       },
       {
-        id: 'slidewise',
-        title: 'Slidewise',
-        summary: 'App nativa para Mac que convierte los bordes del trackpad en controles, como volumen y brillo. Dibujas las zonas en un editor visual; un motor en Rust reconoce los gestos y Swift los ejecuta.',
-        evidence: 'Ver qué está probado',
-      },
-      {
-        id: 'ythread',
-        title: 'yThread',
-        summary: 'Prototipo de app para Android y iOS, diseñado pensando en el TDAH. Muestra un paso a la vez, guarda aparte las ideas que te interrumpen y te espera donde te quedaste. Todavía no conserva las tareas al cerrarse.',
-        evidence: 'Leer las notas de diseño',
-      },
-      {
-        id: 'coffee',
-        title: 'The Casa Coffee API',
-        summary: 'Backend para el catálogo, el carrito y los pedidos de una cafetería. Al confirmar el pedido, la API carga todos sus productos en una sola consulta.',
-        evidence: 'Ver colección de Postman',
-      },
-      {
         id: 'sentinel',
         title: 'Sentinel',
         summary: 'Plataforma de código abierto para pruebas de regresión de APIs. Evalúa las respuestas con aserciones y referencias versionadas, y ayuda a investigar fallos con trazas de OpenTelemetry.',
@@ -236,10 +220,28 @@ export const translations = {
         evidence: 'Ver las evaluaciones',
       },
       {
+        id: 'slidewise',
+        title: 'Slidewise',
+        summary: 'App nativa para Mac que convierte los bordes del trackpad en controles, como volumen y brillo. Dibujas las zonas en un editor visual; un motor en Rust reconoce los gestos y Swift los ejecuta.',
+        evidence: 'Ver qué está probado',
+      },
+      {
+        id: 'ythread',
+        title: 'yThread',
+        summary: 'Prototipo de app para Android y iOS, diseñado pensando en el TDAH. Muestra un paso a la vez, guarda aparte las ideas que te interrumpen y te espera donde te quedaste. Todavía no conserva las tareas al cerrarse.',
+        evidence: 'Leer las notas de diseño',
+      },
+      {
         id: 'factory',
         title: 'Agentic Factory',
         summary: 'Entorno experimental en el que modelos locales proponen cambios de código y pruebas independientes los verifican. El inspector registra qué pruebas pasaron y por qué se reintentó un cambio.',
         evidence: 'Ver el inspector',
+      },
+      {
+        id: 'coffee',
+        title: 'The Casa Coffee API',
+        summary: 'Backend para el catálogo, el carrito y los pedidos de una cafetería. Al confirmar el pedido, la API carga todos sus productos en una sola consulta.',
+        evidence: 'Ver colección de Postman',
       },
       {
         id: 'kern',

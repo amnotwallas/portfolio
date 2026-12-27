@@ -42,6 +42,14 @@ export class App implements OnDestroy {
     { part: 'data', name: 'roles' },
     { part: 'eval', name: 'evals' },
   ];
+  protected readonly tools = [
+    { file: 'python', name: 'Python' },
+    { file: 'javascript', name: 'JavaScript' },
+    { file: 'docker', name: 'Docker' },
+    { file: 'claude', name: 'Claude' },
+    { file: 'codex', name: 'Codex' },
+    { file: 'antigravity', name: 'Antigravity' },
+  ];
   /** The plane takes off when the email is copied or the CV downloaded. */
   protected readonly flying = signal(false);
   protected readonly cvFeedback = signal('');
