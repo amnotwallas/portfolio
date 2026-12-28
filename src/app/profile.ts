@@ -115,7 +115,7 @@ export const translations = {
       {
         id: 'ythread',
         title: 'yThread',
-        summary: 'A prototype app for Android and iOS, designed with ADHD in mind. It shows one step at a time, keeps the thoughts that interrupt you, and waits where you left off. It does not save tasks yet.',
+        summary: 'A prototype app for Android and iOS, designed with ADHD in mind. It shows one step at a time, keeps the thoughts that interrupt you, and waits where you left off. What you write stays on your phone.',
         evidence: 'Read the design notes',
       },
       {
@@ -228,7 +228,7 @@ export const translations = {
       {
         id: 'ythread',
         title: 'yThread',
-        summary: 'Prototipo de app para Android y iOS, diseñado pensando en el TDAH. Muestra un paso a la vez, guarda aparte las ideas que te interrumpen y te espera donde te quedaste. Todavía no conserva las tareas al cerrarse.',
+        summary: 'Prototipo de app para Android y iOS, diseñado pensando en el TDAH. Muestra un paso a la vez, guarda aparte las ideas que te interrumpen y te espera donde te quedaste. Lo que escribes se queda en tu teléfono.',
         evidence: 'Leer las notas de diseño',
       },
       {
