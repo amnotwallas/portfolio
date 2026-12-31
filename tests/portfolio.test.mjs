@@ -16,16 +16,17 @@ test('both languages present the same projects with public sources and a separat
   for (const language of ['en', 'es']) {
     const copy = translations[language];
     assert.match(copy.summary ?? '', /IBICARE.*Neuroa/);
-    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'sentinel', 'harness', 'slidewise', 'ythread', 'factory', 'coffee', 'kern']);
+    assert.deepEqual(copy.work.map((entry) => entry.id), ['caseLens', 'sentinel', 'harness', 'slidewise', 'ythread', 'skyofiron', 'factory', 'coffee', 'kern']);
     assert.equal(copy.experienceHighlights.length, 3);
     assert.match(copy.experienceHighlights[0].summary, /MLflow.*400/);
     assert.match(copy.experienceHighlights[1].summary, /GET.*POST/);
     for (const entry of copy.work) {
       assert.ok(entry.title && entry.summary && entry.evidence);
       const { repository, evidence } = profile.projectLinks[entry.id];
-      assert.equal(new URL(repository).origin, 'https://github.com');
+      // Sky of Iron keeps its repository private.
+      if (entry.id !== 'skyofiron') assert.equal(new URL(repository).origin, 'https://github.com');
       assert.notEqual(evidence, repository);
-      assert.ok(evidence.startsWith(`${repository}/`) || evidence.startsWith(`${repository}#`));
+      if (entry.id !== 'skyofiron') assert.ok(evidence.startsWith(`${repository}/`) || evidence.startsWith(`${repository}#`));
     }
   }
 });
@@ -143,7 +144,7 @@ test('each hero block has its own crosshair that arrives, draws, and leaves with
 });
 
 test('up to four crosshairs share the blocks of every other drawing', () => {
-  const blocks = { caseLens: 8, slidewise: 9, ythread: 8, coffee: 7, sentinel: 7, harness: 7, factory: 5, kern: 7 };
+  const blocks = { caseLens: 8, slidewise: 9, ythread: 8, skyofiron: 7, coffee: 7, sentinel: 7, harness: 7, factory: 5, kern: 7 };
   const drawings = [
     ...Object.entries(blocks).map(([id, count]) => [projectSketch(id, 'en'), count]),
     ...experienceSketches('en').map((drawing, i) => [drawing, [1, 2, 1][i]]),
@@ -184,7 +185,7 @@ test('pencil colors mark only the blocks they describe', () => {
   assert.deepEqual(labels('sentinel', 'outside'), ['API under test']);
   assert.deepEqual(labels('coffee', 'service'), ['routers', 'services', 'repositories']);
   // Every color in use is explained in the key.
-  for (const id of ['caseLens', 'slidewise', 'ythread', 'coffee', 'sentinel', 'harness', 'factory', 'kern']) {
+  for (const id of ['caseLens', 'slidewise', 'ythread', 'skyofiron', 'coffee', 'sentinel', 'harness', 'factory', 'kern']) {
     for (const { tone } of projectSketch(id, 'es').marks) assert.ok(!tone || translations.es.colorKey[tone]);
   }
 });
@@ -209,15 +210,15 @@ test('each pencil writes one thing at a time and stays on what it writes', () =>
   }
 });
 
-for (const [name, id] of [['Slidewise', 'slidewise'], ['yThread', 'ythread']]) {
+for (const [name, id, folder = id] of [['Slidewise', 'slidewise'], ['yThread', 'ythread'], ['Sky of Iron', 'skyofiron', 'sky-of-iron']]) {
   test(`the ${name} page is complete in both languages and linked from its sheet`, () => {
-    const html = readFileSync(`public/${id}/index.html`, 'utf8');
-    const script = readFileSync(`public/${id}/page.js`, 'utf8');
+    const html = readFileSync(`public/${folder}/index.html`, 'utf8');
+    const script = readFileSync(`public/${folder}/page.js`, 'utf8');
     const spanish = script.match(/const spanish = \{([\s\S]*?)\n\};/)[1];
     for (const [, key] of html.matchAll(/data-(?:t|label|alt)="(\w+)"/g)) assert.match(spanish, new RegExp(`^  ${key}: '.+',$`, 'm'), key);
-    assert.ok(html.includes(`rel="canonical" href="https://wallas.dev/${id}/"`));
+    assert.ok(html.includes(`rel="canonical" href="https://wallas.dev/${folder}/"`));
     for (const [, file] of html.matchAll(/(?:src|href|content)="(?:https:\/\/wallas\.dev)?(\/[\w/-]+\.\w+)"/g)) assert.ok(existsSync(`public${file}`), file);
-    assert.equal(profile.productPages[id], `${id}/`);
+    assert.equal(profile.productPages[id], `${folder}/`);
     assert.match(readFileSync('src/app/project-sheets.html', 'utf8'), /\[href\]="page"/);
   });
 }

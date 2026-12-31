@@ -1,6 +1,6 @@
 export type Language = 'en' | 'es';
 
-export type ProjectId = 'caseLens' | 'slidewise' | 'ythread' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern';
+export type ProjectId = 'caseLens' | 'slidewise' | 'ythread' | 'skyofiron' | 'coffee' | 'sentinel' | 'harness' | 'factory' | 'kern';
 
 export const profile = {
   name: 'Walter Ambriz',
@@ -25,6 +25,10 @@ export const profile = {
       repository: 'https://github.com/amnotwallas/ythread',
       evidence: 'https://github.com/amnotwallas/ythread/blob/main/docs/design.md',
     },
+    /** The repository is private, so the sheet only offers the game. */
+    skyofiron: {
+      evidence: 'https://sky-of-iron.wallas.dev/',
+    },
     coffee: {
       repository: 'https://github.com/amnotwallas/the-casa-coffee-api',
       evidence: 'https://github.com/amnotwallas/the-casa-coffee-api/blob/main/coffee_api_client.json',
@@ -47,7 +51,7 @@ export const profile = {
     },
   },
   /** Projects with a page of their own, in `public/`. */
-  productPages: { slidewise: 'slidewise/', ythread: 'ythread/' } as Partial<Record<ProjectId, string>>,
+  productPages: { slidewise: 'slidewise/', ythread: 'ythread/', skyofiron: 'sky-of-iron/' } as Partial<Record<ProjectId, string>>,
 };
 
 export const translations = {
@@ -117,6 +121,12 @@ export const translations = {
         title: 'yThread',
         summary: 'A prototype app for Android and iOS, designed with ADHD in mind. It shows one step at a time, keeps the thoughts that interrupt you, and waits where you left off. What you write stays on your phone.',
         evidence: 'Read the design notes',
+      },
+      {
+        id: 'skyofiron',
+        title: 'Sky of Iron',
+        summary: 'A 3D battle game for the browser, with aircraft and tanks. AI crews play on both sides in matches that advance in fixed steps and can be repeated from their seed. The code is private for now.',
+        evidence: 'Play it',
       },
       {
         id: 'factory',
@@ -230,6 +240,12 @@ export const translations = {
         title: 'yThread',
         summary: 'Prototipo de app para Android y iOS, diseñado pensando en el TDAH. Muestra un paso a la vez, guarda aparte las ideas que te interrumpen y te espera donde te quedaste. Lo que escribes se queda en tu teléfono.',
         evidence: 'Leer las notas de diseño',
+      },
+      {
+        id: 'skyofiron',
+        title: 'Sky of Iron',
+        summary: 'Juego de batallas 3D en el navegador, con aviones y tanques. Hay tripulaciones de IA en ambos bandos y las partidas avanzan en pasos fijos y se pueden repetir desde su semilla. El código es privado por ahora.',
+        evidence: 'Jugar',
       },
       {
         id: 'factory',

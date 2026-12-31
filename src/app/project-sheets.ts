@@ -1,5 +1,5 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
-import { profile, translations, type Language } from './profile.ts';
+import { profile, translations, type Language, type ProjectId } from './profile.ts';
 import { Sketch } from './sketch.ts';
 import { projectSketch } from './sketches.ts';
 
@@ -15,7 +15,7 @@ export class ProjectSheets {
   readonly paused = input(false);
 
   protected readonly tones = ['ai', 'service', 'data', 'check', 'outside'] as const;
-  protected readonly links = profile.projectLinks;
+  protected readonly links: Record<ProjectId, { repository?: string; evidence: string }> = profile.projectLinks;
   protected readonly pages = profile.productPages;
   protected readonly copy = computed(() => translations[this.language()]);
   protected readonly sheets = computed(() =>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sky of Iron — air and ground battles in your browser</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Sky of Iron is a free 3D game in your browser: fly or drive a tank alongside AI crews and fight for seven flags." />
+    <meta name="theme-color" content="#d9cba8" />
+    <link rel="preload" href="/fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="/sky-of-iron/icon.png" />
+    <link rel="canonical" href="https://wallas.dev/sky-of-iron/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sky of Iron — air and ground battles in your browser" />
+    <meta property="og:description" content="Fly or drive a tank alongside AI crews. Free, nothing to install." />
+    <meta property="og:url" content="https://wallas.dev/sky-of-iron/" />
+    <meta property="og:image" content="https://wallas.dev/sky-of-iron/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://wallas.dev/sky-of-iron/share.png" />
+    <style>
+      @font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+      @font-face { font-family: 'Architects Daughter'; src: url('/fonts/architects-daughter.woff2') format('woff2'); font-display: swap; }
+      :root { color-scheme: light; --desk: #2e2a22; --paper: #e9dcba; --sheet: #f4ead0; --ink: #26221a; --soft: #5d5441; --line: #b6a57c; --red: #9d2b1f; --olive: #4d5a2c; --type: 'American Typewriter', 'Courier New', monospace; --hand: 'Architects Daughter', cursive; }
+      * { box-sizing: border-box; min-width: 0; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; overflow-x: clip; background: var(--desk) repeating-linear-gradient(115deg, #0000 0 38px, #ffffff05 38px 76px); color: var(--ink); font: 1.02rem/1.6 var(--type); }
+      h1, h2, h3, p, figure { margin: 0; text-wrap: pretty; }
+      h1, h2 { font-family: 'Noto Sans', Arial, sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1.02; letter-spacing: -.01em; }
+      h1 { font-size: clamp(2.1rem, 5.4vw, 4rem); }
+      h2 { font-size: clamp(1.7rem, 4vw, 2.9rem); }
+      h3 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .06em; }
+      a { color: inherit; text-underline-offset: 5px; }
+      :focus-visible { outline: 3px solid #0a66c2; outline-offset: 3px; }
+      header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; max-width: 1100px; margin-inline: auto; padding: 10px 20px; color: var(--paper); }
+      .brand { margin-right: auto; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+      header a, .languages button { display: inline-flex; align-items: center; min-height: 44px; }
+      .languages button { min-width: 44px; justify-content: center; border: 0; background: none; color: inherit; font: inherit; opacity: .6; }
+      .languages [aria-pressed='true'] { opacity: 1; text-decoration: underline; }
+      main { display: grid; gap: 56px; max-width: 1100px; margin-inline: auto; padding: 24px 14px 110px; }
+      /* Each section is a sheet of the file, with its tab sticking out. */
+      main > section { position: relative; padding: clamp(24px, 5vw, 60px); background: var(--sheet) radial-gradient(circle at 85% 12%, #c9a35a22, #0000 40%); border: 1px solid var(--line); box-shadow: 0 2px 0 #c9bb93, 0 18px 40px #0007; }
+      .tab { position: absolute; bottom: 100%; left: 28px; padding: 4px 18px; border-radius: 8px 8px 0 0; background: var(--sheet); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+      .stamp { display: inline-block; padding: 4px 14px; border: 3px double var(--red); border-radius: 4px; color: var(--red); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; rotate: -6deg; }
+      .note { color: var(--olive); font: 1.15rem/1.4 var(--hand); }
+      .status { color: var(--soft); font-size: .92rem; }
+      .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 3px; background: var(--red); color: #fdf4dc; font: 700 1rem var(--type); letter-spacing: .1em; text-decoration: none; text-transform: uppercase; box-shadow: 3px 3px 0 var(--ink); }
+      .photo { position: relative; padding: 10px 10px 34px; background: #fbf7ea; box-shadow: 0 8px 22px #0005; }
+      .photo::before { content: ''; position: absolute; z-index: 1; top: -12px; left: 50%; width: 104px; height: 26px; translate: -50% 0; rotate: -3deg; background: #d8c48acc; }
+      .photo img, .photo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; filter: sepia(.22) contrast(1.04); }
+      figcaption { position: absolute; bottom: 4px; left: 14px; right: 14px; font: .95rem/1.6 var(--hand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cover { display: grid; gap: 34px; align-items: center; }
+      /* The crest is cream, so it sits on a dark patch. */
+      .crest { display: block; width: 128px; height: auto; margin-bottom: 18px; padding: 10px; background: var(--desk); border-radius: 6px; }
+      .lead { max-width: 44ch; margin-top: 18px; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+      .cover .stamp { position: absolute; top: 18px; right: 18px; }
+      @media (max-width: 600px) { .cover .stamp { font-size: .7rem; letter-spacing: .08em; top: 14px; right: 10px; } .crest { width: 104px; margin-top: 18px; } }
+      .cover figure { rotate: 1.6deg; }
+      .entry { display: grid; gap: 20px 44px; align-items: center; margin-top: 40px; }
+      .entry figure { rotate: -1.4deg; }
+      .entry:nth-of-type(even) figure { rotate: 1.4deg; }
+      .entry p { margin-top: 10px; }
+      .stage { position: relative; margin-top: 16px; aspect-ratio: 16 / 9; overflow: hidden; border: 10px solid #fbf7ea; background: var(--desk); box-shadow: 0 8px 22px #0005; }
+      .stage .shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .stage .open { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; }
+      .stage iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+      .brain { display: grid; gap: 28px; margin-top: 28px; padding: clamp(14px, 3vw, 28px); border: 2px solid var(--ink); background: #fbf6e6 repeating-linear-gradient(0deg, #0000 0 23px, #4d5a2c14 23px 24px); }
+      .brain label { display: grid; gap: 2px; margin-bottom: 12px; }
+      .brain label.check { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+      .brain select, .brain button { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--sheet); color: var(--ink); font: inherit; }
+      .brain input { accent-color: var(--red); }
+      .verdict { min-height: 3.2em; font: 900 1.4rem/1.25 'Noto Sans', sans-serif; text-transform: uppercase; }
+      .net { display: block; width: 100%; height: auto; margin-bottom: 14px; }
+      .net text { fill: var(--ink); font-size: 13px; }
+      .net .dim { fill: var(--soft); }
+      .net .wire { fill: none; stroke: var(--olive); stroke-dasharray: 10 6; }
+      .net .on { fill: var(--red); font-weight: 700; }
+      .net .wire.on { fill: none; stroke: var(--red); }
+      .net circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: .9rem; }
+      th, td { padding: 8px 6px; border-bottom: 1px dashed var(--line); text-align: left; }
+      td { width: 26%; }
+      td span { display: block; width: var(--v); padding: 1px 6px; background: #b8a878; font-weight: 700; }
+      td:last-child span { background: var(--olive); color: #fdf4dc; }
+      .facts { display: grid; gap: 22px 36px; margin-top: 36px; }
+      .post { margin-top: 30px; text-align: center; }
+      .post iframe { color-scheme: light; }
+      .end { text-align: center; }
+      .end .button { margin-top: 24px; }
+      footer { max-width: 1100px; margin-inline: auto; padding: 0 20px 90px; color: var(--paper); }
+      .sign { display: inline-block; margin-right: 18px; color: #ffd86b; font: 1.9rem/1 var(--hand); rotate: -8deg; }
+      .route { position: fixed; z-index: 2; left: 50%; bottom: 12px; translate: -50% 0; display: flex; gap: 4px; padding: 5px; background: var(--desk); border: 1px solid #ffffff33; border-radius: 6px; }
+      .route a { display: grid; place-items: center; width: 40px; height: 34px; color: var(--paper); font-weight: 700; text-decoration: none; }
+      .route a.taken { background: #ffffff1c; }
+      .route a.here { background: var(--paper); color: var(--ink); }
+      @media (min-width: 800px) {
+        .cover { grid-template-columns: 5fr 6fr; }
+        .entry { grid-template-columns: 6fr 5fr; }
+        .entry:nth-of-type(even) figure { order: 2; }
+        .brain { grid-template-columns: 4fr 6fr; }
+        .facts { grid-template-columns: 1fr 1fr; }
+      }
+      @media (pointer: fine) {
+        html, body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='%239d2b1f' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v10M16 21v10M1 16h10M21 16h10'/%3E%3C/svg%3E") 16 16, crosshair; }
+        a, button, select, input, label.check, .brain button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='%234d5a2c' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v10M16 21v10M1 16h10M21 16h10'/%3E%3C/svg%3E") 16 16, crosshair; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .arrive { opacity: 0; translate: 0 34px; transition: opacity .6s, translate .6s; }
+        .arrive.in { opacity: 1; translate: 0 0; }
+        .net .wire { animation: flow 1s linear infinite; }
+      }
+      @keyframes flow { to { stroke-dashoffset: -16; } }
+    </style>
+    <script type="module" src="/sky-of-iron/page.js"></script>
+    <script type="module" src="/sky-of-iron/brain.js"></script>
+    <script type="module" src="/sky-of-iron/sortie.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#stop-A">Sky of Iron</a>
+      <a href="/" data-t="back">Walter's portfolio</a>
+      <div class="languages" role="group" aria-label="Language" data-label="language">
+        <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+    </header>
+    <nav class="route" aria-label="Tour" data-label="tour">
+      <a href="#stop-A">1</a><a href="#stop-B">A</a><a href="#stop-C">B</a><a href="#stop-D">C</a><a href="#stop-E">✓</a>
+    </nav>
+    <main>
+      <section class="cover hero" id="stop-A" data-flag="A">
+        <span class="tab" data-t="tabFile">File 1944</span>
+        <span class="stamp" data-t="stamp">Declassified</span>
+        <div>
+          <img class="crest" src="/sky-of-iron/logo.webp" alt="Sky of Iron" width="476" height="480" />
+          <h1 data-t="title">Air and ground battles in your browser.</h1>
+          <p class="lead" data-t="lead">Fly over the valley or cross the river in a tank, with AI crews on both sides.</p>
+          <div class="actions">
+            <a class="button" href="https://sky-of-iron.wallas.dev/" data-t="play">Play now</a>
+            <span class="status" data-t="status">Free. Nothing to install. Best with a keyboard.</span>
+          </div>
+        </div>
+        <figure class="photo">
+          <video class="sky" src="/sky-of-iron/battle.mp4" poster="/sky-of-iron/bridge.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <figcaption data-t="film">Gun camera, filmed in the game</figcaption>
+        </figure>
+      </section>
+      <section id="stop-B" data-flag="B">
+        <span class="tab" data-t="tabA">Exhibit A</span>
+        <h2 data-t="battle">One battle, two ways into it</h2>
+        <p class="status" data-t="size">Seven flags, up to 15 against 15, and 500 tickets for each side.</p>
+        <div class="entry">
+          <figure class="photo"><img src="/sky-of-iron/flight.jpg" data-alt="flightAlt" alt="A P-51 flying over fields and villages marked with flags" width="1600" height="900" loading="lazy" /><figcaption data-t="flight">Photo 1 · over the valley</figcaption></figure>
+          <div><h3 data-t="airTitle">From the air</h3><p data-t="air">Fighters, an attack aircraft and bombers. Cover your team and hit what holds a flag.</p></div>
+        </div>
+        <div class="entry">
+          <figure class="photo"><img src="/sky-of-iron/bridge.jpg" data-alt="bridgeAlt" alt="A T-34 tank crossing a bridge with allied aircraft overhead" width="1600" height="900" loading="lazy" /><figcaption data-t="ground">Photo 2 · the bridge</figcaption></figure>
+          <div><h3 data-t="groundTitle">On the ground</h3><p data-t="groundText">Tanks, anti-aircraft and reconnaissance. Capture the flags and hold them.</p></div>
+        </div>
+        <div class="entry" style="grid-template-columns: 1fr">
+          <div><h3 data-t="hangarTitle">Inspect the machines</h3><p class="note" data-t="drag">This is the game itself: pick a vehicle and drag it to turn it.</p>
+          <div class="stage">
+            <img class="shot" src="/sky-of-iron/hangar.jpg" data-alt="hangarAlt" alt="The game's hangar with a P-51 and the vehicle list" width="960" height="520" loading="lazy" />
+            <button type="button" class="button open" data-t="open">Open the live hangar</button>
+          </div></div>
+        </div>
+      </section>
+      <section id="stop-C" data-flag="C">
+        <span class="tab" data-t="tabB">Exhibit B</span>
+        <h2 data-t="brainTitle">How a tank crew decides</h2>
+        <p data-t="brainLead">No neural network: weights, the situation and a random number taken from the match seed. Change the situation and watch the odds move.</p>
+        <form class="brain">
+          <div>
+            <label><span data-t="kindLabel">Tank</span>
+              <select name="kind"><option value="light" data-t="light">Light</option><option value="medium" data-t="medium" selected>Medium</option><option value="heavy" data-t="heavy">Heavy</option></select>
+            </label>
+            <label><span data-t="roleLabel">Crew temperament</span>
+              <select name="role"><option value="runner" data-t="runner">Runner</option><option value="guard" data-t="guard" selected>Guard</option><option value="chaser" data-t="chaser">Chaser</option></select>
+            </label>
+            <label><span><span data-t="healthLabel">Vehicle health</span>: <output name="healthOut"></output></span><input type="range" name="health" min="5" max="100" value="80" /></label>
+            <label><span><span data-t="distanceLabel">Distance to the enemy</span>: <output name="distanceOut"></output></span><input type="range" name="distance" min="20" max="520" value="180" /></label>
+            <label class="check"><input type="checkbox" name="capturing" /><span data-t="capturing">Capturing a flag</span></label>
+            <label class="check"><input type="checkbox" name="hurt" /><span data-t="hurt">Just took a hit while still</span></label>
+            <label class="check"><input type="checkbox" name="fixing" /><span data-t="fixing">A teammate is already engaging it</span></label>
+          </div>
+          <div>
+            <p class="verdict" aria-live="polite"></p>
+            <svg class="net" viewBox="0 0 440 340" aria-hidden="true"></svg>
+            <ul class="visually-hidden odds"></ul>
+            <button type="button" name="reseed"><span data-t="reseed">Another match</span> · <output name="seedOut"></output></button>
+            <p class="status" style="margin-top: 14px" data-t="brainNote">A simplified copy of the game's rule. The same seed and situation always give the same answer.</p>
+          </div>
+        </form>
+      </section>
+      <section id="stop-D" data-flag="D">
+        <span class="tab" data-t="tabC">Exhibit C</span>
+        <h2 data-t="caseTitle">Fights ended too soon</h2>
+        <p data-t="caseLead">Engines failed early and even heavy bombers fell fast. I lowered damage and toughened bombers, then ran 80 AI matches per difficulty to compare. Aircraft and vehicles lost per match, on average:</p>
+        <table>
+          <thead><tr><th scope="col" data-t="difficulty">Difficulty and loss</th><th scope="col" data-t="before">Before</th><th scope="col" data-t="after">After</th></tr></thead>
+          <tbody>
+              <tr><th scope="row" data-t="airNormal">Normal · aircraft</th><td><span style="--v:50%">31</span></td><td><span style="--v:44%">27</span></td></tr>
+              <tr><th scope="row" data-t="airHard">Hard · aircraft</th><td><span style="--v:66%">41</span></td><td><span style="--v:60%">37</span></td></tr>
+              <tr><th scope="row" data-t="heavyNormal">Normal · heavy bombers</th><td><span style="--v:19%">12</span></td><td><span style="--v:16%">10</span></td></tr>
+              <tr><th scope="row" data-t="heavyHard">Hard · heavy bombers</th><td><span style="--v:26%">16</span></td><td><span style="--v:23%">14</span></td></tr>
+              <tr><th scope="row" data-t="groundNormal">Normal · vehicles</th><td><span style="--v:81%">50</span></td><td><span style="--v:69%">43</span></td></tr>
+              <tr><th scope="row" data-t="groundHard">Hard · vehicles</th><td><span style="--v:100%">62</span></td><td><span style="--v:89%">55</span></td></tr>
+          </tbody>
+        </table>
+        <div class="facts">
+          <div><h3 data-t="clockTitle">A clock of its own</h3><p data-t="clock">The game advances in fixed steps, 60 per second, whatever the screen draws.</p></div>
+          <div><h3 data-t="seedTitle">Matches that repeat</h3><p data-t="seed">AI decisions come from the match seed, so a battle can be replayed without a screen.</p></div>
+          <div><h3 data-t="botsTitle">Crews that react</h3><p data-t="bots">They evade when attacked, work in pairs and choose objectives by how the battle goes.</p></div>
+          <div><h3 data-t="testsTitle">Tested and measured</h3><p data-t="tests">More than 450 automated tests, and performance compared before and after changes.</p></div>
+        </div>
+        <div class="post">
+          <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none" data-align="center">
+            <a href="https://x.com/notwallas/status/2138492965697855918" data-t="postLink">See the post on X</a>
+          </blockquote>
+        </div>
+      </section>
+      <section class="end" id="stop-E" data-flag="E">
+        <span class="stamp" data-t="ready">Ready for duty</span>
+        <h2 data-t="endTitle" style="margin-top: 22px">Your turn</h2>
+        <a class="button" href="https://sky-of-iron.wallas.dev/" data-t="play">Play now</a>
+        <p class="status" style="margin-top: 22px" data-t="stack">Built with Three.js, TypeScript and Vite. The source code is private for now.</p>
+      </section>
+    </main>
+    <footer><p><span data-t="by">A game by</span> <span class="sign">wallas!</span></p></footer>
+    <script async src="https://platform.twitter.com/widgets.js"></script>
+  </body>
+</html>

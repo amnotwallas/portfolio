@@ -318,6 +318,31 @@ const ythread: Sketcher = (say) => {
   ));
 };
 
+const skyofiron: Sketcher = (say) => {
+  const d = new Drafter(43);
+  d.box([22, 44], 104, 46, say('player', 'jugador'));
+  d.wait(0.2).box([344, 44], 104, 46, say('AI crews', 'bots IA'), { tone: 'ai' });
+  d.wait(0.25).box([146, 130], 178, 54, say('60 Hz simulation', 'simulación 60 Hz'), { tone: 'service' });
+  d.wait(0.25).box([20, 228], 150, 46, say('combat rules', 'reglas de combate'), { tone: 'service' });
+  d.wait(0.2).box([344, 228], 104, 46, say('seed', 'semilla'), { tone: 'data' });
+  d.wait(0.2).box([160, 310], 150, 46, say('Three.js view', 'vista Three.js'));
+  d.wait(0.2).box([344, 130], 104, 46, say('tests', 'pruebas'), { tone: 'check' });
+  d.wait(0.2);
+  d.arrow([[100, 94], [160, 126]], { flow: true });
+  d.arrow([[370, 94], [310, 126]], { flow: true });
+  d.arrow([[160, 188], [110, 222]], { both: true, flow: true });
+  d.arrow([[344, 244], [300, 190]], { flow: true });
+  d.arrow([[235, 188], [235, 304]], { flow: true });
+  d.arrow([[340, 154], [328, 156]]);
+  d.note([24, 326], say('only draws', 'solo dibuja'), 'note', -0.04, d.clock + 0.2);
+  d.note([320, 302], say('same seed,', 'misma semilla,'), 'note', -0.03, d.clock + 0.3);
+  d.note([320, 324], say('same match', 'misma partida'), 'note', -0.03, d.clock + 0.4);
+  return finish(d, 470, 380, say(
+    'Sky of Iron architecture. The player and the AI crews send their actions to a simulation that advances 60 times per second. It applies the shared combat rules and takes its random choices from the match seed. Three.js only draws the result, and automated tests check the simulation without a screen.',
+    'Arquitectura de Sky of Iron. El jugador y los bots envían sus acciones a una simulación que avanza 60 veces por segundo. Aplica las reglas de combate comunes y toma el azar de la semilla de la partida. Three.js solo dibuja el resultado, y pruebas automáticas verifican la simulación sin pantalla.',
+  ));
+};
+
 const coffee: Sketcher = (say) => {
   const d = new Drafter(33);
   d.box([22, 40], 84, 46, say('client', 'cliente'));
@@ -486,7 +511,7 @@ const kern: Sketcher = (say) => {
   ));
 };
 
-const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, ythread, coffee, sentinel, harness, factory, kern };
+const projects: Record<ProjectId, Sketcher> = { caseLens, slidewise, ythread, skyofiron, coffee, sentinel, harness, factory, kern };
 
 export const projectSketch = (id: ProjectId, language: Language): Drawing => projects[id](speaker(language));
 

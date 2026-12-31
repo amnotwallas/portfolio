@@ -52,6 +52,8 @@ To add a project, add its copy and links in `profile.ts`, extend `ProjectId`, an
 
 `public/ythread/` works the same way and is served at `https://wallas.dev/ythread/`. The task in its first screen imitates the app and saves nothing. Further down, `layThread` in `page.js` runs one thread from the tangle past every moment, and the snail follows the reader along it. The outline and the timing of the snail come from the app. The screenshots are taken from the app with its sample data, one `-en` and one `-es` for each `data-shot`.
 
+`public/sky-of-iron/` is served at `https://wallas.dev/sky-of-iron/` in the same way. The game is at `https://sky-of-iron.wallas.dev/`; its repository is private, so its sheet has no repository link. The screenshots are taken from the game. The hangar section loads the game itself in a frame, only when the visitor asks for it.
+
 The fonts in `public/fonts/` are Noto Sans, Architects Daughter, and Atkinson Hyperlegible Next, which only the yThread page uses. All are under the SIL Open Font License.
 
 ## Living Forest artwork

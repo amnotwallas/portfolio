@@ -30,7 +30,9 @@
             <a class="page" [href]="page" [attr.tabindex]="$index === current() ? null : -1">{{ copy().productPage }} {{ sheet.title }} <span aria-hidden="true">→</span></a>
           }
           <div class="links">
-            <a [href]="links[sheet.id].repository" [attr.tabindex]="$index === current() ? null : -1" [attr.aria-label]="copy().repository + ' · ' + sheet.title">{{ copy().repository }}</a>
+            @if (links[sheet.id].repository; as repository) {
+              <a [href]="repository" [attr.tabindex]="$index === current() ? null : -1" [attr.aria-label]="copy().repository + ' · ' + sheet.title">{{ copy().repository }}</a>
+            }
             <a [href]="links[sheet.id].evidence" [attr.tabindex]="$index === current() ? null : -1">{{ sheet.evidence }}</a>
           </div>
         </div>
